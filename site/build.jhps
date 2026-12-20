@@ -1,0 +1,85 @@
+import "@std/re.jhps" as re
+
+fn escape(value) {
+    value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#x27;")
+}
+
+fn highlight(file) {
+    let source = trim(read_text("site/examples/{file}"))
+    let keywords = "fn import as let def theorem by cases refl true false".split()
+    var html = ""
+    var start = 0
+    for m in re.finditer(`//.*|"[^"]*"|\b\w+\b`, source) {
+        let word = m.text
+        var kind = ""
+        if word.starts_with("//") { kind = "comment" }
+        else if word.starts_with("\"") { kind = "string" }
+        else if word in keywords { kind = "kw" }
+        else if re.fullmatch(`\d+`, word) != null { kind = "num" }
+        else if source[m.end:].starts_with("(") { kind = "function" }
+        if kind != "" {
+            html += escape(source[start:m.start]) + "<span class=\"{kind}\">" + escape(word) + "</span>"
+            start = m.end
+        }
+    }
+    html + escape(source[start:])
+}
+
+fn render(template, values) {
+    var html = ""
+    var start = 0
+    for m in re.finditer(`\$\{?(\w+)\}?`, template) {
+        assert(m.groups[0] in values, m.text)
+        html += template[start:m.start] + values[m.groups[0]]
+        start = m.end
+    }
+    html + template[start:]
+}
+
+let projects = [
+    ["jihoop", "jihoop", "jihoop", "computer", ".jhp"],
+    ["script", "jihoop-script", "Jihoop Script", "typewriter", ".jhps"],
+    ["math", "libmath", "libmath", "board", "@libmath"]
+]
+let guides = [
+    ["language", "hello.jhp", "jihoop", "language", "hello"],
+    ["kernel", "kernel.jhp", "jihoop", "kernel", "kernel"],
+    ["script", "pipeline.jhps", "jihoop-script", "script", "script/pipeline.jhps"],
+    ["math", "odd.jhp", "libmath", "math", ""]
+]
+
+for lang in ["en", "ko"] {
+    let ko = lang == "ko"
+    let loc = if ko { "ko/" } else { "" }
+    let t = json_parse(read_text("site/{lang}.json"))
+    for key, value in t.items() { t[key] = escape(value) }
+    t.lang = lang
+    t.loc = loc
+    t.other = if ko { "en" } else { "ko" }
+    t.otherUrl = if ko { "/" } else { "/ko/" }
+    t.canonical = "https://jihoop-lang.github.io/{loc}"
+    let cards = []
+    let choices = []
+    let examples = []
+    for key, project, name, illustration, suffix in projects {
+        cards.push(render(read_text("site/card.html"), {
+            "key": key, "project": project, "name": name, "illustration": illustration,
+            "suffix": suffix, "description": t[key], "docs": t.docs, "loc": loc
+        }))
+    }
+    for key, file, project, chapter, example in guides {
+        let doc = "/{project}/docs/{loc}{chapter}/"
+        let proof = if ko { "#첫-증명" } else { "#first-proof" }
+        let target = if example == "" { doc + proof } else { "/{project}/?example={example}#playground" }
+        let label = if key in ["math", "kernel"] { t.check } else { t.tryIt }
+        choices.push(render(read_text("site/tab.html"), {"key": key, "doc": doc, "title": t[key + "Guide"]}))
+        examples.push(render(read_text("site/example.html"), {
+            "key": key, "file": file, "code": highlight(file), "doc": doc,
+            "read": t.read, "target": target, "label": label
+        }))
+    }
+    t.cards = cards.join("")[:-1]
+    t.choices = choices.join("")[:-1]
+    t.examples = examples.join("")[:-1]
+    write_text("out/site/{loc}index.html", render(read_text("site/home.html"), t))
+}

@@ -26,5 +26,6 @@
   "source": "Website source",
   "folio": "Turn Markdown into a documentation site with runnable examples and a searchable API reference.",
   "tui": "Build interactive terminal interfaces with keyboard input and incremental screen updates.",
+  "jsh": "Preview a pipeline, run Jihoop Script tools and inspect each command’s exit status.",
   "jpm": "Find, install and update jihoop and Jihoop Script programs in your terminal."
 }

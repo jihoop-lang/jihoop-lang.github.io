@@ -15,17 +15,17 @@ Each project publishes its own manuals, examples and playground.
 
 The [developer tools](https://jihoop-lang.github.io/#tools) include
 [Folio](https://github.com/jihoop-lang/folio), [tui](https://github.com/jihoop-lang/tui)
-and [jpm](https://github.com/jihoop-lang/jpm), the terminal package manager.
+[jpm](https://github.com/jihoop-lang/jpm) for installing commands and [jsh](https://github.com/jihoop-lang/jsh) for running them.
 
 ## Preview
 
-Python 3 builds both pages with the standard library. From this checkout,
+Install [Jihoop Script](https://github.com/jihoop-lang/jihoop-script) and Node.js for local preview. From this checkout,
 run the following commands and open [the preview](http://127.0.0.1:4180/).
 
 ```sh
 ./build
-python3 -B tests/site.py
-python3 -m http.server --bind 127.0.0.1 --directory out/site 4180
+jihoop-script tests/site.jhps
+npx --yes http-server@14.1.1 out/site -a 127.0.0.1 -p 4180 -c-1
 ```
 
 The local server serves the organization site. Links under `/jihoop/`,
