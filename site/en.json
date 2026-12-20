@@ -25,5 +25,6 @@
   "check": "Check the proof",
   "source": "Website source",
   "folio": "Turn Markdown into a documentation site with runnable examples and a searchable API reference.",
-  "tui": "Build interactive terminal interfaces with keyboard input and incremental screen updates."
+  "tui": "Build interactive terminal interfaces with keyboard input and incremental screen updates.",
+  "jpm": "Find, install and update jihoop and Jihoop Script programs in your terminal."
 }

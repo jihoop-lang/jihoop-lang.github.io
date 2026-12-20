@@ -78,7 +78,7 @@ class Page(HTMLParser):
                 "/jihoop-script/?example=script/pipeline.jhps#playground"} <= self.links
         proof = "첫-증명" if self.lang == "ko" else "first-proof"
         assert f"/libmath/docs{self.path}math/#{proof}" in self.links
-        for name in ["folio", "tui", "jihoop-lang.github.io"]:
+        for name in ["folio", "tui", "jpm", "jihoop-lang.github.io"]:
             assert f"{REPO}/{name}" in self.links
 
 

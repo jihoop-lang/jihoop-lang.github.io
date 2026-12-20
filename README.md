@@ -13,6 +13,10 @@ Each project publishes its own manuals, examples and playground.
 | Jihoop Script | [Script](https://jihoop-lang.github.io/jihoop-script/docs/script/) · [스크립트 문법](https://jihoop-lang.github.io/jihoop-script/docs/ko/script/) | [jihoop-script](https://github.com/jihoop-lang/jihoop-script) |
 | libmath | [Mathematics](https://jihoop-lang.github.io/libmath/docs/math/) · [수학 라이브러리](https://jihoop-lang.github.io/libmath/docs/ko/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
 
+The [developer tools](https://jihoop-lang.github.io/#tools) include
+[Folio](https://github.com/jihoop-lang/folio), [tui](https://github.com/jihoop-lang/tui)
+and [jpm](https://github.com/jihoop-lang/jpm), the terminal package manager.
+
 ## Preview
 
 Python 3 builds both pages with the standard library. From this checkout,
