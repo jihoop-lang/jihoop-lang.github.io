@@ -54,6 +54,7 @@ for lang in ["en", "ko"] {
     let t = json_parse(read_text("site/{lang}.json"))
     for key, value in t.items() { t[key] = escape(value) }
     t.lang = lang
+    t.guideFile = if ko { "CONTRIBUTING.ko.md" } else { "CONTRIBUTING.md" }
     t.loc = loc
     t.other = if ko { "en" } else { "ko" }
     t.otherUrl = if ko { "/" } else { "/ko/" }

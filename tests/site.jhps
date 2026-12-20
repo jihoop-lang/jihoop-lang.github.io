@@ -22,7 +22,7 @@ fn check(lang, path, other, proof) {
         if url == repo || url.starts_with(repo + "/") { continue }
         let local = if url.starts_with(host + "/") { url[len(host):] } else { url }
         assert(local.starts_with("/") && !local.starts_with("//"), url)
-        if local.split("/")[1] in projects { continue }
+        if local.split("/")[1] in projects + ["jsh"] { continue }
         let file = if local.ends_with("/") { local + "index.html" } else { local }
         assert(exists(root + file), file)
     }
@@ -41,7 +41,11 @@ fn check(lang, path, other, proof) {
         assert(link in links, link)
     }
     let samples = re.findall(`<pre[^>]*><code>(.*?)</code></pre>`, html, re.S)
-    assert(len(samples) == 4)
+    assert(len(samples) == 5)
+    assert("jsh --plan 'echo red blue red | jtop 1'" in samples[4])
+    assert("/jsh/?lang={lang}#preview" in links)
+    let guide = if lang == "ko" { "CONTRIBUTING.ko.md" } else { "CONTRIBUTING.md" }
+    assert("{repo}/.github/blob/main/{guide}" in links)
     let names = ["hello.jhp", "kernel.jhp", "pipeline.jhps", "odd.jhp"]
     for i in range(4) {
         let plain = re.sub(`<[^>]+>`, "", samples[i])
@@ -61,4 +65,4 @@ for file in listdir(root + "/assets") {
         }
     }
 }
-println("Both locales, project and guide links, assets and four examples passed")
+println("Both locales, project and guide links, assets and four guide examples and the jsh pipeline passed")

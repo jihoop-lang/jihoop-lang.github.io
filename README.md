@@ -14,9 +14,10 @@ Each project publishes its own manuals, examples and playground.
 | jihoop kernel | [Kernel](https://jihoop-lang.github.io/jihoop/docs/kernel/) · [커널 문법](https://jihoop-lang.github.io/jihoop/docs/ko/kernel/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
 | Jihoop Script | [Script](https://jihoop-lang.github.io/jihoop-script/docs/script/) · [스크립트 문법](https://jihoop-lang.github.io/jihoop-script/docs/ko/script/) | [jihoop-script](https://github.com/jihoop-lang/jihoop-script) |
 | libmath | [Mathematics](https://jihoop-lang.github.io/libmath/docs/math/) · [수학 라이브러리](https://jihoop-lang.github.io/libmath/docs/ko/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
+| jsh | [Pipelines](https://jihoop-lang.github.io/jsh/docs/pipelines/) · [파이프라인](https://jihoop-lang.github.io/jsh/docs/ko/pipelines/) | [jsh](https://github.com/jihoop-lang/jsh) |
 
 The [developer tools](https://jihoop-lang.github.io/#tools) include
-[Folio](https://github.com/jihoop-lang/folio), [tui](https://github.com/jihoop-lang/tui)
+[Folio](https://github.com/jihoop-lang/folio), [tui](https://github.com/jihoop-lang/tui),
 [jpm](https://github.com/jihoop-lang/jpm) for installing commands and [jsh](https://github.com/jihoop-lang/jsh) for running them.
 
 ## Preview
