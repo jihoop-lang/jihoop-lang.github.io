@@ -1,4 +1,6 @@
-# jihoop-lang
+# The Jihoop Project
+
+[The Jihoop Project](https://jihoop-lang.github.io/) · [Contributing](https://github.com/jihoop-lang/.github/blob/main/CONTRIBUTING.md)
 
 [English](https://jihoop-lang.github.io/) · [한국어](https://jihoop-lang.github.io/ko/)
 
@@ -19,13 +21,13 @@ The [developer tools](https://jihoop-lang.github.io/#tools) include
 
 ## Preview
 
-Install [Jihoop Script](https://github.com/jihoop-lang/jihoop-script) and Node.js for local preview. From this checkout,
+Install [Jihoop Script](https://github.com/jihoop-lang/jihoop-script) and [Folio](https://github.com/jihoop-lang/folio) for local preview. From this checkout,
 run the following commands and open [the preview](http://127.0.0.1:4180/).
 
 ```sh
 ./build
 jihoop-script tests/site.jhps
-npx --yes http-server@14.1.1 out/site -a 127.0.0.1 -p 4180 -c-1
+FOLIO_PORT=4180 folio serve out/site
 ```
 
 The local server serves the organization site. Links under `/jihoop/`,
