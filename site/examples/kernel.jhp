@@ -1,0 +1,6 @@
+def flip(b: Bool) -> Bool { !b }
+
+theorem undo(b: Bool) -> Path(Bool, flip(flip(b)), b) by {
+    cases b
+    refl
+}

@@ -1,0 +1,5 @@
+import "@libmath/algebra/parity.jhp" { oddInt }
+import "@libmath/data/integer.jhp" { Below }
+import "@libmath/data/nat.jhp" { zero }
+
+theorem minusOneIsOdd : Path(Bool, oddInt(Below(zero)), true) { refl }

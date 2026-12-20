@@ -1,0 +1,57 @@
+# jihoop-lang
+
+[English](https://jihoop-lang.github.io/) · [한국어](https://jihoop-lang.github.io/ko/)
+
+The website for the [jihoop-lang organization](https://github.com/jihoop-lang).
+It connects the language, kernel, scripting tools and mathematics library.
+Each project publishes its own manuals, examples and playground.
+
+| Project | Guides | Source |
+| --- | --- | --- |
+| jihoop | [Language](https://jihoop-lang.github.io/jihoop/docs/language/) · [언어 문법](https://jihoop-lang.github.io/jihoop/docs/ko/language/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
+| jihoop kernel | [Kernel](https://jihoop-lang.github.io/jihoop/docs/kernel/) · [커널 문법](https://jihoop-lang.github.io/jihoop/docs/ko/kernel/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
+| Jihoop Script | [Script](https://jihoop-lang.github.io/jihoop-script/docs/script/) · [스크립트 문법](https://jihoop-lang.github.io/jihoop-script/docs/ko/script/) | [jihoop-script](https://github.com/jihoop-lang/jihoop-script) |
+| libmath | [Mathematics](https://jihoop-lang.github.io/libmath/docs/math/) · [수학 라이브러리](https://jihoop-lang.github.io/libmath/docs/ko/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
+
+## Preview
+
+Python 3 builds both pages with the standard library. From this checkout,
+run the following commands and open [the preview](http://127.0.0.1:4180/).
+
+```sh
+./build
+python3 -B tests/site.py
+python3 -m http.server --bind 127.0.0.1 --directory out/site 4180
+```
+
+The local server serves the organization site. Links under `/jihoop/`,
+`/jihoop-script/` and `/libmath/` go to the corresponding project sites on
+GitHub Pages. To preview them together, serve their build directories under
+those paths. The [workflow](.github/workflows/pages.yml) publishes `out/site/`
+on pushes to `main`.
+
+To check the layout, language switch, keyboard and mobile navigation with
+Chrome, run the following commands in another terminal. Set `CHROME` to a
+Chromium executable or `BASE` to the deployed website URL ending in `/`.
+
+```sh
+npm install --prefix out/browser --no-save playwright-core
+NODE_PATH="$PWD/out/browser/node_modules" node tests/browser.mjs
+```
+
+## Edit the site
+
+Edit [home.html](site/home.html), the [English](site/en.json) and
+[Korean](site/ko.json) copy, or the [examples](site/examples/). The build
+renders the code on both pages. Without JavaScript all four examples are
+visible and the guide links open the corresponding manuals.
+
+The examples use excerpts from [hello.jhp](https://github.com/jihoop-lang/jihoop/blob/main/site/hello.jhp),
+[kernel.jhp](https://github.com/jihoop-lang/jihoop/blob/main/examples/kernel.jhp),
+[pipeline.jhps](https://github.com/jihoop-lang/jihoop-script/blob/main/examples/script/pipeline.jhps)
+and [the first libmath proof](https://github.com/jihoop-lang/libmath/blob/main/docs/math.md).
+Keep the examples aligned with their destinations when changing a guide.
+
+Distributed under [Apache-2.0](LICENSE). The rabbit icon comes from
+[jihoop](https://github.com/jihoop-lang/jihoop). The lake illustration was
+generated with ImageGen. Font licenses are in [site/assets](site/assets/).

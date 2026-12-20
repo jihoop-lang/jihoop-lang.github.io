@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Render both locales as standalone pages, including highlighted examples."""
+
+from html import escape
+import json
+from pathlib import Path
+import re
+import shutil
+from string import Template
+
+ROOT = Path(__file__).resolve().parent
+SITE = ROOT / "site"
+OUT = ROOT / "out/site"
+URL = "https://jihoop-lang.github.io/"
+PROJECTS = (
+    ("jihoop", "jihoop", "jihoop", "computer", ".jhp"),
+    ("script", "jihoop-script", "Jihoop Script", "typewriter", ".jhps"),
+    ("math", "libmath", "libmath", "board", "@libmath"),
+)
+GUIDES = (
+    ("language", "hello.jhp", "jihoop", "language", "hello"),
+    ("kernel", "kernel.jhp", "jihoop", "kernel", "kernel"),
+    ("script", "pipeline.jhps", "jihoop-script", "script", "script/pipeline.jhps"),
+    ("math", "odd.jhp", "libmath", "math", None),
+)
+
+
+def icon(name):
+    return f'<svg aria-hidden="true"><use href="#{name}"/></svg>'
+
+
+def highlight(file):
+    source = (SITE / "examples" / file).read_text().rstrip()
+    tokens = re.compile(r'(?P<comment>//.*)|(?P<string>"[^"]*")|(?P<num>\b\d+\b)|'
+                        r'(?P<kw>\b(?:fn|import|as|let|def|theorem|by|cases|refl|true|false)\b)|'
+                        r'(?P<function>\b\w+(?=\())')
+    result = []
+    start = 0
+    for match in tokens.finditer(source):
+        result.append(escape(source[start:match.start()]))
+        result.append(f'<span class="{match.lastgroup}">{escape(match[0])}</span>')
+        start = match.end()
+    result.append(escape(source[start:]))
+    return "".join(result)
+
+
+def build(language):
+    other = "ko" if language == "en" else "en"
+    loc = "" if language == "en" else "ko/"
+    t = {key: escape(value) for key, value in json.loads((SITE / f"{language}.json").read_text()).items()}
+    cards, choices, examples = [], [], []
+    for key, project, name, illustration, suffix in PROJECTS:
+        cards.append(f'''        <article class="project {key}">
+          <img src="/assets/{illustration}.svg" width="54" height="48" alt="">
+          <h3><a href="/{project}/">{name}{icon("visit")}</a><code>{suffix}</code></h3>
+          <p>{t[key]}</p>
+          <div class="links">
+            <a href="/{project}/docs/{loc}" aria-label="{name} {t['docs']}">{icon("book")}{t['docs']}</a>
+            <a href="https://github.com/jihoop-lang/{project}" aria-label="{name} GitHub">{icon("github")}GitHub</a>
+          </div>
+        </article>''')
+    for key, file, project, chapter, example in GUIDES:
+        doc = f"/{project}/docs/{loc}{chapter}/"
+        target = f"/{project}/?example={example}#playground" if example else doc + ("#첫-증명" if loc else "#first-proof")
+        label = t["check"] if key in {"math", "kernel"} else t["tryIt"]
+        choices.append(f'            <a id="tab-{key}" href="{doc}">{t[key + "Guide"]}{icon("arrow")}</a>')
+        examples.append(f'''          <div class="example" id="panel-{key}">
+            <div class="filename"><i></i>{file}</div>
+            <pre tabindex="0"><code>{highlight(file)}</code></pre>
+            <div class="links">
+              <a href="{doc}">{icon("book")}{t["read"]}</a>
+              <a href="{target}">{label}{icon("visit")}</a>
+            </div>
+          </div>''')
+    html = Template((SITE / "home.html").read_text()).substitute(
+        t, lang=language, other=other, otherUrl="/" if loc else "/ko/", loc=loc,
+        canonical=URL + loc, cards="\n".join(cards), choices="\n".join(choices),
+        examples="\n".join(examples))
+    (OUT / loc).mkdir(exist_ok=True, parents=True)
+    (OUT / loc / "index.html").write_text(html)
+
+
+if __name__ == "__main__":
+    for language in ("en", "ko"):
+        build(language)
+    shutil.copytree(SITE / "assets", OUT / "assets", dirs_exist_ok=True)
+    (OUT / ".nojekyll").touch()
+    print(f"Built {OUT.relative_to(ROOT)}")
