@@ -1,0 +1,51 @@
+build {
+    exec "mkdir" "-p" "out/site/ko"
+    exec "${script}" "site/build.jhps"
+    exec "cp" "-R" "site/assets" "out/site/"
+    exec "touch" "out/site/.nojekyll"
+}
+
+target preview "Serve the local homepage with Folio" {
+    needs build
+    env "PATH" "${root}/../folio/out:${path}"
+    env "FOLIO_PORT" "4180"
+    exec "folio" "serve" "out/site"
+}
+
+group site "English and Korean homepages" {
+    before { needs build }
+    test navigation "Check links, examples, image labels and matching anchors in both locales" {
+        script `
+            import "testing/pages.jhps" { check }
+            assert(check("en", "/", "/ko/", "first-proof") == check("ko", "/ko/", "/", "첫-증명"))
+        `
+    }
+    test translations "Match translation keys across languages" {
+        script `
+            fn locale_keys(lang) { sorted(json_parse(read_text("site/{lang}.json")).keys()) }
+            assert(locale_keys("en") == locale_keys("ko"))
+        `
+    }
+    test assets "Resolve every stylesheet URL in the published assets" {
+        script """
+            import "@std/re.jhps" as re
+            let root = "out/site/assets"
+            for file in listdir(root) {
+                if file.ends_with(".css") {
+                    for url in re.findall(`url\(([^)]+)\)`, read_text("{root}/{file}")) {
+                        assert(exists("{root}/{url}"), url)
+                    }
+                }
+            }
+            """
+    }
+}
+
+group browser "Local Folio preview with Playwright and Chrome" optional {
+    test navigation "Exercise the language switch, keyboard and mobile navigation" {
+        needs build
+        env "PATH" "${root}/../folio/out:${path}"
+        env "FOLIO_PORT" "0"
+        exec "folio" "serve" "out/site" "--" "node" "tests/browser.mjs" timeout 180
+    }
+}

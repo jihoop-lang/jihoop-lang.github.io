@@ -5,7 +5,7 @@ let host = "https://jihoop-lang.github.io"
 let repo = "https://github.com/jihoop-lang"
 let projects = ["jihoop", "jihoop-script", "libmath"]
 
-fn check(lang, path, other, proof) {
+pub fn check(lang, path, other, proof) {
     let html = read_text(root + path + "index.html")
     assert("<html lang=\"{lang}\">" in html)
     assert("<link rel=\"canonical\" href=\"{host}{path}\">" in html)
@@ -30,7 +30,7 @@ fn check(lang, path, other, proof) {
     for name in projects {
         assert("/{name}/" in links && "/{name}/docs{path}" in links, name)
     }
-    for name in projects + ["folio", "tui", "jpm", "jsh", "jihoop-lang.github.io"] {
+    for name in projects + ["jbuild", "folio", "tui", "jpm", "jsh", "jihoop-lang.github.io"] {
         assert("{repo}/{name}" in links, name)
     }
     for project, chapter in [["jihoop","language"], ["jihoop","kernel"], ["jihoop-script","script"], ["libmath","math"]] {
@@ -54,15 +54,3 @@ fn check(lang, path, other, proof) {
     }
     sorted(ids.keys())
 }
-
-assert(check("en", "/", "/ko/", "first-proof") == check("ko", "/ko/", "/", "첫-증명"))
-fn locale_keys(lang) { sorted(json_parse(read_text("site/{lang}.json")).keys()) }
-assert(locale_keys("en") == locale_keys("ko"))
-for file in listdir(root + "/assets") {
-    if file.ends_with(".css") {
-        for url in re.findall(`url\(([^)]+)\)`, read_text("{root}/assets/{file}")) {
-            assert(exists("{root}/assets/{url}"), url)
-        }
-    }
-}
-println("Both locales, project and guide links, assets and four guide examples and the jsh pipeline passed")

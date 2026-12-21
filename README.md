@@ -18,17 +18,21 @@ Each project publishes its own manuals, examples and playground.
 
 The [developer tools](https://jihoop-lang.github.io/#tools) include
 [Folio](https://github.com/jihoop-lang/folio), [tui](https://github.com/jihoop-lang/tui),
-[jpm](https://github.com/jihoop-lang/jpm) for installing commands and [jsh](https://github.com/jihoop-lang/jsh) for running them.
+[jpm](https://github.com/jihoop-lang/jpm) for installing commands,
+[jsh](https://github.com/jihoop-lang/jsh) for running them and
+[jbuild](https://github.com/jihoop-lang/jbuild) for building and testing projects.
 
 ## Preview
 
-Install [Jihoop Script](https://github.com/jihoop-lang/jihoop-script) and [Folio](https://github.com/jihoop-lang/folio) for local preview. From this checkout,
+Install jbuild, [Jihoop Script](https://github.com/jihoop-lang/jihoop-script) and a current [Folio](https://github.com/jihoop-lang/folio) for local preview. From this checkout,
 run the following commands and open [the preview](http://127.0.0.1:4180/).
 
 ```sh
-./build
-jihoop-script tests/site.jhps
-FOLIO_PORT=4180 folio serve out/site
+jbuild build
+jbuild test --list
+jbuild test --show site/translations
+jbuild test site
+jbuild run preview
 ```
 
 The local server serves the organization site. Links under `/jihoop/`,
@@ -38,12 +42,13 @@ those paths. The [workflow](.github/workflows/pages.yml) publishes `out/site/`
 on pushes to `main`.
 
 To check the layout, language switch, keyboard and mobile navigation with
-Chrome, run the following commands in another terminal. Set `CHROME` to a
+Chrome, run the following commands. The [test plan](build.jbuild) starts
+and stops a separate loopback preview. Set `CHROME` to a
 Chromium executable or `BASE` to the deployed website URL ending in `/`.
 
 ```sh
 npm install --prefix out/browser --no-save playwright-core
-NODE_PATH="$PWD/out/browser/node_modules" node tests/browser.mjs
+NODE_PATH="$PWD/out/browser/node_modules" jbuild test browser
 ```
 
 ## Edit the site

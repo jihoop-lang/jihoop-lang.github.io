@@ -76,6 +76,7 @@ h1 img{display:block;width:clamp(350px,34.7vw,538px);height:auto}
 h2{font-size:clamp(1.95rem,2.7vw,2.5rem);letter-spacing:-.055em;line-height:1.22}
 .cards,.tools{display:grid;gap:clamp(20px,1.75vw,28px);margin-top:26px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools a:last-child:nth-child(odd){grid-column:1/-1}
 .project{
   display:flex;
   flex-direction:column;

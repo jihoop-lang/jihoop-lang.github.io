@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 
 const {chromium} = createRequire(import.meta.url)('playwright-core')
-const base = process.env.BASE || 'http://127.0.0.1:4180/'
+const base = process.env.BASE || process.env.FOLIO_URL || 'http://127.0.0.1:4180/'
 const browser = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {channel: 'chrome'})
 const errors = []
 
@@ -19,7 +19,8 @@ async function visit(options) {
 async function sizes(p) {
   const tools = p.locator('.tools a')
   const jpm = p.locator('.tools a[href="https://github.com/jihoop-lang/jpm"]')
-  assert.equal(await tools.count(), 4)
+  assert.equal(await tools.count(), 5)
+  assert.equal(await p.locator('.tools a[href="https://github.com/jihoop-lang/jbuild"] strong').innerText(), 'jbuild')
   assert.equal(await jpm.locator('strong').innerText(), 'jpm')
   assert.match(await jpm.innerText(), /Jihoop Script/)
   assert(await jpm.isVisible())
@@ -27,7 +28,7 @@ async function sizes(p) {
     await p.setViewportSize({width, height: 850})
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width))
     const rows = await tools.evaluateAll(items => items.map(item => item.getBoundingClientRect().top))
-    assert.equal(new Set(rows).size, width > 880 ? 2 : 4, String(width))
+    assert.equal(new Set(rows).size, width > 880 ? 3 : 5, String(width))
     assert(await p.evaluate(() => [...document.images].every(i => i.naturalWidth > 0)))
   }
 }
