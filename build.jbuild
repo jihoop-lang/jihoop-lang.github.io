@@ -2,6 +2,7 @@ build {
     exec "mkdir" "-p" "out/site/ko"
     exec "${script}" "site/build.jhps"
     exec "cp" "-R" "site/assets" "out/site/"
+    exec "cp" "site/google074a114349c84af0.html" "out/site/google074a114349c84af0.html"
     exec "touch" "out/site/.nojekyll"
 }
 
@@ -14,6 +15,9 @@ target preview "Serve the local homepage with Folio" {
 
 group site "English and Korean homepages" {
     before { needs build }
+    test search-verification "Publish the Google Search Console ownership file at the site root" {
+        exec "cmp" "site/google074a114349c84af0.html" "out/site/google074a114349c84af0.html"
+    }
     test navigation "Check links, examples, image labels and matching anchors in both locales" {
         script `
             import "testing/pages.jhps" { check }
