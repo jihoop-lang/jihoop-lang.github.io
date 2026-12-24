@@ -22,6 +22,11 @@ The [developer tools](https://jihoop-lang.github.io/#tools) include
 [jsh](https://github.com/jihoop-lang/jsh) for running them and
 [jbuild](https://github.com/jihoop-lang/jbuild) for building and testing projects.
 
+Browse the [project manuals](https://jihoop-lang.github.io/#manuals) or
+[한국어 설명서](https://jihoop-lang.github.io/ko/#manuals) by task. Each project
+owns its English and Korean chapters in `docs/`. To preview one of these
+manuals, run `folio dev` from its checkout.
+
 ## Preview
 
 Install jbuild, [Jihoop Script](https://github.com/jihoop-lang/jihoop-script) and a current [Folio](https://github.com/jihoop-lang/folio) for local preview. From this checkout,

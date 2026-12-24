@@ -36,6 +36,13 @@ async function sizes(p) {
 try {
   const page = await visit()
   await sizes(page)
+  const search = page.locator('#manuals input')
+  await search.fill('png')
+  assert.equal(await page.locator('.directory li:visible strong').innerText(), 'image')
+  await search.fill('no-such-manual')
+  assert(await page.locator('#manuals [role=status]').isVisible())
+  await search.fill('')
+  assert.equal(await page.locator('.directory li:visible').count(), 10)
   assert.equal(await page.locator('html').getAttribute('lang'), 'en')
   await page.locator('nav a[href="#guides"]').click()
   const tabs = page.getByRole('tab')

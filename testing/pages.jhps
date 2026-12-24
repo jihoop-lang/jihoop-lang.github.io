@@ -5,6 +5,8 @@ let host = "https://jihoop-lang.github.io"
 let repo = "https://github.com/jihoop-lang"
 let projects = ["jihoop", "jihoop-script", "libmath"]
 
+let manuals = ["jbuild", "folio", "jihoop-boot", "jem", "jterm", "jway", "gui", "tui", "image", "compress"]
+
 pub fn check(lang, path, other, proof) {
     let html = read_text(root + path + "index.html")
     assert("<html lang=\"{lang}\">" in html)
@@ -22,11 +24,16 @@ pub fn check(lang, path, other, proof) {
         if url == repo || url.starts_with(repo + "/") { continue }
         let local = if url.starts_with(host + "/") { url[len(host):] } else { url }
         assert(local.starts_with("/") && !local.starts_with("//"), url)
-        if local.split("/")[1] in projects + ["jsh"] { continue }
+        if local.split("/")[1] in projects + manuals + ["jsh"] { continue }
         let file = if local.ends_with("/") { local + "index.html" } else { local }
         assert(exists(root + file), file)
     }
     assert(other in links)
+    for name in manuals {
+        for suffix in ["", "start/", "troubleshooting/"] {
+            assert("/{name}{path}{suffix}" in links, name + suffix)
+        }
+    }
     for name in projects {
         assert("/{name}/" in links && "/{name}/docs{path}" in links, name)
     }

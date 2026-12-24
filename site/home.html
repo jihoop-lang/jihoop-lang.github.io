@@ -41,6 +41,7 @@
       <nav id="nav" aria-label="$nav">
         <a href="#projects">$projects</a>
         <a href="#guides">$guides</a>
+        <a href="#manuals">$manuals</a>
         <a href="#tools">$tools</a>
       </nav>
       <a class="github" href="https://github.com/jihoop-lang" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
@@ -80,6 +81,32 @@ $choices
 $examples
         </div>
       </div>
+    </section>
+    <section class="wrap section" id="manuals" aria-labelledby="manuals-title">
+      <h2 id="manuals-title">$manuals</h2>
+      <input type="search" aria-label="$filter" placeholder="$filter" hidden>
+      <div class="directory">
+        <h3>$category0</h3>
+        <ul>
+          <li><a href="/jbuild/${loc}"><strong>jbuild</strong></a><a href="/jbuild/${loc}start/">$task_jbuild</a><a href="/jbuild/${loc}troubleshooting/">$fix</a></li>
+          <li><a href="/folio/${loc}"><strong>Folio</strong></a><a href="/folio/${loc}start/">$task_folio</a><a href="/folio/${loc}troubleshooting/">$fix</a></li>
+          <li><a href="/jihoop-boot/${loc}"><strong>jihoop-boot</strong></a><a href="/jihoop-boot/${loc}start/">$task_jihoop_boot</a><a href="/jihoop-boot/${loc}troubleshooting/">$fix</a></li>
+        </ul>
+        <h3>$category1</h3>
+        <ul>
+          <li><a href="/jem/${loc}"><strong>Jem</strong></a><a href="/jem/${loc}start/">$task_jem</a><a href="/jem/${loc}troubleshooting/">$fix</a></li>
+          <li><a href="/jterm/${loc}"><strong>jterm</strong></a><a href="/jterm/${loc}start/">$task_jterm</a><a href="/jterm/${loc}troubleshooting/">$fix</a></li>
+          <li><a href="/jway/${loc}"><strong>jway</strong></a><a href="/jway/${loc}start/">$task_jway</a><a href="/jway/${loc}troubleshooting/">$fix</a></li>
+        </ul>
+        <h3>$category2</h3>
+        <ul>
+          <li><a href="/gui/${loc}"><strong>gui</strong></a><a href="/gui/${loc}start/">$task_gui</a><a href="/gui/${loc}troubleshooting/">$fix</a></li>
+          <li><a href="/tui/${loc}"><strong>tui</strong></a><a href="/tui/${loc}start/">$task_tui</a><a href="/tui/${loc}troubleshooting/">$fix</a></li>
+          <li><a href="/image/${loc}"><strong>image</strong></a><a href="/image/${loc}start/">$task_image</a><a href="/image/${loc}troubleshooting/">$fix</a></li>
+          <li><a href="/compress/${loc}"><strong>compress</strong></a><a href="/compress/${loc}start/">$task_compress</a><a href="/compress/${loc}troubleshooting/">$fix</a></li>
+        </ul>
+      </div>
+      <p role="status" hidden>$empty</p>
     </section>
     <section class="wrap section" id="tools" aria-labelledby="tools-title">
       <h2 id="tools-title">$tools</h2>

@@ -55,3 +55,17 @@ tabs.forEach((link, i) => {
   })
 })
 select(0)
+
+const filter = document.querySelector('#manuals input')
+filter.hidden = false
+filter.addEventListener('input', () => {
+  const query = filter.value.trim().toLowerCase()
+  for (const list of document.querySelectorAll('.directory ul')) {
+    for (const row of list.children) {
+      row.hidden = !row.textContent.toLowerCase().includes(query)
+    }
+    list.hidden = !list.querySelector('li:not([hidden])')
+    list.previousElementSibling.hidden = list.hidden
+  }
+  document.querySelector('#manuals [role=status]').hidden = !!document.querySelector('.directory li:not([hidden])')
+})

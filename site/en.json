@@ -32,5 +32,22 @@
   "tui": "Build interactive terminal interfaces with keyboard input and incremental screen updates.",
   "jsh": "Preview a pipeline, run Jihoop Script tools and inspect each command’s exit status.",
   "jpm": "Find, install and update jihoop and Jihoop Script programs in your terminal.",
-  "jbuild": "Build and run projects, browse their tests and run one case, a group or the whole suite."
+  "jbuild": "Build and run projects, browse their tests and run one case, a group or the whole suite.",
+  "manuals": "Project manuals",
+  "fix": "Troubleshooting",
+  "category0": "Build and publish",
+  "category1": "Editors and displays",
+  "category2": "Libraries",
+  "filter": "Filter manuals by project or task",
+  "empty": "No matching manuals.",
+  "task_jbuild": "Bootstrap jbuild and select a test",
+  "task_folio": "Build and preview a manual",
+  "task_jihoop_boot": "Compare the bundled seeds",
+  "task_jem": "Run hello.jhp from the editor",
+  "task_jterm": "Start a shell and check its exit status",
+  "task_jway": "Capture a private Wayland display",
+  "task_gui": "Render the landscape without a display",
+  "task_tui": "Try the gallery and resize labels",
+  "task_image": "Inspect a PNG and read its pixels",
+  "task_compress": "Decode a seven-byte stream"
 }
