@@ -56,16 +56,59 @@ tabs.forEach((link, i) => {
 })
 select(0)
 
-const filter = document.querySelector('#manuals input')
-filter.hidden = false
-filter.addEventListener('input', () => {
-  const query = filter.value.trim().toLowerCase()
-  for (const list of document.querySelectorAll('.directory ul')) {
-    for (const row of list.children) {
-      row.hidden = !row.textContent.toLowerCase().includes(query)
-    }
-    list.hidden = !list.querySelector('li:not([hidden])')
-    list.previousElementSibling.hidden = list.hidden
-  }
-  document.querySelector('#manuals [role=status]').hidden = !!document.querySelector('.directory li:not([hidden])')
+// Project links are usable before the filters load and without JavaScript.
+const search = document.querySelector('.search')
+const input = search.querySelector('input')
+const picker = document.querySelector('.picker')
+const category = picker.querySelector('select')
+const categories = picker.querySelector('.categories')
+const empty = document.querySelector('.empty')
+const total = document.querySelector('#projects output span')
+const projects = [...document.querySelectorAll('.project')].map(card => ({
+  card, text: (card.id + ' ' + card.textContent).toLowerCase()
+}))
+
+// The desktop buttons and mobile menu share their labels and selection.
+const filters = [...category.options].map(option => {
+  const button = document.createElement('button')
+  const count = document.createElement('span')
+  button.append(option.text, ' ', count)
+  button.addEventListener('click', () => {
+    category.value = option.value
+    filterProjects()
+  })
+  categories.append(button)
+  return {option, button, count}
 })
+
+function filterProjects() {
+  const words = input.value.toLowerCase().trim().split(/\s+/)
+  const counts = {all: 0}
+  for (const {card, text} of projects) {
+    const group = card.dataset.category
+    const match = words.every(word => text.includes(word))
+    if (match) {
+      counts.all++
+      counts[group] = (counts[group] || 0) + 1
+    }
+    card.hidden = !match || (category.value !== 'all' && category.value !== group)
+  }
+  for (const {option, button, count} of filters) {
+    count.textContent = counts[option.value] || 0
+    option.label = option.text + ' (' + count.textContent + ')'
+    button.setAttribute('aria-pressed', String(option.selected))
+  }
+  const visible = counts[category.value] || 0
+  total.textContent = visible
+  empty.hidden = visible > 0
+}
+category.addEventListener('change', filterProjects)
+input.addEventListener('input', filterProjects)
+empty.querySelector('button').addEventListener('click', () => {
+  category.value = 'all'
+  input.value = ''
+  filterProjects()
+  input.focus()
+})
+filterProjects()
+search.hidden = picker.hidden = false

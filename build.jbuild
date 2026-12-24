@@ -24,6 +24,13 @@ group site "English and Korean homepages" {
             assert(check("en", "/", "/ko/", "first-proof") == check("ko", "/ko/", "/", "첫-증명"))
         `
     }
+    test projects "List each project once with its localized guides and source repository" {
+        script `
+            import "testing/pages.jhps" { project_cards }
+            project_cards("en", "/")
+            project_cards("ko", "/ko/")
+        `
+    }
     test translations "Match translation keys across languages" {
         script `
             fn locale_keys(lang) { sorted(json_parse(read_text("site/{lang}.json")).keys()) }
@@ -46,7 +53,7 @@ group site "English and Korean homepages" {
 }
 
 group browser "Local Folio preview with Playwright and Chrome" optional {
-    test navigation "Exercise the language switch, keyboard and mobile navigation" {
+    test navigation "Exercise project filters, the language switch, keyboard and mobile navigation" {
         needs build
         env "PATH" "${root}/../folio/out:${path}"
         env "FOLIO_PORT" "0"

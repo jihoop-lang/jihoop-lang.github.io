@@ -6,6 +6,35 @@ let repo = "https://github.com/jihoop-lang"
 let projects = ["jihoop", "jihoop-script", "libmath"]
 
 let manuals = ["jbuild", "folio", "jihoop-boot", "jem", "jterm", "jway", "gui", "tui", "image", "compress"]
+let all_projects = projects + manuals + ["jpm", "jsh"]
+
+pub fn project_cards(lang, path) {
+    let html = read_text(root + path + "index.html")
+    let categories = re.findall(`<option value="([^"]+)"`, html)
+    let seen = []
+    for name, category, card in re.findall(`<article class="project" id="([^"]+)" data-category="([^"]+)">(.*?)</article>`, html, re.S) {
+        seen.push(name)
+        assert(category in categories && category != "all", name)
+        let links = re.findall(`<a [^>]*href="([^"]+)"`, card)
+        assert("{repo}/{name}" in links, name)
+        if name in manuals {
+            for suffix in ["", "start/", "troubleshooting/"] {
+                assert("/{name}{path}{suffix}" in links, name + suffix)
+            }
+        } else if name in projects {
+            assert("/{name}/" in links && "/{name}/docs{path}" in links, name)
+            assert("/{name}/#playground" in links, name)
+        } else if name == "jpm" {
+            for suffix in ["", "#start", "#packages"] {
+                assert("/jpm/?lang={lang}{suffix}" in links, name + suffix)
+            }
+        } else if name == "jsh" {
+            assert("/jsh/?lang={lang}" in links, name)
+            assert("/jsh/docs{path}" in links && "/jsh/docs{path}install/" in links, name)
+        }
+    }
+    assert(sorted(seen) == sorted(all_projects), seen)
+}
 
 pub fn check(lang, path, other, proof) {
     let html = read_text(root + path + "index.html")
@@ -24,22 +53,13 @@ pub fn check(lang, path, other, proof) {
         if url == repo || url.starts_with(repo + "/") { continue }
         let local = if url.starts_with(host + "/") { url[len(host):] } else { url }
         assert(local.starts_with("/") && !local.starts_with("//"), url)
-        if local.split("/")[1] in projects + manuals + ["jsh"] { continue }
+        if local.split("/")[1] in all_projects { continue }
         let file = if local.ends_with("/") { local + "index.html" } else { local }
         assert(exists(root + file), file)
     }
     assert(other in links)
-    for name in manuals {
-        for suffix in ["", "start/", "troubleshooting/"] {
-            assert("/{name}{path}{suffix}" in links, name + suffix)
-        }
-    }
-    for name in projects {
-        assert("/{name}/" in links && "/{name}/docs{path}" in links, name)
-    }
-    for name in projects + ["jbuild", "folio", "tui", "jpm", "jsh", "jihoop-lang.github.io"] {
-        assert("{repo}/{name}" in links, name)
-    }
+    for anchor in ["projects", "manuals", "tools", "guides"] { assert(anchor in ids, anchor) }
+    assert("{repo}/jihoop-lang.github.io" in links)
     for project, chapter in [["jihoop","language"], ["jihoop","kernel"], ["jihoop-script","script"], ["libmath","math"]] {
         assert("/{project}/docs{path}{chapter}/" in links, chapter)
     }
@@ -50,7 +70,7 @@ pub fn check(lang, path, other, proof) {
     let samples = re.findall(`<pre[^>]*><code>(.*?)</code></pre>`, html, re.S)
     assert(len(samples) == 5)
     assert("jsh --plan 'echo red blue red | jtop 1'" in samples[4])
-    assert("/jsh/?lang={lang}#preview" in links)
+    assert("/jsh/docs{path}pipelines/" in links)
     let guide = if lang == "ko" { "CONTRIBUTING.ko.md" } else { "CONTRIBUTING.md" }
     assert("{repo}/.github/blob/main/{guide}" in links)
     let names = ["hello.jhp", "kernel.jhp", "pipeline.jhps", "odd.jhp"]

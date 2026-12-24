@@ -1,9 +1,12 @@
-        <article class="project $key">
-          <img src="/assets/$illustration.svg" width="54" height="48" alt="">
-          <h3><a href="/$project/">$name<svg aria-hidden="true"><use href="#visit"/></svg></a><code>$suffix</code></h3>
+        <article class="project" id="$project" data-category="$category">
+          <h3>
+            <img src="/assets/$illustration.svg" width="36" height="32" alt="">
+            <a href="$home">$name<svg aria-hidden="true"><use href="#visit"/></svg></a>$suffix
+          </h3>
+          <a class="repo" href="https://github.com/jihoop-lang/$project" aria-label="$name GitHub" title="$name GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
           <p>$description</p>
           <div class="links">
-            <a href="/$project/docs/$loc" aria-label="$name $docs"><svg aria-hidden="true"><use href="#book"/></svg>$docs</a>
-            <a href="https://github.com/jihoop-lang/$project" aria-label="$name GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            <a href="$guide" aria-label="$name $task"><svg aria-hidden="true"><use href="#book"/></svg>$task</a>
+            <a href="$more" aria-label="$name $label">$label</a>
           </div>
         </article>

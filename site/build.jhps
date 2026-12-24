@@ -37,10 +37,44 @@ fn render(template, values) {
 }
 
 let projects = [
-    ["jihoop", "jihoop", "jihoop", "computer", ".jhp"],
-    ["script", "jihoop-script", "Jihoop Script", "typewriter", ".jhps"],
-    ["math", "libmath", "libmath", "board", "@libmath"]
+    ["core", "jihoop", "jihoop", "computer", ".jhp"],
+    ["core", "jihoop-script", "Jihoop Script", "typewriter", ".jhps"],
+    ["core", "libmath", "libmath", "board", "@libmath"],
+    ["tools", "jbuild", "jbuild", "review", ""],
+    ["tools", "folio", "Folio", "book", ""],
+    ["tools", "jpm", "jpm", "parcel", ""],
+    ["tools", "jihoop-boot", "jihoop-boot", "chip", ""],
+    ["workspace", "jem", "Jem", "pencil", ""],
+    ["workspace", "jsh", "jsh", "shell", ""],
+    ["workspace", "jterm", "jterm", "terminal", ""],
+    ["workspace", "jway", "jway", "windows", ""],
+    ["libraries", "gui", "gui", "palette", ""],
+    ["libraries", "tui", "tui", "panels", ""],
+    ["libraries", "image", "image", "picture", ""],
+    ["libraries", "compress", "compress", "archive", ""]
 ]
+
+fn project_links(t, category, project) {
+    let base = "/{project}/"
+    let docs = base + "docs/" + t.loc
+    let localized = base + "?lang=" + t.lang
+    if category == "core" {
+        return {"home": base, "guide": docs, "task": t.docs,
+                "more": base + "#playground", "label": t.tryIt}
+    }
+    if project == "jsh" {
+        return {"home": localized, "guide": docs, "task": t.docs,
+                "more": docs + "install/", "label": t.install}
+    }
+    if project == "jpm" {
+        return {"home": localized, "guide": localized + "#start", "task": t.install,
+                "more": localized + "#packages", "label": t.packages}
+    }
+    let manual = base + t.loc
+    {"home": manual, "guide": manual + "start/", "task": t["task_" + project],
+     "more": manual + "troubleshooting/", "label": t.fix}
+}
+
 let guides = [
     ["language", "hello.jhp", "jihoop", "language", "hello"],
     ["kernel", "kernel.jhp", "jihoop", "kernel", "kernel"],
@@ -48,6 +82,7 @@ let guides = [
     ["math", "odd.jhp", "libmath", "math", ""]
 ]
 
+let card = read_text("site/card.html")
 for lang in ["en", "ko"] {
     let ko = lang == "ko"
     let loc = if ko { "ko/" } else { "" }
@@ -59,14 +94,20 @@ for lang in ["en", "ko"] {
     t.other = if ko { "en" } else { "ko" }
     t.otherUrl = if ko { "/" } else { "/ko/" }
     t.canonical = "https://jihoop-lang.github.io/{loc}"
+    let featured = []
     let cards = []
     let choices = []
     let examples = []
-    for key, project, name, illustration, suffix in projects {
-        cards.push(render(read_text("site/card.html"), {
-            "key": key, "project": project, "name": name, "illustration": illustration,
-            "suffix": suffix, "description": t[key], "docs": t.docs, "loc": loc
-        }))
+    for category, project, name, illustration, suffix in projects {
+        let list = if category == "core" { featured } else { cards }
+        let item = project_links(t, category, project)
+        item.category = category
+        item.project = project
+        item.name = name
+        item.illustration = illustration
+        item.suffix = if suffix == "" { "" } else { "<code>{suffix}</code>" }
+        item.description = t[project]
+        list.push(render(card, item))
     }
     for key, file, project, chapter, example in guides {
         let doc = "/{project}/docs/{loc}{chapter}/"
@@ -79,6 +120,7 @@ for lang in ["en", "ko"] {
             "read": t.read, "target": target, "label": label
         }))
     }
+    t.featured = featured.join("")[:-1]
     t.cards = cards.join("")[:-1]
     t.choices = choices.join("")[:-1]
     t.examples = examples.join("")[:-1]
