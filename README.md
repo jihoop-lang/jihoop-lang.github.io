@@ -44,23 +44,23 @@ links still point into the directory.
 ## Try jsh · jsh 사용하기
 
 The [pipeline example](https://jihoop-lang.github.io/#pipeline) uses Git and
-[Jihoop 0.20.0 or later](https://jihoop-lang.github.io/jihoop/#install).
+[Jihoop 0.20.1 or later](https://jihoop-lang.github.io/jihoop/#install).
 Use `jihoop install jsh` or supply the repository URL with
 `jihoop install https://github.com/jihoop-lang/jsh.git`.
 
 [파이프라인 예제](https://jihoop-lang.github.io/ko/#pipeline)를 실행하려면
-Git과 [Jihoop 0.20.0 이상](https://jihoop-lang.github.io/jihoop/#install)을 준비하세요.
+Git과 [Jihoop 0.20.1 이상](https://jihoop-lang.github.io/jihoop/#install)을 준비하세요.
 `jihoop install jsh`를 쓰거나 `jihoop install https://github.com/jihoop-lang/jsh.git`으로
 저장소를 직접 지정하세요.
 
 ## Preview
 
-Install [Jihoop 0.20.0 or later](https://jihoop-lang.github.io/jihoop/#install).
+Install [Jihoop 0.20.1 or later](https://jihoop-lang.github.io/jihoop/#install).
 The site builds offline. To open [a local preview](http://127.0.0.1:4180/), put
 [Folio](https://github.com/jihoop-lang/folio) on your `PATH` or build it in
 a sibling checkout at `../folio`.
 
-[Jihoop 0.20.0 이상](https://jihoop-lang.github.io/jihoop/#install)을 설치하세요.
+[Jihoop 0.20.1 이상](https://jihoop-lang.github.io/jihoop/#install)을 설치하세요.
 사이트를 빌드할 때 인터넷 연결은 필요 없습니다.
 [로컬 미리보기](http://127.0.0.1:4180/)를 열려면 `PATH`에 Folio를 추가하거나
 `../folio`에 빌드해 두세요.
