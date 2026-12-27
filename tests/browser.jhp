@@ -1,0 +1,10 @@
+import std.task { Context, run }
+import "../site/build.jhp" as pages
+
+// Exercise project filters, the language switch, keyboard and mobile navigation.
+pub fn test_navigation(ctx: *Context) {
+    pages.build(ctx)
+    pages.server(ctx, "0")
+    ctx.timeout_ms = 180000
+    run(ctx, ["folio", "serve", "out/site", "--", "node", "tests/browser.mjs"])
+}

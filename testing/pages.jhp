@@ -1,0 +1,166 @@
+// Inspect the generated HTML, independently of the templates and their data.
+import std.arena { buffer }
+import std.string { append, to_c, view }
+import std.task { Context, read, write }
+import std.testing { expect, expect_equal, fail }
+import std.text { starts_with, ends_with, contains, index_of, count, trim, split, replace }
+import std.option { Some, None }
+import std.vec
+import libjihoop.platform { os_file_info, OS_REGULAR }
+import "../site/build.jhp" as pages
+
+pub fn exists(ctx: *Context, path: str) -> bool {
+    let info = os_file_info(to_c(ctx.mem, path), false)
+    info.status == 0 && info.kind == OS_REGULAR
+}
+
+// One fresh build per selection. Each test process starts at the project root.
+pub fn preview(ctx: *Context) {
+    let marker = format(ctx.mem, f"{ctx.work}/ready")
+    if !exists(ctx, marker) {
+        pages.build(ctx)
+        write(ctx, marker, "ok")
+    }
+}
+
+pub fn before(text: str, delimiter: str) -> str {
+    match index_of(text, delimiter) {
+        Some(i) => str(text[..i])
+        None => { fail("unterminated markup"); "" }
+    }
+}
+
+fn matches(ctx: *Context, text: str, start: str, end: str) -> []str {
+    let items = vec.new(str, ctx.mem)
+    for i, item in split(text, start) {
+        if i != 0 { vec.push(items, before(item, end)) }
+    }
+    vec.view(items)
+}
+
+fn has(values: []str, wanted: str) -> bool {
+    for value in values { if value == wanted { return true } }
+    false
+}
+
+fn required(values: []str, wanted: str) {
+    if !has(values, wanted) { fail(wanted) }
+}
+
+pub fn same(left: []str, right: []str) {
+    expect_equal(left.len, right.len)
+    for i, name in left {
+        for prior in left[..i] { if prior == name { fail(name) } }
+        required(right, name)
+    }
+}
+
+fn core(name: str) -> bool { name == "jihoop" || name == "libmath" }
+
+fn projects() -> [12]str {
+    ["jihoop", "libmath", "folio", "jihoop-boot", "jem", "jsh", "jterm", "jway",
+        "gui", "tui", "image", "compress"]
+}
+
+pub fn cards(ctx: *Context, lang: str, path: str) {
+    let a = ctx.mem
+    let html = read(ctx, format(a, f"out/site{path}index.html"))
+    let categories = matches(ctx, html, `<option value="`, "\"")
+    let names = vec.new(str, a)
+    for card in matches(ctx, html, `<article class="project"`, "</article>") {
+        let name = matches(ctx, card, ` id="`, "\"")[0]
+        let category = matches(ctx, card, ` data-category="`, "\"")[0]
+        vec.push(names, name)
+        required(categories, category)
+        expect(category != "all")
+        let links = matches(ctx, card, ` href="`, "\"")
+        required(links, format(a, f"https://github.com/jihoop-lang/{name}"))
+        if core(name) {
+            required(links, format(a, f"/{name}/"))
+            required(links, format(a, f"/{name}/docs{path}"))
+            required(links, format(a, f"/{name}/#playground"))
+        } else if name == "jsh" {
+            required(links, format(a, f"/jsh/?lang={lang}"))
+            required(links, format(a, f"/jsh/docs{path}"))
+            required(links, format(a, f"/jsh/docs{path}install/"))
+        } else {
+            for suffix in ["", "start/", "troubleshooting/"] {
+                required(links, format(a, f"/{name}{path}{suffix}"))
+            }
+        }
+    }
+    same(vec.view(names), projects())
+}
+
+fn link(ctx: *Context, ids: []str, url: str) {
+    if starts_with(url, "#") { required(ids, str(url[1..])); return }
+    let repo: str = "https://github.com/jihoop-lang"
+    if url == repo || starts_with(url, "https://github.com/jihoop-lang/") { return }
+    let host: str = "https://jihoop-lang.github.io"
+    let local = if starts_with(url, "https://jihoop-lang.github.io/") { str(url[host.len..]) } else { url }
+    if !starts_with(local, "/") || starts_with(local, "//") || contains(local, "..") { fail(url) }
+    for name in projects() {
+        if starts_with(local, format(ctx.mem, f"/{name}/")) { return }
+    }
+    let suffix = if ends_with(local, "/") { "index.html" } else { "" }
+    if !exists(ctx, format(ctx.mem, f"out/site{local}{suffix}")) { fail(url) }
+}
+
+fn plain(ctx: *Context, markup: str) -> str {
+    let out = buffer(ctx.mem)
+    for i, piece in split(markup, "<") {
+        if i == 0 { append(out, piece); continue }
+        let tag = before(piece, ">")
+        append(out, piece[tag.len + 1..])
+    }
+    var text = str(view(out))
+    for pair in [["&lt;", "<"], ["&gt;", ">"], ["&quot;", "\""], ["&#x27;", "'"], ["&amp;", "&"]] {
+        text = replace(ctx.mem, text, str(pair[0]), str(pair[1]))
+    }
+    text
+}
+
+pub fn check(ctx: *Context, lang: str, path: str, other: str, proof: str) -> []str {
+    let a = ctx.mem
+    let html = read(ctx, format(a, f"out/site{path}index.html"))
+    expect(contains(html, format(a, f"<html lang=\"{lang}\">")))
+    expect(contains(html, format(a, f"<link rel=\"canonical\" href=\"https://jihoop-lang.github.io{path}\">")))
+    expect_equal(count(html, "<h1 "), 1)
+    for img in matches(ctx, html, "<img ", ">") { expect(contains(img, " alt=")) }
+    let ids = matches(ctx, html, ` id="`, "\"")
+    same(ids, ids)
+    let links = matches(ctx, html, ` href="`, "\"")
+    for url in links { link(ctx, ids, url) }
+    for url in matches(ctx, html, ` src="`, "\"") { link(ctx, ids, url) }
+    required(links, other)
+    for anchor in ["projects", "manuals", "tools", "guides"] { required(ids, str(anchor)) }
+    required(links, "https://github.com/jihoop-lang/jihoop-lang.github.io")
+    for chapter in ["start", "language", "kernel", "tasks", "testing", "packages", "tools"] {
+        required(links, format(a, f"/jihoop/docs{path}{chapter}/"))
+    }
+    for url in ["/jihoop/#learn", "/jihoop/#challenges", "/jihoop/?example=hello#playground",
+        "/jihoop/?example=learn/switch#playground", "/jihoop/?example=learn/pipeline#playground",
+        "/libmath/?example=switches#playground"] { required(links, str(url)) }
+    required(links, format(a, f"/libmath/docs{path}math/#{proof}"))
+    required(links, format(a, f"/jsh/docs{path}pipelines/"))
+    let guide = if lang == "ko" { "CONTRIBUTING.ko.md" } else { "CONTRIBUTING.md" }
+    required(links, format(a, f"https://github.com/jihoop-lang/.github/blob/main/{guide}"))
+    let samples = matches(ctx, html, "<code>", "</code>")
+    let programs = matches(ctx, html, `<pre tabindex="0"><code>`, "</code></pre>")
+    expect_equal(programs.len, 5)
+    expect(starts_with(programs[4], "jihoop install jsh\n"))
+    expect(contains(programs[4], `export PATH="$HOME/.local/bin:$PATH"`))
+    expect(contains(programs[4], "jsh --plan 'echo red blue red | wc -w'"))
+    expect(contains(programs[4], "jsh -c 'echo red blue red | wc -w'"))
+    required(samples, "decide")
+    required(samples, "?")
+    let outputs = matches(ctx, html, "<samp>", "</samp>")
+    expect_equal(outputs.len, 4)
+    for i, output in ["Hello, jihoop!", "true false true", "20", "false true false"] {
+        expect_equal(outputs[i], str(output))
+    }
+    for i, name in ["hello.jhp", "switch.jhp", "pipeline.jhp", "switches.jhp"] {
+        expect_equal(plain(ctx, programs[i]), trim(read(ctx, format(a, f"site/examples/{name}"))))
+    }
+    ids
+}

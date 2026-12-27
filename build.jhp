@@ -1,0 +1,12 @@
+import std.build { Context, run }
+import "site/build.jhp" as pages
+
+// Render the English and Korean homepages and copy their assets.
+pub fn build(ctx: *Context) { pages.build(ctx) }
+
+// Open the current site on a local Folio server.
+pub fn preview(ctx: *Context) {
+    build(ctx)
+    pages.server(ctx, "4180")
+    run(ctx, ["folio", "serve", "out/site"])
+}

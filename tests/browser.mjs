@@ -20,8 +20,8 @@ async function sizes(p) {
   const cards = p.locator('.project:visible')
   const tools = p.locator('#tools .project:visible')
   const actions = p.locator('.actions a:visible')
-  assert.equal(await cards.count(), 15)
-  assert.equal(await tools.count(), 12)
+  assert.equal(await cards.count(), 12)
+  assert.equal(await tools.count(), 10)
   assert.deepEqual(await actions.evaluateAll(links => links.map(link => link.getAttribute('href'))),
     ['/jihoop/#learn', '/jihoop/#challenges'])
   for (const width of [320, 360, 390, 680, 681, 768, 880, 881, 1024, 1280, 1300, 1440, 1920]) {
@@ -30,7 +30,7 @@ async function sizes(p) {
     assert(await actions.evaluateAll(links => links.length === 2 &&
       links[0].getBoundingClientRect().top === links[1].getBoundingClientRect().top), 'Lesson buttons at ' + width)
     const rows = await tools.evaluateAll(items => items.map(item => item.getBoundingClientRect().top))
-    assert.equal(new Set(rows).size, width <= 680 ? 12 : width <= 880 ? 6 : width < 1300 ? 4 : 3, String(width))
+    assert.equal(new Set(rows).size, width <= 680 ? 10 : width < 1300 ? 5 : 3, String(width))
     const crowded = await cards.evaluateAll(items => items.filter(item => {
       const box = selector => item.querySelector(selector).getBoundingClientRect()
       return box('h3 a').top >= box('h3 img').bottom ||
@@ -44,12 +44,16 @@ async function sizes(p) {
 }
 
 async function filterProjects(p, lang) {
+  const path = lang === 'ko' ? 'ko/' : ''
+  assert.equal((await p.locator('#pipeline code').textContent()).split('\n')[0], 'jihoop install jsh')
+  assert.deepEqual(await p.locator('.workflow a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
+    ['tasks', 'testing', 'packages', 'tools'].map(topic => '/jihoop/docs/' + path + topic + '/'))
   const search = p.getByRole('searchbox')
   const buttons = p.locator('.categories button')
   const menu = p.locator('.picker select')
   const visible = p.locator('.project:visible')
   const ids = () => visible.evaluateAll(items => items.map(item => item.id))
-  assert.deepEqual(await buttons.locator('span').allTextContents(), ['15', '3', '4', '4', '4'])
+  assert.deepEqual(await buttons.locator('span').allTextContents(), ['12', '2', '2', '4', '4'])
   await search.fill('  PNG  ')
   assert.deepEqual(await ids(), ['image'])
   assert.deepEqual(await buttons.locator('span').allTextContents(), ['1', '0', '0', '0', '1'])
@@ -58,7 +62,7 @@ async function filterProjects(p, lang) {
   assert(await p.locator('.empty').isVisible())
   await p.locator('.empty button').click()
   assert.equal(await search.inputValue(), '')
-  assert.equal(await visible.count(), 15)
+  assert.equal(await visible.count(), 12)
   assert.equal(await buttons.first().getAttribute('aria-pressed'), 'true')
   await buttons.nth(3).click()
   assert.deepEqual(await ids(), ['jem', 'jsh', 'jterm', 'jway'])
@@ -79,16 +83,16 @@ async function filterProjects(p, lang) {
   const rows = await visible.evaluateAll(items => items.map(item => item.getBoundingClientRect().top))
   assert.equal(new Set(rows).size, 2)
   await buttons.first().click()
-  await search.fill('jihoop-script')
-  assert.deepEqual(await ids(), ['jihoop-script'])
+  await search.fill(lang === 'ko' ? '패키지' : 'packages')
+  assert.deepEqual(await ids(), ['jihoop'])
   await search.fill('')
-  assert.equal(await visible.count(), 15)
+  assert.equal(await visible.count(), 12)
 }
 
 const guides = [
   ['hello.jhp', 'Hello, jihoop!', '/jihoop/?example=hello#playground'],
   ['switch.jhp', 'true false true', '/jihoop/?example=learn/switch#playground'],
-  ['pipeline.jhps', '20', '/jihoop-script/?example=script/pipeline.jhps#playground'],
+  ['pipeline.jhp', '20', '/jihoop/?example=learn/pipeline#playground'],
   ['switches.jhp', 'false true false', '/libmath/?example=switches#playground']
 ]
 

@@ -1,0 +1,135 @@
+import std.build { Context, context, read, files, publish_file, mkdir, getenv, set_env }
+import std.arena { buffer }
+import std.string { append, view }
+import std.text { trim }
+import std.hashmap { Map }
+import "templates.jhp" { fields, translations, lookup, add, render, hint, escape, highlight }
+
+struct Project { category: str, repo: str, name: str, illustration: str, suffix: str }
+
+fn projects() -> [12]Project {
+    [
+        Project { category: "core", repo: "jihoop", name: "Jihoop", illustration: "computer", suffix: ".jhp" },
+        Project { category: "core", repo: "libmath", name: "libmath", illustration: "board", suffix: "@libmath" },
+        Project { category: "tools", repo: "folio", name: "Folio", illustration: "book", suffix: "" },
+        Project { category: "tools", repo: "jihoop-boot", name: "jihoop-boot", illustration: "chip", suffix: "" },
+        Project { category: "workspace", repo: "jem", name: "Jem", illustration: "pencil", suffix: "" },
+        Project { category: "workspace", repo: "jsh", name: "jsh", illustration: "shell", suffix: "" },
+        Project { category: "workspace", repo: "jterm", name: "jterm", illustration: "terminal", suffix: "" },
+        Project { category: "workspace", repo: "jway", name: "jway", illustration: "windows", suffix: "" },
+        Project { category: "libraries", repo: "gui", name: "gui", illustration: "palette", suffix: "" },
+        Project { category: "libraries", repo: "tui", name: "tui", illustration: "panels", suffix: "" },
+        Project { category: "libraries", repo: "image", name: "image", illustration: "picture", suffix: "" },
+        Project { category: "libraries", repo: "compress", name: "compress", illustration: "archive", suffix: "" },
+    ]
+}
+
+struct Guide { key: str, file: str, project: str, chapter: str, example: str, output: str }
+
+fn guides() -> [4]Guide {
+    [
+        Guide { key: "language", file: "hello.jhp", project: "jihoop", chapter: "language", example: "hello", output: "Hello, jihoop!" },
+        Guide { key: "kernel", file: "switch.jhp", project: "jihoop", chapter: "kernel", example: "learn/switch", output: "true false true" },
+        Guide { key: "pipeline", file: "pipeline.jhp", project: "jihoop", chapter: "language", example: "learn/pipeline", output: "20" },
+        Guide { key: "math", file: "switches.jhp", project: "libmath", chapter: "math", example: "switches", output: "false true false" },
+    ]
+}
+
+fn card(t: *Map(str, str), p: Project, template: str) -> str {
+    let mem = t.mem
+    let data = fields(mem)
+    add(data, "category", p.category)
+    add(data, "project", p.repo)
+    add(data, "name", p.name)
+    add(data, "illustration", p.illustration)
+    add(data, "suffix", if p.suffix == "" { "" } else { format(mem, f"<code>{p.suffix}</code>") })
+    add(data, "description", lookup(t, p.repo))
+    let base = format(mem, f"/{p.repo}/")
+    let loc = lookup(t, "loc")
+    let lang = lookup(t, "lang")
+    let docs = format(mem, f"{base}docs/{loc}")
+    if p.category == "core" || p.repo == "jsh" {
+        let shell = p.repo == "jsh"
+        add(data, "home", if shell { format(mem, f"{base}?lang={lang}") } else { base })
+        add(data, "guide", docs)
+        add(data, "task", lookup(t, "docs"))
+        add(data, "more", if shell { format(mem, f"{docs}install/") } else { format(mem, f"{base}#playground") })
+        add(data, "label", lookup(t, if shell { "install" } else { "tryIt" }))
+    } else {
+        add(data, "home", format(mem, f"{base}{loc}"))
+        add(data, "guide", format(mem, f"{base}{loc}start/"))
+        add(data, "task", lookup(t, format(mem, f"task_{p.repo}")))
+        add(data, "more", format(mem, f"{base}{loc}troubleshooting/"))
+        add(data, "label", lookup(t, "fix"))
+    }
+    render(template, data)
+}
+
+fn page(ctx: *Context, lang: str) {
+    let mem = ctx.mem
+    let ko = lang == "ko"
+    let loc: str = if ko { "ko/" } else { "" }
+    let t = translations(ctx, lang)
+    add(t, "lang", lang)
+    add(t, "guideFile", if ko { "CONTRIBUTING.ko.md" } else { "CONTRIBUTING.md" })
+    add(t, "loc", loc)
+    add(t, "other", if ko { "en" } else { "ko" })
+    add(t, "otherUrl", if ko { "/" } else { "/ko/" })
+    add(t, "canonical", format(mem, f"https://jihoop-lang.github.io/{loc}"))
+    let template = read(ctx, "site/card.html")
+    let featured = buffer(mem)
+    let cards = buffer(mem)
+    for p in projects() {
+        append(if p.category == "core" { featured } else { cards }, card(t, p, template))
+    }
+    let tab = read(ctx, "site/tab.html")
+    let example = read(ctx, "site/example.html")
+    let choices = buffer(mem)
+    let examples = buffer(mem)
+    for g in guides() {
+        let data = fields(mem)
+        let link = format(mem, f"/{g.project}/docs/{loc}{g.chapter}/")
+        let fragment = if ko { "#첫-증명" } else { "#first-proof" }
+        let source = trim(read(ctx, format(mem, f"site/examples/{g.file}")))
+        add(data, "key", g.key)
+        add(data, "doc", if g.key == "math" { format(mem, f"{link}{fragment}") } else { link })
+        add(data, "title", lookup(t, format(mem, f"{g.key}Guide")))
+        add(data, "file", g.file)
+        add(data, "code", highlight(mem, source))
+        add(data, "read", lookup(t, "read"))
+        add(data, "target", format(mem, f"/{g.project}/?example={g.example}#playground"))
+        add(data, "label", lookup(t, "edit"))
+        add(data, "output", lookup(t, "output"))
+        add(data, "result", escape(mem, g.output))
+        add(data, "hint", hint(mem, lookup(t, format(mem, f"{g.key}Hint"))))
+        append(choices, render(tab, data))
+        append(examples, render(example, data))
+    }
+    add(t, "featured", str(view(featured)))
+    add(t, "cards", str(view(cards)))
+    add(t, "choices", str(view(choices)))
+    add(t, "examples", str(view(examples)))
+    let html = render(read(ctx, "site/home.html"), t)
+    publish_file(ctx, format(mem, f"out/site/{loc}index.html"), html)
+}
+
+pub fn build(ctx: *Context) {
+    mkdir(ctx, "out/site/ko")
+    mkdir(ctx, "out/site/assets")
+    page(ctx, "en")
+    page(ctx, "ko")
+    for path in files(ctx, "site/assets") {
+        publish_file(ctx, format(ctx.mem, f"out/{path}"), read(ctx, path))
+    }
+    let verification = "site/google074a114349c84af0.html"
+    publish_file(ctx, format(ctx.mem, f"out/{verification}"), read(ctx, verification))
+    publish_file(ctx, "out/site/.nojekyll", "")
+}
+
+pub fn server(ctx: *Context, port: str) {
+    let path = getenv(ctx, "PATH")
+    set_env(ctx, "PATH", format(ctx.mem, f"{ctx.root}/../folio/out:{path}"))
+    set_env(ctx, "FOLIO_PORT", port)
+}
+
+fn main(argc: i64, argv: **u8) { build(context(argc, argv)) }

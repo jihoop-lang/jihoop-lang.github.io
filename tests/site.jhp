@@ -1,0 +1,65 @@
+import std.task { Context, entries, read }
+import std.testing { expect, expect_equal }
+import std.text { ends_with, split }
+import std.json
+import "../site/templates.jhp" { translations, lookup, fields, add, render, hint, escape, highlight }
+import "../testing/pages.jhp" { preview, check, same, cards, exists, before }
+
+// Publish the Google Search Console ownership file at the site root.
+pub fn test_search_verification(ctx: *Context) {
+    preview(ctx)
+    expect_equal(read(ctx, "out/site/google074a114349c84af0.html"), read(ctx, "site/google074a114349c84af0.html"))
+    expect_equal(read(ctx, "out/site/.nojekyll"), "")
+}
+
+// Check links, examples, image labels and matching anchors in both locales.
+pub fn test_navigation(ctx: *Context) {
+    preview(ctx)
+    same(check(ctx, "en", "/", "/ko/", "first-proof"), check(ctx, "ko", "/ko/", "/", "첫-증명"))
+}
+
+// List each project once with its localized guides and source repository.
+pub fn test_projects(ctx: *Context) {
+    preview(ctx)
+    cards(ctx, "en", "/")
+    cards(ctx, "ko", "/ko/")
+}
+
+// Match translation keys across languages.
+pub fn test_translations(ctx: *Context) {
+    let en = translations(ctx, "en")
+    let ko = translations(ctx, "ko")
+    expect_equal(en.count, ko.count)
+    let data = json.decode(ctx.mem, read(ctx, "site/en.json"))
+    var item = data.first
+    while item != null {
+        expect(lookup(ko, str(item.key)).len > 0)
+        item = item.next
+    }
+}
+
+// Interpolate fields once and escape both prose and highlighted code.
+pub fn test_rendering(ctx: *Context) {
+    let data = fields(ctx.mem)
+    add(data, "name", "$lang")
+    add(data, "lang", "한국어")
+    expect_equal(render("${name}($lang) $$", data), "$lang(한국어) $")
+    expect_equal(escape(ctx.mem, "'\"<&>"), "&#x27;&quot;&lt;&amp;&gt;")
+    expect_equal(hint(ctx.mem, "Use \x60x\x60."), "Use <code>x</code>.")
+    expect_equal(highlight(ctx.mem, "if a < 2"), `<span class="kw">if</span> a &lt; <span class="num">2</span>`)
+}
+
+// Resolve every stylesheet URL and check the published assets byte for byte.
+pub fn test_assets(ctx: *Context) {
+    preview(ctx)
+    for file in entries(ctx, "site/assets") {
+        let data = read(ctx, format(ctx.mem, f"out/site/assets/{file}"))
+        expect_equal(data, read(ctx, format(ctx.mem, f"site/assets/{file}")))
+        if !ends_with(file, ".css") { continue }
+        for i, tail in split(data, "url(") {
+            if i == 0 { continue }
+            let url = before(tail, ")")
+            expect(exists(ctx, format(ctx.mem, f"out/site/assets/{url}")))
+        }
+    }
+}

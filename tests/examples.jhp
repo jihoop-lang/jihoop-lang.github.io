@@ -1,0 +1,37 @@
+import std.task { Context, read, write }
+import std.testing { expect_command, exact, includes }
+import std.text { replace }
+import std.json { encode_string }
+
+// Print a greeting with one line of Jihoop.
+pub fn test_hello(ctx: *Context) {
+    expect_command(ctx, [ctx.compiler, "run", "--offline", "site/examples/hello.jhp"], 0, exact("Hello, jihoop!\n"), exact(""))
+}
+
+// Prove that flipping a switch twice restores the original state.
+pub fn test_switch(ctx: *Context) {
+    expect_command(ctx, [ctx.compiler, "run", "--offline", "site/examples/switch.jhp"], 0, exact("true false true\n"), exact(""))
+}
+
+// Reject a missing proof and suggest decide for the two switch states.
+pub fn test_hint(ctx: *Context) {
+    let file = format(ctx.mem, f"{ctx.tmp}/hint.jhp")
+    write(ctx, file, replace(ctx.mem, read(ctx, "site/examples/switch.jhp"), "by decide", "by ?"))
+    expect_command(ctx, [ctx.compiler, "check", "--offline", file], 1, exact(""), includes("try by decide"))
+}
+
+// Sum the squares of the even numbers with a Jihoop comprehension.
+pub fn test_pipeline(ctx: *Context) {
+    expect_command(ctx, [ctx.compiler, "run", "--offline", "site/examples/pipeline.jhp"], 0, exact("20\n"), exact(""))
+}
+
+// Prove and run the switch example with libmath's xor2.
+pub fn test_libmath(ctx: *Context) {
+    let a = ctx.mem
+    let directory = encode_string(a, format(a, f"{ctx.root}/../libmath"))
+    let source = format(a, f"{ctx.tmp}/switches.jhp")
+    let dep = format(a, f"pub fn dependencies() = [path(\"libmath\", {directory})]\n")
+    write(ctx, format(a, f"{ctx.tmp}/project.jhp"), format(a, f"import std.package *\npub fn project() = Package {{ name: \"sample\", version: \"0.1.0\", entry: \"switches.jhp\" }}\n{dep}"))
+    write(ctx, source, read(ctx, "site/examples/switches.jhp"))
+    expect_command(ctx, [ctx.compiler, "run", "--offline", source], 0, exact("false true false\n"), exact(""))
+}

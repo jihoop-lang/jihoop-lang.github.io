@@ -59,6 +59,17 @@
         </div>
       </div>
     </section>
+    <div class="workflow">
+      <div class="wrap">
+        <p>$native</p>
+        <div>
+          <a href="/jihoop/docs/${loc}tasks/">$tasks</a>
+          <a href="/jihoop/docs/${loc}testing/">$testing</a>
+          <a href="/jihoop/docs/${loc}packages/">$packages</a>
+          <a href="/jihoop/docs/${loc}tools/">$toolsGuide</a>
+        </div>
+      </div>
+    </div>
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
       <div class="project-heading" id="manuals">
         <h2 id="projects-title">$projects</h2>
@@ -106,11 +117,10 @@ $examples
         <p>$pipelineIntro</p>
         <a href="/jsh/docs/${loc}pipelines/">$planner <svg aria-hidden="true"><use href="#visit"/></svg></a>
       </div>
-      <pre tabindex="0"><code>jpm sync
-jpm install jsh
-jpm install jtop
-jsh --plan 'echo red blue red | jtop 1'
-jsh -c 'echo red blue red | jtop 1'</code></pre>
+      <pre tabindex="0"><code>jihoop install jsh
+export PATH="$$HOME/.local/bin:$$PATH"
+jsh --plan 'echo red blue red | wc -w'
+jsh -c 'echo red blue red | wc -w'</code></pre>
     </section>
   </main>
   <footer>
