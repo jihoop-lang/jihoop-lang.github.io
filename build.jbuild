@@ -52,6 +52,32 @@ group site "English and Korean homepages" {
     }
 }
 
+group examples "Run the learning guides with Jihoop, Script and a sibling libmath checkout" optional {
+    test hello "Print a greeting with one line of Jihoop" {
+        exec "${jihoop}" "run" "--offline" "site/examples/hello.jhp" stdout "Hello, jihoop!\n" stderr ""
+    }
+    test switch "Prove that flipping a switch twice restores the original state" {
+        exec "${jihoop}" "run" "--offline" "site/examples/switch.jhp" stdout "true false true\n" stderr ""
+    }
+    test hint "Reject a missing proof and suggest decide for the two switch states" {
+        script `write_text(env("JBUILD_TMP") + "/hint.jhp", read_text("site/examples/switch.jhp").replace("by decide", "by ?"))`
+        exec "${jihoop}" "check" "--offline" "${tmp}/hint.jhp" status 1 diagnostic "try by decide"
+    }
+    test pipeline "Sum the squares of the even numbers in Script" {
+        exec "${script}" "site/examples/pipeline.jhps" stdout "20\n" stderr ""
+    }
+    test libmath "Prove and run the switch example with libmath's xor2" {
+        script `
+            import "@std/path.jhps" as path
+            let tmp = env("JBUILD_TMP")
+            assert(is_file("../libmath/algebra/f2.jhp"), "Check out libmath next to this site")
+            write_text(tmp + "/jihoop.jihoop", "dep libmath path " + json_stringify(path.relative("../libmath", tmp)))
+            write_text(tmp + "/switches.jhp", read_text("site/examples/switches.jhp"))
+        `
+        exec "${jihoop}" "run" "--offline" "${tmp}/switches.jhp" stdout "false true false\n" stderr ""
+    }
+}
+
 group browser "Local Folio preview with Playwright and Chrome" optional {
     test navigation "Exercise project filters, the language switch, keyboard and mobile navigation" {
         needs build

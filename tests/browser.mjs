@@ -19,11 +19,16 @@ async function visit(options) {
 async function sizes(p) {
   const cards = p.locator('.project:visible')
   const tools = p.locator('#tools .project:visible')
+  const actions = p.locator('.actions a:visible')
   assert.equal(await cards.count(), 15)
   assert.equal(await tools.count(), 12)
+  assert.deepEqual(await actions.evaluateAll(links => links.map(link => link.getAttribute('href'))),
+    ['/jihoop/#learn', '/jihoop/#challenges'])
   for (const width of [320, 360, 390, 680, 681, 768, 880, 881, 1024, 1280, 1300, 1440, 1920]) {
     await p.setViewportSize({width, height: 850})
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width))
+    assert(await actions.evaluateAll(links => links.length === 2 &&
+      links[0].getBoundingClientRect().top === links[1].getBoundingClientRect().top), 'Lesson buttons at ' + width)
     const rows = await tools.evaluateAll(items => items.map(item => item.getBoundingClientRect().top))
     assert.equal(new Set(rows).size, width <= 680 ? 12 : width <= 880 ? 6 : width < 1300 ? 4 : 3, String(width))
     const crowded = await cards.evaluateAll(items => items.filter(item => {
@@ -80,30 +85,49 @@ async function filterProjects(p, lang) {
   assert.equal(await visible.count(), 15)
 }
 
+const guides = [
+  ['hello.jhp', 'Hello, jihoop!', '/jihoop/?example=hello#playground'],
+  ['switch.jhp', 'true false true', '/jihoop/?example=learn/switch#playground'],
+  ['pipeline.jhps', '20', '/jihoop-script/?example=script/pipeline.jhps#playground'],
+  ['switches.jhp', 'false true false', '/libmath/?example=switches#playground']
+]
+
+async function learningGuides(page) {
+  const tabs = page.getByRole('tab')
+  const example = page.getByRole('tabpanel')
+  for (const [i, [name, output, target]] of guides.entries()) {
+    await tabs.nth(i).click()
+    assert.equal(await example.count(), 1)
+    assert.equal(await example.locator('.filename').innerText(), name)
+    assert.equal(await example.locator('samp').innerText(), output)
+    assert(await example.locator('pre').evaluate(box => box.scrollWidth <= box.clientWidth), name)
+    assert.doesNotMatch(await example.locator('pre code').textContent(), /\p{Script=Hangul}/u)
+    assert(await example.locator('p code').first().isVisible(), name + ' hint')
+    assert.doesNotMatch(await example.locator('p').innerText(), /`|<code>/)
+    assert.equal(await tabs.nth(i).getAttribute('aria-selected'), 'true')
+    assert.equal(await example.locator('.links a').first().getAttribute('href'), await tabs.nth(i).getAttribute('href'))
+    assert.equal(await example.locator('.links a').last().getAttribute('href'), target)
+  }
+  await page.keyboard.press('ArrowDown')
+  assert.equal(await example.locator('.filename').innerText(), 'hello.jhp')
+  await page.keyboard.press('ArrowUp')
+  assert.equal(await example.locator('.filename').innerText(), 'switches.jhp')
+}
+
 try {
   const page = await visit()
   await sizes(page)
   await filterProjects(page, 'en')
   assert.equal(await page.locator('html').getAttribute('lang'), 'en')
   await page.locator('nav a[href="#guides"]').click()
-  const tabs = page.getByRole('tab')
-  const example = page.getByRole('tabpanel')
-  for (const [i, name] of ['hello.jhp', 'kernel.jhp', 'pipeline.jhps', 'odd.jhp'].entries()) {
-    await tabs.nth(i).click()
-    assert.equal(await example.count(), 1)
-    assert.equal(await example.locator('.filename').innerText(), name)
-    assert.equal(await tabs.nth(i).getAttribute('aria-selected'), 'true')
-    assert.equal(await example.locator('.links a').first().getAttribute('href'), await tabs.nth(i).getAttribute('href'))
-  }
-  await page.keyboard.press('ArrowDown')
-  assert.equal(await example.locator('.filename').innerText(), 'hello.jhp')
-  await page.keyboard.press('ArrowUp')
-  assert.equal(await example.locator('.filename').innerText(), 'odd.jhp')
+  await learningGuides(page)
   await page.locator('.locale').click()
   await page.waitForURL(base + 'ko/#guides')
   assert.equal(await page.locator('html').getAttribute('lang'), 'ko')
   await sizes(page)
   await filterProjects(page, 'ko')
+  await page.setViewportSize({width: 320, height: 812})
+  await learningGuides(page)
   await page.setViewportSize({width: 375, height: 812})
   await page.locator('.menu').click()
   assert(await page.locator('nav').isVisible())
@@ -131,6 +155,7 @@ try {
   assert.equal(await plain.locator('#image h3 a').getAttribute('href'), '/image/')
   assert.equal(await plain.locator('#image .links a').first().getAttribute('href'), '/image/start/')
   assert.equal(await plain.locator('.example:visible').count(), 4)
+  assert.deepEqual(await plain.locator('.example samp:visible').allTextContents(), guides.map(guide => guide[1]))
   assert.equal(await plain.locator('#tab-kernel').getAttribute('href'), '/jihoop/docs/kernel/')
   assert.deepEqual(errors, [])
   console.log('Project filters, mobile and desktop navigation, keyboard, examples, locales and static reading passed')

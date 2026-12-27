@@ -60,11 +60,13 @@ pub fn check(lang, path, other, proof) {
     assert(other in links)
     for anchor in ["projects", "manuals", "tools", "guides"] { assert(anchor in ids, anchor) }
     assert("{repo}/jihoop-lang.github.io" in links)
-    for project, chapter in [["jihoop","language"], ["jihoop","kernel"], ["jihoop-script","script"], ["libmath","math"]] {
+    for project, chapter in [["jihoop","start"], ["jihoop","language"], ["jihoop","kernel"], ["jihoop-script","script"]] {
         assert("/{project}/docs{path}{chapter}/" in links, chapter)
     }
-    for link in ["/jihoop/?example=hello#playground", "/jihoop/?example=kernel#playground",
-                 "/jihoop-script/?example=script/pipeline.jhps#playground", "/libmath/docs{path}math/#{proof}"] {
+    for link in ["/jihoop/#learn", "/jihoop/#challenges",
+                 "/jihoop/?example=hello#playground", "/jihoop/?example=learn/switch#playground",
+                 "/jihoop-script/?example=script/pipeline.jhps#playground",
+                 "/libmath/docs{path}math/#{proof}", "/libmath/?example=switches#playground"] {
         assert(link in links, link)
     }
     let samples = re.findall(`<pre[^>]*><code>(.*?)</code></pre>`, html, re.S)
@@ -73,7 +75,9 @@ pub fn check(lang, path, other, proof) {
     assert("/jsh/docs{path}pipelines/" in links)
     let guide = if lang == "ko" { "CONTRIBUTING.ko.md" } else { "CONTRIBUTING.md" }
     assert("{repo}/.github/blob/main/{guide}" in links)
-    let names = ["hello.jhp", "kernel.jhp", "pipeline.jhps", "odd.jhp"]
+    assert(re.findall(`<samp>([^<]*)</samp>`, html) == ["Hello, jihoop!", "true false true", "20", "false true false"])
+    assert("<code>decide</code>" in html && "<code>?</code>" in html, "proof hint")
+    let names = ["hello.jhp", "switch.jhp", "pipeline.jhps", "switches.jhp"]
     for i in range(4) {
         let plain = re.sub(`<[^>]+>`, "", samples[i])
         let code = plain.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#x27;", "'").replace("&amp;", "&")

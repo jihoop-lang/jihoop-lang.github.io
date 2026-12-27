@@ -67,7 +67,6 @@ h1 img{display:block;width:clamp(350px,34.7vw,538px);height:auto}
 }
 .btn svg{stroke-width:2.4}
 .primary{background:var(--orange)}
-.down{transform:rotate(90deg)}
 .btn:hover{color:var(--ink);transform:translate(-1px,-2px);box-shadow:4px 6px var(--ink)}
 .btn:active{transform:translate(2px,3px);box-shadow:1px 1px var(--ink)}
 
@@ -157,6 +156,7 @@ h3 code{font:600 .82rem var(--mono);letter-spacing:-.02em;color:#425360}
 .guides{background:var(--cream);border-block:2px solid}
 .steps{display:grid;grid-template-columns:32% minmax(0,1fr);gap:6%;padding-block:clamp(56px,5vw,80px)}
 .steps p{margin:14px 0 24px}
+.steps p a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .choices,.examples{display:grid;align-content:start;gap:5px}
 .choices a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;border:2px solid transparent;border-radius:7px;padding:8px 14px;font-size:1.065rem}
 .choices a:hover{background:#ffebcc}
@@ -183,6 +183,13 @@ pre code{font:inherit}
 .string{color:#bbe594}
 .num{color:#ffd68b}
 .comment{color:#a3adb7}
+.example pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-block:20px}
+.example code{font-variant-ligatures:none}
+.result{display:flex;gap:10px 16px;align-items:baseline;flex-wrap:wrap;background:#101b25;padding:14px 24px}
+.result span{color:#b7c5d3;font:600 .86rem var(--space)}
+.result samp{color:#9bf3bc;font:.96rem/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.example p{font-size:.95rem;color:#dbe6ef;margin:16px 24px 20px}
+.example p code{color:#ffd68b;font-family:var(--mono);font-size:.94em}
 .example .links{border-top:1px solid #43525e;padding:12px 24px;justify-content:space-between;background:#131e29;color:#f3f6ff}
 .example .links a:last-child{color:#9bf3bc}
 
@@ -270,6 +277,10 @@ footer .brand{font-size:1.15rem}
   .choices a{font-size:1rem;min-height:42px}
   pre{padding:18px 16px;font-size:.875rem}
   .example{min-height:286px}
+  .example pre{padding-block:16px}
+  .result{padding:10px 16px}
+  .result samp,.example p{font-size:.875rem}
+  .example p{margin:12px 16px 16px}
   .filename,.example .links{padding:12px 16px;font-size:.88rem}
   .example .links{gap:6px 14px}
   footer .bar{padding-block:28px;justify-content:space-between;font-size:.86rem}

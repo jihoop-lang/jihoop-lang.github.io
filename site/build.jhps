@@ -6,7 +6,7 @@ fn escape(value) {
 
 fn highlight(file) {
     let source = trim(read_text("site/examples/{file}"))
-    let keywords = "fn import as let def theorem by cases refl true false".split()
+    let keywords = "fn import as let def theorem by decide cases refl true false".split()
     var html = ""
     var start = 0
     for m in re.finditer(`//.*|"[^"]*"|\b\w+\b`, source) {
@@ -76,10 +76,10 @@ fn project_links(t, category, project) {
 }
 
 let guides = [
-    ["language", "hello.jhp", "jihoop", "language", "hello"],
-    ["kernel", "kernel.jhp", "jihoop", "kernel", "kernel"],
-    ["script", "pipeline.jhps", "jihoop-script", "script", "script/pipeline.jhps"],
-    ["math", "odd.jhp", "libmath", "math", ""]
+    ["language", "hello.jhp", "jihoop", "hello", "Hello, jihoop!"],
+    ["kernel", "switch.jhp", "jihoop", "learn/switch", "true false true"],
+    ["script", "pipeline.jhps", "jihoop-script", "script/pipeline.jhps", "20"],
+    ["math", "switches.jhp", "libmath", "switches", "false true false"]
 ]
 
 let card = read_text("site/card.html")
@@ -109,15 +109,16 @@ for lang in ["en", "ko"] {
         item.description = t[project]
         list.push(render(card, item))
     }
-    for key, file, project, chapter, example in guides {
-        let doc = "/{project}/docs/{loc}{chapter}/"
-        let proof = if ko { "#첫-증명" } else { "#first-proof" }
-        let target = if example == "" { doc + proof } else { "/{project}/?example={example}#playground" }
-        let label = if key in ["math", "kernel"] { t.check } else { t.tryIt }
+    for key, file, project, example, result in guides {
+        var doc = "/{project}/docs/{loc}{key}/"
+        if key == "math" { doc += if ko { "#첫-증명" } else { "#first-proof" } }
+        let target = "/{project}/?example={example}#playground"
         choices.push(render(read_text("site/tab.html"), {"key": key, "doc": doc, "title": t[key + "Guide"]}))
         examples.push(render(read_text("site/example.html"), {
             "key": key, "file": file, "code": highlight(file), "doc": doc,
-            "read": t.read, "target": target, "label": label
+            "read": t.read, "target": target, "label": t.edit,
+            "output": t.output, "result": escape(result),
+            "hint": re.sub("`([^`]+)`", `<code>\1</code>`, t[key + "Hint"])
         }))
     }
     t.featured = featured.join("")[:-1]

@@ -4,9 +4,20 @@
 
 [English](https://jihoop-lang.github.io/) · [한국어](https://jihoop-lang.github.io/ko/)
 
-The website for the [jihoop-lang organization](https://github.com/jihoop-lang).
-It connects the language, kernel, scripting tools and mathematics library.
-Each project publishes its own manuals, examples and playground.
+The [jihoop-lang organization](https://github.com/jihoop-lang) homepage brings
+together the language, cubical kernel, scripting tools and mathematics library.
+
+Start with one line of Jihoop 0.19 in [six browser lessons](https://jihoop-lang.github.io/jihoop/#learn),
+then try [six festival challenges](https://jihoop-lang.github.io/jihoop/#challenges).
+To explore proofs, [flip a switch twice](https://jihoop-lang.github.io/jihoop/?example=learn/switch#playground).
+Replace `decide` with `?` to see the goal and a hint. Then
+[try the same idea with libmath](https://jihoop-lang.github.io/libmath/?example=switches#playground).
+
+브라우저에서 Jihoop 0.19 코드 한 줄로 [6단계 실습](https://jihoop-lang.github.io/jihoop/#learn)을
+시작하세요. 실습을 마치면 [축제 도전 문제 6개](https://jihoop-lang.github.io/jihoop/#challenges)를 풀어 보세요.
+[스위치를 두 번 누르는 예제](https://jihoop-lang.github.io/jihoop/?example=learn/switch#playground)에서
+`decide`를 `?`로 바꾸면 증명할 목표와 힌트가 나옵니다.
+[libmath로 같은 성질을 증명](https://jihoop-lang.github.io/libmath/?example=switches#playground)해 보세요.
 
 | Project | Guides | Source |
 | --- | --- | --- |
@@ -46,6 +57,10 @@ To preview them together, serve each project's build directory under its
 repository name. The [workflow](.github/workflows/pages.yml) publishes
 `out/site/` on pushes to `main`.
 
+With Jihoop 0.19 and a sibling checkout of [libmath](https://github.com/jihoop-lang/libmath)
+at `../libmath`, run `jbuild test examples` to verify all four outputs and the
+missing proof hint. To check only the switch proof, run `jbuild test examples/switch`.
+
 To check the layout, project filters, language switch, keyboard and mobile navigation with
 Chrome, run the following commands. The [test plan](build.jbuild) starts
 and stops a separate loopback preview. Set `CHROME` to a
@@ -72,10 +87,12 @@ and `task_<repository>` in both translations, and its name in
 and Korean indexes, first steps and troubleshooting chapters. The project
 owns its chapters in `docs/`. Run `folio dev` from that checkout to preview them.
 
-The examples use excerpts from [hello.jhp](https://github.com/jihoop-lang/jihoop/blob/main/site/hello.jhp),
-[kernel.jhp](https://github.com/jihoop-lang/jihoop/blob/main/examples/kernel.jhp),
+The examples use [hello.jhp](https://github.com/jihoop-lang/jihoop/blob/main/site/hello.jhp),
+[switch.jhp](https://github.com/jihoop-lang/jihoop/blob/main/examples/learn/switch.jhp),
 [pipeline.jhps](https://github.com/jihoop-lang/jihoop-script/blob/main/examples/script/pipeline.jhps)
-and [the first libmath proof](https://github.com/jihoop-lang/libmath/blob/main/docs/math.md).
+and [the first libmath proof](https://github.com/jihoop-lang/libmath/blob/main/docs/math.md#first-proof).
+The [full libmath example](https://github.com/jihoop-lang/libmath/blob/main/examples/switches.jhp)
+also proves that adding any bit twice cancels.
 Keep the examples aligned with their destinations when changing a guide.
 
 Distributed under [Apache-2.0](LICENSE). The rabbit icon comes from

@@ -1,0 +1,9 @@
+import "@libmath/algebra/f2.jhp" { xor2 }
+
+def toggle(light: Bool) = xor2(light, true)
+theorem twice(light: Bool) ->
+    toggle(toggle(light)) == light by decide
+
+let start = false
+let once = toggle(start)
+println(start, once, toggle(once))
