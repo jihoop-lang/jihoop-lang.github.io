@@ -1,5 +1,5 @@
 import std.build { Context, context, read, files, publish_file, mkdir, getenv, set_env }
-import std.arena { buffer }
+import std.arena { buffer, release }
 import std.string { append, view }
 import std.text { trim }
 import std.hashmap { Map }
@@ -7,7 +7,7 @@ import "templates.jhp" { fields, translations, lookup, add, render, hint, escape
 
 struct Project { category: str, repo: str, name: str, illustration: str, suffix: str }
 
-fn projects() -> [12]Project {
+fn projects() -> [14]Project {
     [
         Project { category: "core", repo: "jihoop", name: "Jihoop", illustration: "computer", suffix: ".jhp" },
         Project { category: "core", repo: "libmath", name: "libmath", illustration: "board", suffix: "@libmath" },
@@ -17,6 +17,8 @@ fn projects() -> [12]Project {
         Project { category: "workspace", repo: "jsh", name: "jsh", illustration: "shell", suffix: "" },
         Project { category: "workspace", repo: "jterm", name: "jterm", illustration: "terminal", suffix: "" },
         Project { category: "workspace", repo: "jway", name: "jway", illustration: "windows", suffix: "" },
+        Project { category: "workspace", repo: "jwc", name: "JWC", illustration: "desktop", suffix: "" },
+        Project { category: "libraries", repo: "canvas", name: "Canvas", illustration: "tiles", suffix: "" },
         Project { category: "libraries", repo: "gui", name: "gui", illustration: "palette", suffix: "" },
         Project { category: "libraries", repo: "tui", name: "tui", illustration: "panels", suffix: "" },
         Project { category: "libraries", repo: "image", name: "image", illustration: "picture", suffix: "" },
@@ -55,6 +57,21 @@ fn card(t: *Map(str, str), p: Project, template: str) -> str {
         add(data, "task", lookup(t, "docs"))
         add(data, "more", if shell { format(mem, f"{docs}install/") } else { format(mem, f"{base}#playground") })
         add(data, "label", lookup(t, if shell { "install" } else { "tryIt" }))
+    } else if p.repo == "jwc" || p.repo == "canvas" {
+        let source = format(mem, f"https://github.com/jihoop-lang/{p.repo}/blob/main")
+        let extension = if lang == "ko" { ".ko.md" } else { ".md" }
+        let home = format(mem, f"{source}/README{extension}")
+        add(data, "home", home)
+        add(data, "task", lookup(t, format(mem, f"task_{p.repo}")))
+        add(data, "label", lookup(t, format(mem, f"more_{p.repo}")))
+        if p.repo == "jwc" {
+            add(data, "guide", format(mem, f"{source}/docs/guide{extension}"))
+            add(data, "more", format(mem, f"{source}/docs/artwork{extension}"))
+        } else {
+            let section = if lang == "ko" { "그리기와-출력" } else { "drawing-and-presentation" }
+            add(data, "guide", format(mem, f"{home}#{section}"))
+            add(data, "more", format(mem, f"{source}/examples/regions.jhp"))
+        }
     } else {
         add(data, "home", format(mem, f"{base}{loc}"))
         add(data, "guide", format(mem, f"{base}{loc}start/"))
@@ -132,4 +149,8 @@ pub fn server(ctx: *Context, port: str) {
     set_env(ctx, "FOLIO_PORT", port)
 }
 
-fn main(argc: i64, argv: **u8) { build(context(argc, argv)) }
+fn main(argc: i64, argv: **u8) {
+    let ctx = context(argc, argv)
+    build(ctx)
+    release(ctx.mem)
+}

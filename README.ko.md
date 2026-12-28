@@ -18,11 +18,13 @@
 | Jihoop | [도구 설치](https://jihoop-lang.github.io/jihoop/docs/ko/tools/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
 | libmath | [수학 라이브러리](https://jihoop-lang.github.io/libmath/docs/ko/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
 | jsh | [파이프라인](https://jihoop-lang.github.io/jsh/docs/ko/pipelines/) | [jsh](https://github.com/jihoop-lang/jsh) |
+| JWC | [데스크톱 설정](https://github.com/jihoop-lang/jwc/blob/main/docs/guide.ko.md) | [jwc](https://github.com/jihoop-lang/jwc) |
+| Canvas | [프레임 그리기](https://github.com/jihoop-lang/canvas/blob/main/README.ko.md#그리기와-출력) | [canvas](https://github.com/jihoop-lang/canvas) |
 
 [전체 프로젝트](https://jihoop-lang.github.io/ko/#projects)에서 분류를 고르거나
 `압축 해제`, `PNG` 같은 작업이나 프로젝트 이름을 검색하세요. 카드 제목을 누르면
-프로젝트 홈페이지가 열리고 GitHub 아이콘을 누르면 저장소가 열립니다. 카드 아래에서
-문서와 실습, 문제 해결 안내로 바로 이동할 수 있습니다.
+프로젝트 홈페이지나 선택한 언어의 README가 열립니다. GitHub 아이콘을 누르면
+저장소가 열립니다. 카드 아래에서 문서와 실습, 문제 해결 안내로 바로 이동할 수 있습니다.
 
 ## jsh 사용하기
 
@@ -61,5 +63,6 @@ NODE_PATH="$PWD/out/browser/node_modules" jihoop test --offline --timeout-ms 180
 ## 사이트 수정하기
 
 화면 구성은 [home.html](site/home.html), 안내 문구는 [한국어](site/ko.json)와 [영어](site/en.json), 실행 예제는 [site/examples/](site/examples/)에서 수정합니다. 프로젝트 카드의 순서와 분류는 [build.jhp](site/build.jhp)의 `projects` 목록에서 정합니다.
+Pages 사이트가 없는 프로젝트는 JWC와 Canvas처럼 GitHub 저장소의 문서나 예제 파일을 직접 연결합니다.
 
 `main`에 변경 사항을 올리면 [배포 워크플로](.github/workflows/pages.yml)가 `out/site/`를 게시합니다. 코드는 [Apache-2.0](LICENSE)을 따르며 글꼴 라이선스는 [site/assets](site/assets/)에서 확인할 수 있습니다.

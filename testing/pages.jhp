@@ -56,9 +56,9 @@ fn same(left: []str, right: []str) {
 
 fn core(name: str) -> bool { name == "jihoop" || name == "libmath" }
 
-fn projects() -> [12]str {
-    ["jihoop", "libmath", "folio", "jihoop-boot", "jem", "jsh", "jterm", "jway",
-        "gui", "tui", "image", "compress"]
+fn projects() -> [14]str {
+    ["jihoop", "libmath", "folio", "jihoop-boot", "jem", "jsh", "jterm", "jway", "jwc",
+        "canvas", "gui", "tui", "image", "compress"]
 }
 
 pub fn cards(ctx: *Context, lang: str, path: str) {
@@ -82,6 +82,23 @@ pub fn cards(ctx: *Context, lang: str, path: str) {
             required(links, format(a, f"/jsh/?lang={lang}"))
             required(links, format(a, f"/jsh/docs{path}"))
             required(links, format(a, f"/jsh/docs{path}install/"))
+        } else if name == "jwc" {
+            expect_equal(category, "workspace")
+            let suffix = if lang == "ko" { ".ko.md" } else { ".md" }
+            for file in ["README", "docs/guide", "docs/artwork"] {
+                required(links, format(a, f"https://github.com/jihoop-lang/jwc/blob/main/{file}{suffix}"))
+            }
+        } else if name == "canvas" {
+            expect_equal(category, "libraries")
+            let repo = "https://github.com/jihoop-lang/canvas/blob/main"
+            if lang == "ko" {
+                required(links, format(a, f"{repo}/README.ko.md"))
+                required(links, format(a, f"{repo}/README.ko.md#그리기와-출력"))
+            } else {
+                required(links, format(a, f"{repo}/README.md"))
+                required(links, format(a, f"{repo}/README.md#drawing-and-presentation"))
+            }
+            required(links, format(a, f"{repo}/examples/regions.jhp"))
         } else {
             for suffix in ["", "start/", "troubleshooting/"] {
                 required(links, format(a, f"/{name}{path}{suffix}"))
@@ -99,6 +116,7 @@ fn link(ctx: *Context, ids: []str, url: str) {
     let local = if starts_with(url, "https://jihoop-lang.github.io/") { str(url[host.len..]) } else { url }
     if !starts_with(local, "/") || starts_with(local, "//") || contains(local, "..") { fail(url) }
     for name in projects() {
+        if name == "canvas" || name == "jwc" { continue }
         if starts_with(local, format(ctx.mem, f"/{name}/")) { return }
     }
     let suffix = if ends_with(local, "/") { "index.html" } else { "" }

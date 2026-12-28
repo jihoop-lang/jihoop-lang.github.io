@@ -20,8 +20,8 @@ async function sizes(p) {
   const cards = p.locator('.project:visible')
   const tools = p.locator('#tools .project:visible')
   const actions = p.locator('.actions a:visible')
-  assert.equal(await cards.count(), 12)
-  assert.equal(await tools.count(), 10)
+  assert.equal(await cards.count(), 14)
+  assert.equal(await tools.count(), 12)
   assert.deepEqual(await actions.evaluateAll(links => links.map(link => link.getAttribute('href'))),
     ['/jihoop/#learn', '/jihoop/#challenges'])
   for (const width of [320, 360, 390, 680, 681, 768, 880, 881, 1024, 1280, 1300, 1440, 1920]) {
@@ -30,7 +30,7 @@ async function sizes(p) {
     assert(await actions.evaluateAll(links => links.length === 2 &&
       links[0].getBoundingClientRect().top === links[1].getBoundingClientRect().top), 'Lesson buttons at ' + width)
     const rows = await tools.evaluateAll(items => items.map(item => item.getBoundingClientRect().top))
-    assert.equal(new Set(rows).size, width <= 680 ? 10 : width < 1300 ? 5 : 3, String(width))
+    assert.equal(new Set(rows).size, width <= 680 ? 12 : width < 1300 ? 6 : 4, String(width))
     const crowded = await cards.evaluateAll(items => items.filter(item => {
       const box = selector => item.querySelector(selector).getBoundingClientRect()
       return box('h3 a').top >= box('h3 img').bottom ||
@@ -52,7 +52,12 @@ async function filterProjects(p, lang) {
   const menu = p.locator('.picker select')
   const visible = p.locator('.project:visible')
   const ids = () => visible.evaluateAll(items => items.map(item => item.id))
-  assert.deepEqual(await buttons.locator('span').allTextContents(), ['12', '2', '2', '4', '4'])
+  assert.deepEqual(await buttons.locator('span').allTextContents(), ['14', '2', '2', '5', '5'])
+  const readme = lang === 'ko' ? 'README.ko.md' : 'README.md'
+  for (const repo of ['jwc', 'canvas']) {
+    assert.equal(await p.locator('#' + repo + ' h3 a').getAttribute('href'),
+      'https://github.com/jihoop-lang/' + repo + '/blob/main/' + readme)
+  }
   await search.fill('  PNG  ')
   assert.deepEqual(await ids(), ['image'])
   assert.deepEqual(await buttons.locator('span').allTextContents(), ['1', '0', '0', '0', '1'])
@@ -61,15 +66,20 @@ async function filterProjects(p, lang) {
   assert(await p.locator('.empty').isVisible())
   await p.locator('.empty button').click()
   assert.equal(await search.inputValue(), '')
-  assert.equal(await visible.count(), 12)
+  assert.equal(await visible.count(), 14)
   assert.equal(await buttons.first().getAttribute('aria-pressed'), 'true')
   await buttons.nth(3).click()
-  assert.deepEqual(await ids(), ['jem', 'jsh', 'jterm', 'jway'])
+  assert.deepEqual(await ids(), ['jem', 'jsh', 'jterm', 'jway', 'jwc'])
+  await search.fill(lang === 'ko' ? '컴포지터' : 'compositor')
+  assert.deepEqual(await ids(), ['jwc'])
+  await search.fill('')
   await p.setViewportSize({width: 375, height: 812})
   assert(await buttons.first().isHidden())
   assert.equal(await menu.inputValue(), 'workspace')
   await menu.selectOption('libraries')
-  assert.deepEqual(await ids(), ['gui', 'tui', 'image', 'compress'])
+  assert.deepEqual(await ids(), ['canvas', 'gui', 'tui', 'image', 'compress'])
+  await search.fill(lang === 'ko' ? '텍스처' : 'textures')
+  assert.deepEqual(await ids(), ['canvas'])
   await search.fill(lang === 'ko' ? '그래픽 인터페이스' : 'graphical interface')
   assert.deepEqual(await ids(), ['gui'])
   await search.fill(lang === 'ko' ? '압축 해제' : 'gzip')
@@ -80,12 +90,12 @@ async function filterProjects(p, lang) {
   await p.setViewportSize({width: 1024, height: 900})
   assert.equal(await buttons.last().getAttribute('aria-pressed'), 'true')
   const rows = await visible.evaluateAll(items => items.map(item => item.getBoundingClientRect().top))
-  assert.equal(new Set(rows).size, 2)
+  assert.equal(new Set(rows).size, 3)
   await buttons.first().click()
   await search.fill(lang === 'ko' ? '패키지' : 'packages')
   assert.deepEqual(await ids(), ['jihoop'])
   await search.fill('')
-  assert.equal(await visible.count(), 12)
+  assert.equal(await visible.count(), 14)
 }
 
 async function learningGuides(page) {

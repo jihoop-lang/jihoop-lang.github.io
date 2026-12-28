@@ -21,12 +21,14 @@ Replace `decide` with `?` to see the goal and a hint. Then
 | Jihoop | [Install tools](https://jihoop-lang.github.io/jihoop/docs/tools/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
 | libmath | [Mathematics](https://jihoop-lang.github.io/libmath/docs/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
 | jsh | [Pipelines](https://jihoop-lang.github.io/jsh/docs/pipelines/) | [jsh](https://github.com/jihoop-lang/jsh) |
+| JWC | [Set up a desktop](https://github.com/jihoop-lang/jwc/blob/main/docs/guide.md) | [jwc](https://github.com/jihoop-lang/jwc) |
+| Canvas | [Draw a frame](https://github.com/jihoop-lang/canvas/blob/main/README.md#drawing-and-presentation) | [canvas](https://github.com/jihoop-lang/canvas) |
 
 Browse [all projects](https://jihoop-lang.github.io/#projects) by category or
 search for a name or task such as `PNG`. Select a title to open the project
-site. The GitHub icon opens the repository. Links at the bottom of each card
-lead to guides, examples or troubleshooting. The old `#manuals` and `#tools`
-links still point into the directory.
+site or the README in your chosen language. The GitHub icon opens the repository.
+Links at the bottom of each card lead to guides, examples or troubleshooting.
+The old `#manuals` and `#tools` links still point into the directory.
 
 ## Try jsh
 
@@ -87,6 +89,8 @@ and `task_<repository>` in both translations, and its name in
 [the directory checks](testing/pages.jhp). The build links to the English
 and Korean indexes, first steps and troubleshooting chapters. The project
 owns its chapters in `docs/`. Run `folio dev` from that checkout to preview them.
+For projects without a Pages site, link directly to files on GitHub as the
+JWC and Canvas cards do.
 
 The examples use [hello.jhp](https://github.com/jihoop-lang/jihoop/blob/main/site/hello.jhp),
 [switch.jhp](https://github.com/jihoop-lang/jihoop/blob/main/examples/learn/switch.jhp),
