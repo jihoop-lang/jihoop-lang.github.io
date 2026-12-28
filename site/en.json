@@ -45,7 +45,7 @@
   "jihoop-boot": "Rebuild the compiler from C and compare it with the bundled seed byte for byte.",
   "jem": "Edit code, run programs and review Git changes in one editor window.",
   "jsh": "Preview shell pipelines and check the exit status of each command.",
-  "jterm": "Type in Korean and view images and GIFs in a Wayland terminal.",
+  "jterm": "Run a shell, search scrollback and view images in a Wayland terminal.",
   "jway": "Run a private Wayland server to send input to apps and capture their screens.",
   "gui": "Build graphical interfaces with Wayland windows and Vulkan rendering.",
   "tui": "Build keyboard-driven terminal interfaces that redraw only changed cells.",

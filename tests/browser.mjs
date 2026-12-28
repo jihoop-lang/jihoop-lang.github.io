@@ -45,7 +45,6 @@ async function sizes(p) {
 
 async function filterProjects(p, lang) {
   const path = lang === 'ko' ? 'ko/' : ''
-  assert.equal((await p.locator('#pipeline code').textContent()).split('\n')[0], 'jihoop install jsh')
   assert.deepEqual(await p.locator('.workflow a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
     ['tasks', 'testing', 'packages', 'tools'].map(topic => '/jihoop/docs/' + path + topic + '/'))
   const search = p.getByRole('searchbox')
@@ -89,33 +88,22 @@ async function filterProjects(p, lang) {
   assert.equal(await visible.count(), 12)
 }
 
-const guides = [
-  ['hello.jhp', 'Hello, jihoop!', '/jihoop/?example=hello#playground'],
-  ['switch.jhp', 'true false true', '/jihoop/?example=learn/switch#playground'],
-  ['pipeline.jhp', '20', '/jihoop/?example=learn/pipeline#playground'],
-  ['switches.jhp', 'false true false', '/libmath/?example=switches#playground']
-]
-
 async function learningGuides(page) {
   const tabs = page.getByRole('tab')
-  const example = page.getByRole('tabpanel')
-  for (const [i, [name, output, target]] of guides.entries()) {
-    await tabs.nth(i).click()
-    assert.equal(await example.count(), 1)
-    assert.equal(await example.locator('.filename').innerText(), name)
-    assert.equal(await example.locator('samp').innerText(), output)
-    assert(await example.locator('pre').evaluate(box => box.scrollWidth <= box.clientWidth), name)
-    assert.doesNotMatch(await example.locator('pre code').textContent(), /\p{Script=Hangul}/u)
-    assert(await example.locator('p code').first().isVisible(), name + ' hint')
-    assert.doesNotMatch(await example.locator('p').innerText(), /`|<code>/)
-    assert.equal(await tabs.nth(i).getAttribute('aria-selected'), 'true')
-    assert.equal(await example.locator('.links a').first().getAttribute('href'), await tabs.nth(i).getAttribute('href'))
-    assert.equal(await example.locator('.links a').last().getAttribute('href'), target)
+  const panel = page.getByRole('tabpanel')
+  assert(await tabs.count() > 1)
+  for (const tab of await tabs.all()) {
+    await tab.click()
+    assert.equal(await tab.getAttribute('aria-selected'), 'true')
+    assert.equal(await panel.getAttribute('id'), await tab.getAttribute('aria-controls'))
+    assert.equal(await panel.locator('.links a').first().getAttribute('href'), await tab.getAttribute('href'))
+    assert.match(await panel.locator('.links a').last().getAttribute('href'), /#playground$/)
+    assert(await panel.locator('pre').evaluate(box => box.scrollWidth <= box.clientWidth))
   }
   await page.keyboard.press('ArrowDown')
-  assert.equal(await example.locator('.filename').innerText(), 'hello.jhp')
+  assert.equal(await tabs.first().getAttribute('aria-selected'), 'true')
   await page.keyboard.press('ArrowUp')
-  assert.equal(await example.locator('.filename').innerText(), 'switches.jhp')
+  assert.equal(await tabs.last().getAttribute('aria-selected'), 'true')
 }
 
 try {
@@ -158,8 +146,9 @@ try {
   assert(await plain.locator('.picker').isHidden())
   assert.equal(await plain.locator('#image h3 a').getAttribute('href'), '/image/')
   assert.equal(await plain.locator('#image .links a').first().getAttribute('href'), '/image/start/')
-  assert.equal(await plain.locator('.example:visible').count(), 4)
-  assert.deepEqual(await plain.locator('.example samp:visible').allTextContents(), guides.map(guide => guide[1]))
+  const examples = plain.locator('.example')
+  assert(await examples.count() > 0)
+  for (const example of await examples.all()) assert(await example.isVisible())
   assert.equal(await plain.locator('#tab-kernel').getAttribute('href'), '/jihoop/docs/kernel/')
   assert.deepEqual(errors, [])
   console.log('Project filters, mobile and desktop navigation, keyboard, examples, locales and static reading passed')

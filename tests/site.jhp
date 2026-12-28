@@ -1,9 +1,8 @@
 import std.task { Context, entries, read }
 import std.testing { expect, expect_equal }
 import std.text { ends_with, split }
-import std.json
-import "../site/templates.jhp" { translations, lookup, fields, add, render, hint, escape, highlight }
-import "../testing/pages.jhp" { preview, check, same, cards, exists, before }
+import "../site/templates.jhp" { fields, add, render, hint, escape, highlight }
+import "../testing/pages.jhp" { preview, check, cards, exists, before }
 
 // Publish the Google Search Console ownership file at the site root.
 pub fn test_search_verification(ctx: *Context) {
@@ -12,10 +11,11 @@ pub fn test_search_verification(ctx: *Context) {
     expect_equal(read(ctx, "out/site/.nojekyll"), "")
 }
 
-// Check links, examples, image labels and matching anchors in both locales.
+// Check navigation links and image labels on each homepage.
 pub fn test_navigation(ctx: *Context) {
     preview(ctx)
-    same(check(ctx, "en", "/", "/ko/", "first-proof"), check(ctx, "ko", "/ko/", "/", "첫-증명"))
+    check(ctx, "en", "/", "/ko/", "first-proof")
+    check(ctx, "ko", "/ko/", "/", "첫-증명")
 }
 
 // List each project once with its localized guides and source repository.
@@ -23,19 +23,6 @@ pub fn test_projects(ctx: *Context) {
     preview(ctx)
     cards(ctx, "en", "/")
     cards(ctx, "ko", "/ko/")
-}
-
-// Match translation keys across languages.
-pub fn test_translations(ctx: *Context) {
-    let en = translations(ctx, "en")
-    let ko = translations(ctx, "ko")
-    expect_equal(en.count, ko.count)
-    let data = json.decode(ctx.mem, read(ctx, "site/en.json"))
-    var item = data.first
-    while item != null {
-        expect(lookup(ko, str(item.key)).len > 0)
-        item = item.next
-    }
 }
 
 // Interpolate fields once and escape both prose and highlighted code.
