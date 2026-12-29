@@ -11,6 +11,11 @@ To explore proofs, [flip a switch twice](https://jihoop-lang.github.io/jihoop/?e
 Replace `decide` with `?` to see the goal and a hint. Then
 [try the same idea with libmath](https://jihoop-lang.github.io/libmath/?example=switches#playground).
 
+In [Learning guides](https://jihoop-lang.github.io/#guides), use the arrow keys
+to move between examples. Copy the address to share the selected example, such
+as [the switch proof](https://jihoop-lang.github.io/#panel-kernel). Switching
+languages opens the same example.
+
 | Project | Guides | Source |
 | --- | --- | --- |
 | jihoop | [Language](https://jihoop-lang.github.io/jihoop/docs/language/) | [jihoop](https://github.com/jihoop-lang/jihoop) |

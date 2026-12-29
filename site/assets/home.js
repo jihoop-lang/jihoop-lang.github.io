@@ -6,7 +6,16 @@ function toggle(open) {
 }
 menu.hidden = false
 document.documentElement.classList.add('enhanced')
-menu.addEventListener('click', () => toggle(!nav.classList.contains('open')))
+menu.addEventListener('click', () => {
+  const open = !nav.classList.contains('open')
+  toggle(open)
+  // The links precede the button in reading order. Tab would skip them.
+  if (open) nav.querySelector('a').focus()
+})
+document.addEventListener('focusin', event => {
+  if (nav.classList.contains('open') && !nav.contains(event.target) && !menu.contains(event.target)) toggle(false)
+})
+matchMedia('(max-width: 880px)').addEventListener('change', () => toggle(false))
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) toggle(false)
 })
@@ -19,7 +28,6 @@ document.addEventListener('keydown', event => {
 const locale = document.querySelector('.locale')
 locale.addEventListener('click', () => {
   try { localStorage.setItem('jihoop-lang', locale.hreflang) } catch {}
-  locale.hash = location.hash
 })
 
 // Without JavaScript the guide links go directly to the four manuals.
@@ -35,6 +43,17 @@ function select(index) {
     panels[i].hidden = index !== i
   })
 }
+function activate(index) {
+  select(index)
+  // Keep the visible example shareable without scrolling or adding a
+  // history entry for each arrow key. replaceState skips hashchange.
+  history.replaceState(history.state, '', '#' + panels[index].id)
+  locale.hash = location.hash
+}
+function linkedGuide() {
+  const id = location.hash.slice(1)
+  return panels.findIndex((panel, i) => panel.id === id || tabs[i].id === id)
+}
 tabs.forEach((link, i) => {
   link.setAttribute('role', 'tab')
   link.setAttribute('aria-controls', panels[i].id)
@@ -43,18 +62,27 @@ tabs.forEach((link, i) => {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    select(i)
+    activate(i)
   })
   link.addEventListener('keydown', event => {
-    const step = {Home: 0, End: tabs.length - 1, ArrowUp: i - 1, ArrowDown: i + 1, ' ': i}[event.key]
+    const step = {Home: 0, End: tabs.length - 1, ArrowUp: i - 1, ArrowDown: i + 1,
+      ArrowLeft: i - 1, ArrowRight: i + 1, ' ': i}[event.key]
     if (step === undefined) return
     event.preventDefault()
     const next = (step + tabs.length) % tabs.length
-    select(next)
+    activate(next)
     tabs[next].focus()
   })
 })
-select(0)
+select(Math.max(0, linkedGuide()))
+locale.hash = location.hash
+addEventListener('hashchange', () => {
+  locale.hash = location.hash
+  const index = linkedGuide()
+  if (index < 0 || !panels[index].hidden) return
+  select(index)
+  if (location.hash === '#' + panels[index].id) panels[index].scrollIntoView({block: 'start'})
+})
 
 // Project links are usable before the filters load and without JavaScript.
 const search = document.querySelector('.search')

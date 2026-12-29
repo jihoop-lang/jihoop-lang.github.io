@@ -8,6 +8,10 @@
 `decide`를 `?`로 바꾸면 증명할 목표와 힌트가 나옵니다.
 [libmath로 같은 성질을 증명](https://jihoop-lang.github.io/libmath/?lang=ko&example=switches#playground)해 보세요.
 
+[학습 안내](https://jihoop-lang.github.io/ko/#guides)에서 방향키로 예제를
+선택하세요. 주소를 복사하면 [스위치 증명](https://jihoop-lang.github.io/ko/#panel-kernel)처럼
+선택한 예제를 바로 공유할 수 있습니다. 언어를 바꿔도 같은 예제가 열립니다.
+
 | 프로젝트 | 문서 | 소스 |
 | --- | --- | --- |
 | jihoop | [언어 문법](https://jihoop-lang.github.io/jihoop/docs/ko/language/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
