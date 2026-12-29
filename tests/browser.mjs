@@ -18,6 +18,11 @@ async function visit(options) {
 }
 
 async function sizes(p) {
+  const faces = await p.evaluate(async () => {
+    await document.fonts.ready
+    return [...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family))].sort()
+  })
+  assert.deepEqual(faces, ['Jihoop Gori', 'Jihoop Gori Mono'])
   const cards = p.locator('.project:visible')
   const tools = p.locator('#tools .project:visible')
   const actions = p.locator('.actions a:visible')

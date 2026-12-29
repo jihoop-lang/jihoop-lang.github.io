@@ -66,4 +66,6 @@ NODE_PATH="$PWD/out/browser/node_modules" jihoop test --offline --timeout-ms 180
 화면 구성은 [home.html](site/home.html), 안내 문구는 [한국어](site/ko.json)와 [영어](site/en.json), 실행 예제는 [site/examples/](site/examples/)에서 수정합니다. 프로젝트 카드의 순서와 분류는 [build.jhp](site/build.jhp)의 `projects` 목록에서 정합니다.
 Pages 사이트가 없는 프로젝트는 JWC와 Canvas처럼 GitHub 저장소의 문서나 예제 파일을 직접 연결합니다.
 
-`main`에 변경 사항을 올리면 [배포 워크플로](.github/workflows/pages.yml)가 `out/site/`를 게시합니다. 코드는 [Apache-2.0](LICENSE)을 따르며 글꼴 라이선스는 [site/assets](site/assets/)에서 확인할 수 있습니다.
+`main`에 변경 사항을 올리면 [배포 워크플로](.github/workflows/pages.yml)가 `out/site/`를 게시합니다.
+코드는 [Apache-2.0](LICENSE)을 따릅니다. 사이트에 포함된 [Jihoop 고리, 고리 모노, 고리 이모지](https://github.com/jihoop-lang/fonts)는
+[SIL Open Font License](site/assets/OFL.txt)를 따릅니다.

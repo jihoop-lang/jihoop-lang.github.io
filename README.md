@@ -104,5 +104,6 @@ Keep the examples aligned with their destinations when changing a guide.
 Distributed under [Apache-2.0](LICENSE). The rabbit icon comes from
 [jihoop](https://github.com/jihoop-lang/jihoop). The clipboard, chip and
 picture icons come from [Folio](https://github.com/jihoop-lang/folio).
-The lake illustration was generated with ImageGen. Font licenses are in
-[site/assets](site/assets/).
+The lake illustration was generated with ImageGen. The site serves
+[Jihoop Gori, Gori Mono and Gori Emoji](https://github.com/jihoop-lang/fonts) locally
+under the [SIL Open Font License](site/assets/OFL.txt).
