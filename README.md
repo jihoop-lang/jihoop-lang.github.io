@@ -33,13 +33,13 @@ The old `#manuals` and `#tools` links still point into the directory.
 ## Try jsh
 
 The [pipeline example](https://jihoop-lang.github.io/#pipeline) uses Git and
-[Jihoop 0.20.1 or later](https://jihoop-lang.github.io/jihoop/#install).
+[Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/#install).
 Use `jihoop install jsh` or supply the repository URL with
 `jihoop install https://github.com/jihoop-lang/jsh.git`.
 
 ## Preview
 
-Install [Jihoop 0.20.1 or later](https://jihoop-lang.github.io/jihoop/#install).
+Install [Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/#install).
 The site builds offline. To open [a local preview](http://127.0.0.1:4180/), put
 [Folio](https://github.com/jihoop-lang/folio) on your `PATH` or build it in
 a sibling checkout at `../folio`.

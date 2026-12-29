@@ -36,6 +36,20 @@ pub fn test_rendering(ctx: *Context) {
     expect_equal(highlight(ctx.mem, "if a < 2"), `<span class="kw">if</span> a &lt; <span class="num">2</span>`)
 }
 
+// Preserve adjacent placeholders, quoted delimiters and unfinished input.
+pub fn test_boundaries(ctx: *Context) {
+    let data = fields(ctx.mem)
+    add(data, "name", "사과")
+    expect_equal(render("$$${name}$name", data), "$사과사과")
+    expect_equal(render("", data), "")
+    expect_equal(highlight(ctx.mem, "f(\"a\\\"//b\") // <&"),
+        `<span class="function">f</span>(<span class="string">&quot;a\&quot;//b&quot;</span>) <span class="comment">// &lt;&amp;</span>`)
+    expect_equal(highlight(ctx.mem, "// x\n\"z\\"),
+        `<span class="comment">// x</span>
+<span class="string">&quot;z\</span>`)
+    expect_equal(highlight(ctx.mem, "끝/"), "끝/")
+}
+
 // Resolve every stylesheet URL and check the published assets byte for byte.
 pub fn test_assets(ctx: *Context) {
     preview(ctx)

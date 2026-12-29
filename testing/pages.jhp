@@ -2,8 +2,7 @@
 import std.string { to_c }
 import std.task { Context, read, write }
 import std.testing { expect, expect_equal, fail }
-import std.text { starts_with, ends_with, contains, index_of, count, split }
-import std.option { Some, None }
+import std.text { starts_with, ends_with, contains, count, split }
 import std.vec
 import libjihoop.platform { os_file_info, OS_REGULAR }
 import "../site/build.jhp" as pages
@@ -23,10 +22,11 @@ pub fn preview(ctx: *Context) {
 }
 
 pub fn before(text: str, delimiter: str) -> str {
-    match index_of(text, delimiter) {
-        Some(i) => str(text[..i])
-        None => { fail("unterminated markup"); "" }
+    for part in split(text, delimiter) {
+        if part.len < text.len { return part }
+        break
     }
+    fail("unterminated markup")
 }
 
 fn matches(ctx: *Context, text: str, start: str, end: str) -> []str {
@@ -35,6 +35,12 @@ fn matches(ctx: *Context, text: str, start: str, end: str) -> []str {
         if i != 0 { vec.push(items, before(item, end)) }
     }
     vec.view(items)
+}
+
+fn attribute(ctx: *Context, card: str, prefix: str) -> str {
+    let values = matches(ctx, card, prefix, "\"")
+    if values.len != 1 { fail(format(ctx.mem, f"expected exactly one {prefix} on a project card")) }
+    values[0]
 }
 
 fn has(values: []str, wanted: str) -> bool {
@@ -67,8 +73,8 @@ pub fn cards(ctx: *Context, lang: str, path: str) {
     let categories = matches(ctx, html, `<option value="`, "\"")
     let names = vec.new(str, a)
     for card in matches(ctx, html, `<article class="project"`, "</article>") {
-        let name = matches(ctx, card, ` id="`, "\"")[0]
-        let category = matches(ctx, card, ` data-category="`, "\"")[0]
+        let name = attribute(ctx, card, ` id="`)
+        let category = attribute(ctx, card, ` data-category="`)
         vec.push(names, name)
         required(categories, category)
         expect(category != "all")
@@ -109,11 +115,11 @@ pub fn cards(ctx: *Context, lang: str, path: str) {
 }
 
 fn link(ctx: *Context, ids: []str, url: str) {
-    if starts_with(url, "#") { required(ids, str(url[1..])); return }
+    if url.len > 0 && url[0] == '#' { required(ids, str(url[1..])); return }
     let repo: str = "https://github.com/jihoop-lang"
     if url == repo || starts_with(url, "https://github.com/jihoop-lang/") { return }
     let host: str = "https://jihoop-lang.github.io"
-    let local = if starts_with(url, "https://jihoop-lang.github.io/") { str(url[host.len..]) } else { url }
+    let local = if url.len > host.len && url[..host.len] == host { str(url[host.len..]) } else { url }
     if !starts_with(local, "/") || starts_with(local, "//") || contains(local, "..") { fail(url) }
     for name in projects() {
         if name == "canvas" || name == "jwc" { continue }
