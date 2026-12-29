@@ -19,6 +19,7 @@
 | libmath | [수학 라이브러리](https://jihoop-lang.github.io/libmath/docs/ko/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
 | jsh | [파이프라인](https://jihoop-lang.github.io/jsh/docs/ko/pipelines/) | [jsh](https://github.com/jihoop-lang/jsh) |
 | JWC | [데스크톱 설정](https://github.com/jihoop-lang/jwc/blob/main/docs/guide.ko.md) | [jwc](https://github.com/jihoop-lang/jwc) |
+| [Jihoop Gori · 고리](https://jihoop-lang.github.io/fonts/) | [직접 입력하기](https://jihoop-lang.github.io/fonts/#test) · [글꼴 받기](https://jihoop-lang.github.io/fonts/#faces) | [fonts](https://github.com/jihoop-lang/fonts) |
 | Canvas | [프레임 그리기](https://github.com/jihoop-lang/canvas/blob/main/README.ko.md#그리기와-출력) | [canvas](https://github.com/jihoop-lang/canvas) |
 
 [전체 프로젝트](https://jihoop-lang.github.io/ko/#projects)에서 분류를 고르거나

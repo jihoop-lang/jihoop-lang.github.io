@@ -6,6 +6,7 @@ const {chromium} = createRequire(import.meta.url)('playwright-core')
 const base = process.env.BASE || process.env.FOLIO_URL || 'http://127.0.0.1:4180/'
 const browser = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {channel: 'chrome'})
 const errors = []
+const projectCount = 15
 
 async function visit(options) {
   const p = await browser.newPage({reducedMotion: 'reduce', locale: 'en-US', ...options})
@@ -20,8 +21,9 @@ async function sizes(p) {
   const cards = p.locator('.project:visible')
   const tools = p.locator('#tools .project:visible')
   const actions = p.locator('.actions a:visible')
-  assert.equal(await cards.count(), 14)
-  assert.equal(await tools.count(), 12)
+  assert.equal(await cards.count(), projectCount)
+  const toolCount = projectCount - 2
+  assert.equal(await tools.count(), toolCount)
   assert.deepEqual(await actions.evaluateAll(links => links.map(link => link.getAttribute('href'))),
     ['/jihoop/#learn', '/jihoop/#challenges'])
   for (const width of [320, 360, 390, 680, 681, 768, 880, 881, 1024, 1280, 1300, 1440, 1920]) {
@@ -30,7 +32,10 @@ async function sizes(p) {
     assert(await actions.evaluateAll(links => links.length === 2 &&
       links[0].getBoundingClientRect().top === links[1].getBoundingClientRect().top), 'Lesson buttons at ' + width)
     const rows = await tools.evaluateAll(items => items.map(item => item.getBoundingClientRect().top))
-    assert.equal(new Set(rows).size, width <= 680 ? 12 : width < 1300 ? 6 : 4, String(width))
+    // The two build tools span two columns each in the four-column grid.
+    const expectedRows = width <= 680 ? toolCount :
+      width < 1300 ? Math.ceil(toolCount / 2) : Math.ceil((toolCount + 2) / 4)
+    assert.equal(new Set(rows).size, expectedRows, String(width))
     const crowded = await cards.evaluateAll(items => items.filter(item => {
       const box = selector => item.querySelector(selector).getBoundingClientRect()
       return box('h3 a').top >= box('h3 img').bottom ||
@@ -52,7 +57,7 @@ async function filterProjects(p, lang) {
   const menu = p.locator('.picker select')
   const visible = p.locator('.project:visible')
   const ids = () => visible.evaluateAll(items => items.map(item => item.id))
-  assert.deepEqual(await buttons.locator('span').allTextContents(), ['14', '2', '2', '5', '5'])
+  assert.deepEqual(await buttons.locator('span').allTextContents(), [String(projectCount), '2', '2', '6', '5'])
   const readme = lang === 'ko' ? 'README.ko.md' : 'README.md'
   for (const repo of ['jwc', 'canvas']) {
     assert.equal(await p.locator('#' + repo + ' h3 a').getAttribute('href'),
@@ -66,10 +71,17 @@ async function filterProjects(p, lang) {
   assert(await p.locator('.empty').isVisible())
   await p.locator('.empty button').click()
   assert.equal(await search.inputValue(), '')
-  assert.equal(await visible.count(), 14)
+  assert.equal(await visible.count(), projectCount)
   assert.equal(await buttons.first().getAttribute('aria-pressed'), 'true')
   await buttons.nth(3).click()
-  assert.deepEqual(await ids(), ['jem', 'jsh', 'jterm', 'jway', 'jwc'])
+  assert.deepEqual(await ids(), ['jem', 'jsh', 'jterm', 'jway', 'jwc', 'fonts'])
+  for (const query of ['fonts', 'Gori', '고리']) {
+    await search.fill(query)
+    assert.deepEqual(await ids(), ['fonts'])
+  }
+  assert.equal(await p.locator('#fonts h3 a').getAttribute('href'), '/fonts/')
+  assert.deepEqual(await p.locator('#fonts .links a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
+    ['/fonts/#test', '/fonts/#faces'])
   await search.fill(lang === 'ko' ? '컴포지터' : 'compositor')
   assert.deepEqual(await ids(), ['jwc'])
   await search.fill('')
@@ -95,7 +107,7 @@ async function filterProjects(p, lang) {
   await search.fill(lang === 'ko' ? '패키지' : 'packages')
   assert.deepEqual(await ids(), ['jihoop'])
   await search.fill('')
-  assert.equal(await visible.count(), 14)
+  assert.equal(await visible.count(), projectCount)
 }
 
 async function learningGuides(page) {

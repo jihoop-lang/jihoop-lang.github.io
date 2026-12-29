@@ -22,6 +22,7 @@ Replace `decide` with `?` to see the goal and a hint. Then
 | libmath | [Mathematics](https://jihoop-lang.github.io/libmath/docs/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
 | jsh | [Pipelines](https://jihoop-lang.github.io/jsh/docs/pipelines/) | [jsh](https://github.com/jihoop-lang/jsh) |
 | JWC | [Set up a desktop](https://github.com/jihoop-lang/jwc/blob/main/docs/guide.md) | [jwc](https://github.com/jihoop-lang/jwc) |
+| [Jihoop Gori](https://jihoop-lang.github.io/fonts/) | [Type tester](https://jihoop-lang.github.io/fonts/#test) · [Download fonts](https://jihoop-lang.github.io/fonts/#faces) | [fonts](https://github.com/jihoop-lang/fonts) |
 | Canvas | [Draw a frame](https://github.com/jihoop-lang/canvas/blob/main/README.md#drawing-and-presentation) | [canvas](https://github.com/jihoop-lang/canvas) |
 
 Browse [all projects](https://jihoop-lang.github.io/#projects) by category or
