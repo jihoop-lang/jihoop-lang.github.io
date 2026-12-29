@@ -1,5 +1,6 @@
 // Optional Playwright checks against the local preview or GitHub Pages.
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 
 const {chromium} = createRequire(import.meta.url)('playwright-core')
@@ -198,6 +199,47 @@ async function learningGuides(page) {
   assert.equal(await page.locator('.locale').evaluate(link => link.hash), '#panel-kernel')
 }
 
+async function copyExamples() {
+  const page = await visit({viewport: {width: 320, height: 690}})
+  for (const [prefix, copied] of [['', 'Copied'], ['ko/', '복사됨']]) {
+    if (prefix) await page.goto(base + prefix)
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+      value: {writeText: async text => {
+        if (window.denied) throw Error('Clipboard unavailable')
+        window.copied = text
+      }}
+    }))
+    for (const [key, file] of [
+      ['language', 'hello.jhp'], ['kernel', 'switch.jhp'],
+      ['pipeline', 'pipeline.jhp'], ['math', 'switches.jhp']
+    ]) {
+      await page.locator('#tab-' + key).click()
+      const button = page.getByRole('tabpanel').locator('.copy')
+      const width = (await button.boundingBox()).width
+      await button.press('Enter')
+      assert.equal(await button.textContent(), copied)
+      assert.equal((await button.boundingBox()).width, width)
+      const source = readFileSync(new URL('../site/examples/' + file, import.meta.url), 'utf8')
+      assert.equal(await page.evaluate(() => window.copied), source.trim())
+    }
+    const terminal = page.locator('.terminal')
+    const action = terminal.locator('.copy')
+    const commands = await terminal.locator('pre code').textContent()
+    assert.match(commands, /\nexport PATH="\$HOME\/\.local\/bin:\$PATH"\n/)
+    await action.click()
+    assert.equal(await page.evaluate(() => window.copied), commands)
+    await page.evaluate(() => { window.denied = true })
+    for (const block of [terminal, page.getByRole('tabpanel')]) {
+      await block.locator('.copy').click()
+      assert(await block.locator('pre').evaluate(pre => document.activeElement === pre))
+      assert.equal(await page.evaluate(() => getSelection().toString()), await block.locator('pre code').textContent())
+      assert.match(await block.getByRole('status').innerText(), /Ctrl\+C/)
+      assert(await block.evaluate(el => el.scrollWidth <= el.clientWidth))
+    }
+  }
+  await page.close()
+}
+
 async function mobileMenu(page) {
   const original = page.viewportSize()
   await page.setViewportSize({width: 375, height: 812})
@@ -255,6 +297,7 @@ try {
   await page.waitForURL(base + '#projects')
   assert.equal(await page.evaluate(() => localStorage.getItem('jihoop-lang')), 'en')
   await projectLinks(await visit())
+  await copyExamples()
   const automatic = await visit({locale: 'ko-KR'})
   await automatic.waitForURL(base + 'ko/')
   await automatic.locator('.locale').click()
@@ -271,6 +314,7 @@ try {
   assert.equal(await plain.locator('#image .links a').first().getAttribute('href'), '/image/start/')
   const examples = plain.locator('.example')
   assert(await examples.count() > 0)
+  assert.equal(await plain.locator('button.copy:visible').count(), 0)
   for (const example of await examples.all()) assert(await example.isVisible())
   assert.equal(await plain.locator('#tab-kernel').getAttribute('href'), '/jihoop/docs/kernel/')
   await plain.locator('.locale').click()

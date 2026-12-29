@@ -1,5 +1,8 @@
           <div class="example" id="panel-$key">
-            <div class="filename"><i></i>$file</div>
+            <div class="filename">
+              <i></i>$file
+              <button type="button" class="copy" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>$copyCode</span></button>
+            </div>
             <pre tabindex="0"><code>$code</code></pre>
             <div class="result"><span>$output</span><samp>$result</samp></div>
             <p>$hint</p>

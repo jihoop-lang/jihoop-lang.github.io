@@ -16,6 +16,11 @@ to move between examples. Copy the address to share the selected example, such
 as [the switch proof](https://jihoop-lang.github.io/#panel-kernel). Switching
 languages opens the same example.
 
+Use **Copy code** to copy just the example. **Copy commands** in the
+[shell tutorial](https://jihoop-lang.github.io/#pipeline) copies all four
+lines. If the browser blocks clipboard access, the page selects the text
+for you. Press Ctrl+C or Cmd+C, or use Copy in the selection menu.
+
 | Project | Guides | Source |
 | --- | --- | --- |
 | jihoop | [Language](https://jihoop-lang.github.io/jihoop/docs/language/) | [jihoop](https://github.com/jihoop-lang/jihoop) |

@@ -167,3 +167,47 @@ empty.querySelector('button').addEventListener('click', () => {
 addEventListener('popstate', restoreFilters)
 restoreFilters()
 search.hidden = picker.hidden = false
+
+// Read the highlighted source itself so the filename, output and hints
+// never enter the clipboard. Keep a native selection for restricted tabs.
+const {copied, copyHint} = document.querySelector('main').dataset
+for (const button of document.querySelectorAll('button.copy')) {
+  const pre = button.parentElement.nextElementSibling
+  const code = pre.querySelector('code')
+  const icon = button.querySelector('use')
+  const label = button.querySelector('span')
+  const hint = document.createElement('div')
+  hint.className = 'copy-hint'
+  hint.setAttribute('role', 'status')
+  pre.before(hint)
+  pre.addEventListener('blur', () => { hint.textContent = '' })
+  label.setAttribute('aria-live', 'polite')
+  button.dataset.label = label.textContent
+  button.hidden = false
+  let timer
+  function reset() {
+    icon.setAttribute('href', '#copy')
+    label.textContent = button.dataset.label
+  }
+  button.onclick = async () => {
+    if (button.hasAttribute('aria-busy')) return
+    const active = document.activeElement
+    button.setAttribute('aria-busy', 'true')
+    clearTimeout(timer)
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      icon.setAttribute('href', '#check')
+      label.textContent = copied
+      timer = setTimeout(reset, 1600)
+    } catch {
+      reset()
+      // Permission prompts can resolve after the reader chose another guide.
+      if (button.closest('[hidden]') || document.activeElement !== active) return
+      pre.focus({preventScroll: true})
+      window.getSelection().selectAllChildren(code)
+      hint.textContent = copyHint
+    } finally {
+      button.removeAttribute('aria-busy')
+    }
+  }
+}

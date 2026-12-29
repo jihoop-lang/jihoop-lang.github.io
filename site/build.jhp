@@ -122,6 +122,7 @@ fn page(ctx: *Context, lang: str, t: *Map(str, str), other: *Map(str, str)) {
         add(data, "title", lookup(t, format(mem, f"{g.key}Guide")))
         add(data, "file", g.file)
         add(data, "code", highlight(mem, source))
+        add(data, "copyCode", lookup(t, "copyCode"))
         add(data, "read", lookup(t, "read"))
         add(data, "target", escape(mem, format(mem, f"/{g.project}/?lang={lang}&example={g.example}#playground")))
         add(data, "label", lookup(t, "edit"))

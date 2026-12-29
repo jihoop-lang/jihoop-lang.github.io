@@ -180,8 +180,17 @@ h3 code{font:600 .82rem var(--mono);letter-spacing:-.02em;color:#425360}
   overflow:hidden;
   min-height:338px
 }
-.filename{background:#273644;padding:16px 22px;gap:54px;border-bottom:1px solid #43525e;font:.92rem var(--mono)}
-.filename i{height:11px;width:11px;background:#ff795e;box-shadow:18px 0 #ffcc66,36px 0 #7dd6a0;border-radius:100%}
+.filename{background:#273644;padding:8px 22px;min-height:54px;gap:6px 12px;flex-wrap:wrap;border-bottom:1px solid #43525e;font:.92rem var(--mono)}
+.filename i{height:11px;width:11px;margin-right:42px;background:#ff795e;box-shadow:18px 0 #ffcc66,36px 0 #7dd6a0;border-radius:100%}
+.copy{
+  display:inline-grid;align-items:center;gap:6px;margin-left:auto;min-height:36px;padding:5px 10px;
+  border:1px solid #697e91;border-radius:6px;background:#314559;color:#f0f4ef;font:700 .9rem var(--gori)
+}
+.copy:hover{border-color:currentColor;color:#9bf3bc}
+.copy:focus-visible{outline-color:#9bf3bc}
+.copy span,.copy::after{grid-area:1 / 2}
+.copy::after{content:attr(data-label);visibility:hidden}
+.copy-hint:not(:empty){padding:10px 16px;background:#101b25;color:#9bf3bc;font:.92rem/1.5 var(--gori)}
 pre{padding:24px;overflow:auto;font:.96rem/1.7 var(--mono);outline-offset:-4px}
 pre code{font:inherit}
 .kw{color:#ff917e}
@@ -203,7 +212,8 @@ pre code{font:inherit}
 .pipeline{display:grid;grid-template-columns:1fr minmax(410px,1fr);gap:32px;align-items:center}
 .pipeline p{margin:10px 0 16px}
 .pipeline a{display:inline-flex;align-items:center;gap:6px;font:700 1rem var(--gori)}
-.pipeline pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#f0f4ef;background:var(--ink);border-radius:12px;min-width:0;font-size:.9rem}
+.terminal{min-width:0;color:#f0f4ef;background:var(--ink);border-radius:12px;overflow:hidden}
+.pipeline pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
 footer .bar{flex-wrap:wrap}
 footer{border-top:2px solid}
 footer .bar{min-height:96px;font-size:.94rem}
@@ -282,7 +292,10 @@ footer .brand{font-size:1.15rem}
   .result{padding:10px 16px}
   .result samp,.example p{font-size:.875rem}
   .example p{margin:12px 16px 16px}
-  .filename,.example .links{padding:12px 16px;font-size:.88rem}
+  .filename{padding:6px 14px;font-size:.88rem}
+  .filename i{display:none}
+  .copy{min-height:40px;padding-inline:8px}
+  .example .links{padding:12px 16px;font-size:.88rem}
   .example .links{gap:6px 14px}
   footer .bar{padding-block:28px;justify-content:space-between;font-size:.86rem}
   footer .brand{width:100%}

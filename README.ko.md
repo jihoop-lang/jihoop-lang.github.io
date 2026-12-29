@@ -12,6 +12,11 @@
 선택하세요. 주소를 복사하면 [스위치 증명](https://jihoop-lang.github.io/ko/#panel-kernel)처럼
 선택한 예제를 바로 공유할 수 있습니다. 언어를 바꿔도 같은 예제가 열립니다.
 
+**코드 복사**를 누르면 예제 코드만 복사합니다.
+[셸 안내](https://jihoop-lang.github.io/ko/#pipeline)에서 **명령어 복사**를
+누르면 네 줄을 한꺼번에 복사합니다. 브라우저가 클립보드 접근을 차단하면
+복사할 내용이 선택됩니다. Ctrl+C나 Cmd+C를 누르거나 선택 메뉴에서 복사를 누르세요.
+
 | 프로젝트 | 문서 | 소스 |
 | --- | --- | --- |
 | jihoop | [언어 문법](https://jihoop-lang.github.io/jihoop/docs/ko/language/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
