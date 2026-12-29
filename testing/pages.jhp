@@ -70,10 +70,18 @@ fn projects() -> [15]str {
 pub fn cards(ctx: *Context, lang: str, path: str) {
     let a = ctx.mem
     let html = read(ctx, format(a, f"out/site{path}index.html"))
+    let other = read(ctx, if lang == "ko" { "out/site/index.html" } else { "out/site/ko/index.html" })
+    let articles = matches(ctx, html, `<article class="project"`, "</article>")
+    let translated = matches(ctx, other, `<article class="project"`, "</article>")
+    if articles.len != translated.len { fail("different project counts across languages") }
     let categories = matches(ctx, html, `<option value="`, "\"")
     let names = vec.new(str, a)
-    for card in matches(ctx, html, `<article class="project"`, "</article>") {
+    for i, card in articles {
         let name = attribute(ctx, card, ` id="`)
+        expect_equal(name, attribute(ctx, translated[i], ` id="`))
+        let description = matches(ctx, translated[i], "<p>", "</p>")
+        if description.len != 1 { fail(name) }
+        expect(contains(attribute(ctx, card, ` data-alternate="`), description[0]))
         let category = attribute(ctx, card, ` data-category="`)
         vec.push(names, name)
         required(categories, category)

@@ -18,7 +18,7 @@ pub fn test_navigation(ctx: *Context) {
     check(ctx, "ko", "/ko/", "/", "첫-증명")
 }
 
-// List each project once with its localized guides and source repository.
+// List each project once with localized guides, alternate search text and its repository.
 pub fn test_projects(ctx: *Context) {
     preview(ctx)
     cards(ctx, "en", "/")

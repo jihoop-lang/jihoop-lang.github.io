@@ -26,6 +26,15 @@ document.addEventListener('keydown', event => {
   }
 })
 const locale = document.querySelector('.locale')
+function syncLocale() {
+  locale.search = location.search
+  locale.hash = location.hash
+}
+function replaceAddress(url) {
+  // replaceState keeps the scroll position and skips hashchange.
+  history.replaceState(history.state, '', url)
+  syncLocale()
+}
 locale.addEventListener('click', () => {
   try { localStorage.setItem('jihoop-lang', locale.hreflang) } catch {}
 })
@@ -45,10 +54,7 @@ function select(index) {
 }
 function activate(index) {
   select(index)
-  // Keep the visible example shareable without scrolling or adding a
-  // history entry for each arrow key. replaceState skips hashchange.
-  history.replaceState(history.state, '', '#' + panels[index].id)
-  locale.hash = location.hash
+  replaceAddress('#' + panels[index].id)
 }
 function linkedGuide() {
   const id = location.hash.slice(1)
@@ -75,9 +81,8 @@ tabs.forEach((link, i) => {
   })
 })
 select(Math.max(0, linkedGuide()))
-locale.hash = location.hash
 addEventListener('hashchange', () => {
-  locale.hash = location.hash
+  syncLocale()
   const index = linkedGuide()
   if (index < 0 || !panels[index].hidden) return
   select(index)
@@ -92,8 +97,9 @@ const category = picker.querySelector('select')
 const categories = picker.querySelector('.categories')
 const empty = document.querySelector('.empty')
 const total = document.querySelector('#projects output span')
+const normalized = text => text.normalize().toLowerCase()
 const projects = [...document.querySelectorAll('.project')].map(card => ({
-  card, text: (card.id + ' ' + card.textContent).toLowerCase()
+  card, text: normalized([card.id, card.textContent, card.dataset.alternate].join(' '))
 }))
 
 // The desktop buttons and mobile menu share their labels and selection.
@@ -103,14 +109,14 @@ const filters = [...category.options].map(option => {
   button.append(option.text, ' ', count)
   button.addEventListener('click', () => {
     category.value = option.value
-    filterProjects()
+    updateFilters()
   })
   categories.append(button)
   return {option, button, count}
 })
 
 function filterProjects() {
-  const words = input.value.toLowerCase().trim().split(/\s+/)
+  const words = normalized(input.value).trim().split(/\s+/)
   const counts = {all: 0}
   for (const {card, text} of projects) {
     const group = card.dataset.category
@@ -130,13 +136,34 @@ function filterProjects() {
   total.textContent = visible
   empty.hidden = visible > 0
 }
-category.addEventListener('change', filterProjects)
-input.addEventListener('input', filterProjects)
+// A copied address and the language switch should open the same results.
+function updateFilters() {
+  filterProjects()
+  const url = new URL(location.href)
+  const query = input.value.trim()
+  if (query) url.searchParams.set('q', query)
+  else url.searchParams.delete('q')
+  if (category.value === 'all') url.searchParams.delete('category')
+  else url.searchParams.set('category', category.value)
+  url.hash = 'projects'
+  replaceAddress(url)
+}
+function restoreFilters() {
+  const params = new URLSearchParams(location.search)
+  input.value = params.get('q') || ''
+  category.value = params.get('category') || 'all'
+  if (!category.value) category.value = 'all'
+  filterProjects()
+  syncLocale()
+}
+category.addEventListener('change', updateFilters)
+input.addEventListener('input', updateFilters)
 empty.querySelector('button').addEventListener('click', () => {
   category.value = 'all'
   input.value = ''
-  filterProjects()
+  updateFilters()
   input.focus()
 })
-filterProjects()
+addEventListener('popstate', restoreFilters)
+restoreFilters()
 search.hidden = picker.hidden = false

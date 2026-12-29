@@ -31,7 +31,10 @@ languages opens the same example.
 | Canvas | [Draw a frame](https://github.com/jihoop-lang/canvas/blob/main/README.md#drawing-and-presentation) | [canvas](https://github.com/jihoop-lang/canvas) |
 
 Browse [all projects](https://jihoop-lang.github.io/#projects) by category or
-search for a name or task such as `PNG`. Select a title to open the project
+search for a name or task such as [PNG](https://jihoop-lang.github.io/?category=libraries&q=PNG#projects).
+Search both English and Korean descriptions and guide labels in either
+language. Copy the address to share your filters or switch languages to
+read the same results. Select a title to open the project
 site or the README in your chosen language. The GitHub icon opens the repository.
 Links at the bottom of each card lead to guides, examples or troubleshooting.
 The old `#manuals` and `#tools` links still point into the directory.

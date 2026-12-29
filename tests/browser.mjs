@@ -80,7 +80,7 @@ async function filterProjects(p, lang) {
   assert.equal(await buttons.first().getAttribute('aria-pressed'), 'true')
   await buttons.nth(3).click()
   assert.deepEqual(await ids(), ['jem', 'jsh', 'jterm', 'jway', 'jwc', 'fonts'])
-  for (const query of ['fonts', 'Gori', '고리']) {
+  for (const query of ['fonts', 'Gori', '고리', '고리'.normalize('NFD')]) {
     await search.fill(query)
     assert.deepEqual(await ids(), ['fonts'])
   }
@@ -99,8 +99,10 @@ async function filterProjects(p, lang) {
   assert.deepEqual(await ids(), ['canvas'])
   await search.fill(lang === 'ko' ? '그래픽 인터페이스' : 'graphical interface')
   assert.deepEqual(await ids(), ['gui'])
-  await search.fill(lang === 'ko' ? '압축 해제' : 'gzip')
-  assert.deepEqual(await ids(), ['compress'])
+  for (const query of ['압축 해제', 'gzip', 'Unpack data', '압축 풀기'.normalize('NFD')]) {
+    await search.fill(query)
+    assert.deepEqual(await ids(), ['compress'])
+  }
   await search.fill('no-such-project')
   assert(await p.locator('.empty').isVisible())
   await search.fill('')
@@ -113,6 +115,48 @@ async function filterProjects(p, lang) {
   assert.deepEqual(await ids(), ['jihoop'])
   await search.fill('')
   assert.equal(await visible.count(), projectCount)
+}
+
+async function projectLinks(page) {
+  const search = page.getByRole('searchbox')
+  const category = page.locator('.picker select')
+  const visible = page.locator('.project:visible')
+  const ids = () => visible.evaluateAll(items => items.map(item => item.id))
+  const count = page.locator('#projects output span')
+  const previous = await page.evaluate(() => history.length)
+  await page.locator('.categories button').last().click()
+  await search.fill('압축 해제')
+  const bookmark = new URL(await page.evaluate(() => location.href))
+  assert.equal(bookmark.hash, '#projects')
+  assert.equal(bookmark.searchParams.get('q'), '압축 해제')
+  assert.equal(bookmark.searchParams.get('category'), 'libraries')
+  assert.equal(await page.evaluate(() => history.length), previous)
+  await page.reload()
+  assert.deepEqual(await ids(), ['compress'])
+  await page.locator('.locale').click()
+  await page.waitForURL(base + 'ko/' + bookmark.search + bookmark.hash)
+  assert.equal(await search.inputValue(), '압축 해제')
+  assert.equal(await category.inputValue(), 'libraries')
+  assert.deepEqual(await ids(), ['compress'])
+  assert.equal(await count.textContent(), '1')
+  await page.locator('nav a[href="#guides"]').click()
+  await search.fill('PNG')
+  assert.deepEqual(await ids(), ['image'])
+  await page.goBack()
+  assert.equal(await search.inputValue(), '압축 해제')
+  assert.deepEqual(await ids(), ['compress'])
+  await page.goForward()
+  assert.equal(await search.inputValue(), 'PNG')
+  assert.deepEqual(await ids(), ['image'])
+  await page.goto(base + 'ko/?from=docs&category=unknown&q=PNG#projects')
+  assert.equal(await category.inputValue(), 'all')
+  assert.deepEqual(await ids(), ['image'])
+  await search.fill('no-such-project')
+  assert.equal(await count.textContent(), '0')
+  await page.locator('.empty button').click()
+  assert.equal(await page.evaluate(() => location.href), base + 'ko/?from=docs#projects')
+  assert.equal(await visible.count(), projectCount)
+  assert(await search.evaluate(input => input === document.activeElement))
 }
 
 async function learningGuides(page) {
@@ -202,6 +246,7 @@ try {
   await page.locator('.locale').click()
   await page.waitForURL(base + '#projects')
   assert.equal(await page.evaluate(() => localStorage.getItem('jihoop-lang')), 'en')
+  await projectLinks(await visit())
   const automatic = await visit({locale: 'ko-KR'})
   await automatic.waitForURL(base + 'ko/')
   await automatic.locator('.locale').click()

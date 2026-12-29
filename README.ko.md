@@ -27,7 +27,10 @@
 | Canvas | [프레임 그리기](https://github.com/jihoop-lang/canvas/blob/main/README.ko.md#그리기와-출력) | [canvas](https://github.com/jihoop-lang/canvas) |
 
 [전체 프로젝트](https://jihoop-lang.github.io/ko/#projects)에서 분류를 고르거나
-`압축 해제`, `PNG` 같은 작업이나 프로젝트 이름을 검색하세요. 카드 제목을 누르면
+`압축 해제`, [PNG](https://jihoop-lang.github.io/ko/?category=libraries&q=PNG#projects)
+같은 작업이나 프로젝트 이름을 검색하세요. 어느 언어에서든 한국어와 영어로
+설명과 안내 링크를 검색할 수 있습니다. 주소를 복사해 검색 결과를 공유하거나
+언어를 바꿔 같은 결과를 읽어 보세요. 카드 제목을 누르면
 프로젝트 홈페이지나 선택한 언어의 README가 열립니다. GitHub 아이콘을 누르면
 저장소가 열립니다. 카드 아래에서 문서와 실습, 문제 해결 안내로 바로 이동할 수 있습니다.
 
