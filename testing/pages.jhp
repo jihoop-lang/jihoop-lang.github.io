@@ -89,9 +89,9 @@ pub fn cards(ctx: *Context, lang: str, path: str) {
         let links = matches(ctx, card, ` href="`, "\"")
         required(links, format(a, f"https://github.com/jihoop-lang/{name}"))
         if core(name) {
-            required(links, format(a, f"/{name}/"))
+            required(links, format(a, f"/{name}/?lang={lang}"))
             required(links, format(a, f"/{name}/docs{path}"))
-            required(links, format(a, f"/{name}/#playground"))
+            required(links, format(a, f"/{name}/?lang={lang}#playground"))
         } else if name == "jsh" {
             required(links, format(a, f"/jsh/?lang={lang}"))
             required(links, format(a, f"/jsh/docs{path}"))
@@ -160,9 +160,14 @@ pub fn check(ctx: *Context, lang: str, path: str, other: str, proof: str) {
     for chapter in ["start", "language", "kernel", "tasks", "testing", "packages", "tools"] {
         required(links, format(a, f"/jihoop/docs{path}{chapter}/"))
     }
-    for url in ["/jihoop/#learn", "/jihoop/#challenges", "/jihoop/?example=hello#playground",
-        "/jihoop/?example=learn/switch#playground", "/jihoop/?example=learn/pipeline#playground",
-        "/libmath/?example=switches#playground"] { required(links, str(url)) }
+    for section in ["learn", "challenges"] {
+        required(links, format(a, f"/jihoop/?lang={lang}#{section}"))
+    }
+    required(links, format(a, f"https://jihoop-lang.github.io/jihoop/?lang={lang}#install"))
+    for example in ["hello", "learn/switch", "learn/pipeline"] {
+        required(links, format(a, f"/jihoop/?lang={lang}&amp;example={example}#playground"))
+    }
+    required(links, format(a, f"/libmath/?lang={lang}&amp;example=switches#playground"))
     required(links, format(a, f"/libmath/docs{path}math/#{proof}"))
     required(links, format(a, f"/jsh/docs{path}pipelines/"))
     let guide = if lang == "ko" { "CONTRIBUTING.ko.md" } else { "CONTRIBUTING.md" }

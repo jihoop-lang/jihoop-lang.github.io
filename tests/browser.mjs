@@ -26,11 +26,19 @@ async function sizes(p) {
   const cards = p.locator('.project:visible')
   const tools = p.locator('#tools .project:visible')
   const actions = p.locator('.actions a:visible')
+  const lang = await p.locator('html').getAttribute('lang')
   assert.equal(await cards.count(), projectCount)
   const toolCount = projectCount - 2
   assert.equal(await tools.count(), toolCount)
   assert.deepEqual(await actions.evaluateAll(links => links.map(link => link.getAttribute('href'))),
-    ['/jihoop/#learn', '/jihoop/#challenges'])
+    ['/jihoop/?lang=' + lang + '#learn', '/jihoop/?lang=' + lang + '#challenges'])
+  const examples = await p.locator('.example .links a:last-child').evaluateAll(links =>
+    links.map(link => {
+      const url = new URL(link.href)
+      return [url.searchParams.get('lang'), url.searchParams.get('example'), url.hash]
+    }))
+  assert.deepEqual(examples, ['hello', 'learn/switch', 'learn/pipeline', 'switches'].map(name =>
+    [lang, name, '#playground']))
   for (const width of [320, 360, 390, 680, 681, 768, 880, 881, 1024, 1280, 1300, 1440, 1920]) {
     await p.setViewportSize({width, height: 850})
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width))
@@ -265,6 +273,10 @@ try {
   assert(await examples.count() > 0)
   for (const example of await examples.all()) assert(await example.isVisible())
   assert.equal(await plain.locator('#tab-kernel').getAttribute('href'), '/jihoop/docs/kernel/')
+  await plain.locator('.locale').click()
+  await plain.waitForURL(base + 'ko/')
+  await sizes(plain)
+  assert.equal(await plain.locator('#tab-kernel').getAttribute('href'), '/jihoop/docs/ko/kernel/')
   assert.deepEqual(errors, [])
   console.log('Project filters, mobile and desktop navigation, keyboard, examples, locales and static reading passed')
 } finally {

@@ -5,11 +5,11 @@
 The [jihoop-lang organization](https://github.com/jihoop-lang) homepage brings
 together the language, cubical kernel, development tools and mathematics library.
 
-Start with one line of Jihoop in [six browser lessons](https://jihoop-lang.github.io/jihoop/#learn),
-then try [six festival challenges](https://jihoop-lang.github.io/jihoop/#challenges).
-To explore proofs, [flip a switch twice](https://jihoop-lang.github.io/jihoop/?example=learn/switch#playground).
+Start with one line of Jihoop in [six browser lessons](https://jihoop-lang.github.io/jihoop/?lang=en#learn),
+then try [six festival challenges](https://jihoop-lang.github.io/jihoop/?lang=en#challenges).
+To explore proofs, [flip a switch twice](https://jihoop-lang.github.io/jihoop/?lang=en&example=learn/switch#playground).
 Replace `decide` with `?` to see the goal and a hint. Then
-[try the same idea with libmath](https://jihoop-lang.github.io/libmath/?example=switches#playground).
+[try the same idea with libmath](https://jihoop-lang.github.io/libmath/?lang=en&example=switches#playground).
 
 In [Learning guides](https://jihoop-lang.github.io/#guides), use the arrow keys
 to move between examples. Copy the address to share the selected example, such
@@ -42,13 +42,13 @@ The old `#manuals` and `#tools` links still point into the directory.
 ## Try jsh
 
 The [pipeline example](https://jihoop-lang.github.io/#pipeline) uses Git and
-[Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/#install).
+[Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/?lang=en#install).
 Use `jihoop install jsh` or supply the repository URL with
 `jihoop install https://github.com/jihoop-lang/jsh.git`.
 
 ## Preview
 
-Install [Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/#install).
+Install [Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/?lang=en#install).
 The site builds offline. To open [a local preview](http://127.0.0.1:4180/), put
 [Folio](https://github.com/jihoop-lang/folio) on your `PATH` or build it in
 a sibling checkout at `../folio`.

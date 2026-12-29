@@ -55,10 +55,11 @@ fn card(t: *Map(str, str), other: *Map(str, str), p: Project, template: str) -> 
     var label: str = "fix"
     if p.category == "core" || p.repo == "jsh" {
         let shell = p.repo == "jsh"
-        add(data, "home", if shell { format(mem, f"{base}?lang={lang}") } else { base })
+        let home = format(mem, f"{base}?lang={lang}")
+        add(data, "home", home)
         add(data, "guide", docs)
         task = "docs"
-        add(data, "more", if shell { format(mem, f"{docs}install/") } else { format(mem, f"{base}#playground") })
+        add(data, "more", if shell { format(mem, f"{docs}install/") } else { format(mem, f"{home}#playground") })
         label = if shell { "install" } else { "tryIt" }
     } else if p.repo == "fonts" {
         add(data, "home", base)
@@ -122,7 +123,7 @@ fn page(ctx: *Context, lang: str, t: *Map(str, str), other: *Map(str, str)) {
         add(data, "file", g.file)
         add(data, "code", highlight(mem, source))
         add(data, "read", lookup(t, "read"))
-        add(data, "target", format(mem, f"/{g.project}/?example={g.example}#playground"))
+        add(data, "target", escape(mem, format(mem, f"/{g.project}/?lang={lang}&example={g.example}#playground")))
         add(data, "label", lookup(t, "edit"))
         add(data, "output", lookup(t, "output"))
         add(data, "result", escape(mem, g.output))
