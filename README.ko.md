@@ -26,6 +26,7 @@
 | Jihoop | [의존성](https://jihoop-lang.github.io/jihoop/docs/ko/packages/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
 | Jihoop | [도구 설치](https://jihoop-lang.github.io/jihoop/docs/ko/tools/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
 | libmath | [수학 라이브러리](https://jihoop-lang.github.io/libmath/docs/ko/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
+| [Jihoox](https://jihoop-lang.github.io/jihoox/ko/) | [QEMU로 부팅](https://jihoop-lang.github.io/jihoox/ko/#boot) · [작업 공간](https://jihoop-lang.github.io/jihoox/ko/#workspace) | [jihoox](https://github.com/jihoop-lang/jihoox) |
 | jsh | [파이프라인](https://jihoop-lang.github.io/jsh/docs/ko/pipelines/) | [jsh](https://github.com/jihoop-lang/jsh) |
 | JWC | [데스크톱 설정](https://github.com/jihoop-lang/jwc/blob/main/docs/guide.ko.md) | [jwc](https://github.com/jihoop-lang/jwc) |
 | [Jihoop Gori · 고리](https://jihoop-lang.github.io/fonts/) | [직접 입력하기](https://jihoop-lang.github.io/fonts/#test) · [글꼴 받기](https://jihoop-lang.github.io/fonts/#faces) | [fonts](https://github.com/jihoop-lang/fonts) |

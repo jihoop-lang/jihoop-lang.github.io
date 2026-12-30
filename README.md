@@ -30,6 +30,7 @@ for you. Press Ctrl+C or Cmd+C, or use Copy in the selection menu.
 | Jihoop | [Dependencies](https://jihoop-lang.github.io/jihoop/docs/packages/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
 | Jihoop | [Install tools](https://jihoop-lang.github.io/jihoop/docs/tools/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
 | libmath | [Mathematics](https://jihoop-lang.github.io/libmath/docs/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
+| [Jihoox](https://jihoop-lang.github.io/jihoox/) | [Boot in QEMU](https://jihoop-lang.github.io/jihoox/#boot) · [Workspace](https://jihoop-lang.github.io/jihoox/#workspace) | [jihoox](https://github.com/jihoop-lang/jihoox) |
 | jsh | [Pipelines](https://jihoop-lang.github.io/jsh/docs/pipelines/) | [jsh](https://github.com/jihoop-lang/jsh) |
 | JWC | [Set up a desktop](https://github.com/jihoop-lang/jwc/blob/main/docs/guide.md) | [jwc](https://github.com/jihoop-lang/jwc) |
 | [Jihoop Gori](https://jihoop-lang.github.io/fonts/) | [Type tester](https://jihoop-lang.github.io/fonts/#test) · [Download fonts](https://jihoop-lang.github.io/fonts/#faces) | [fonts](https://github.com/jihoop-lang/fonts) |

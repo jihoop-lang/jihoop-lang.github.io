@@ -62,8 +62,8 @@ fn same(left: []str, right: []str) {
 
 fn core(name: str) -> bool { name == "jihoop" || name == "libmath" }
 
-fn projects() -> [15]str {
-    ["jihoop", "libmath", "folio", "jihoop-boot", "jem", "jsh", "jterm", "jway", "jwc",
+fn projects() -> [16]str {
+    ["jihoop", "libmath", "folio", "jihoop-boot", "jihoox", "jem", "jsh", "jterm", "jway", "jwc",
         "fonts", "canvas", "gui", "tui", "image", "compress"]
 }
 
@@ -96,6 +96,11 @@ pub fn cards(ctx: *Context, lang: str, path: str) {
             required(links, format(a, f"/jsh/?lang={lang}"))
             required(links, format(a, f"/jsh/docs{path}"))
             required(links, format(a, f"/jsh/docs{path}install/"))
+        } else if name == "jihoox" {
+            expect_equal(category, "workspace")
+            for suffix in ["", "#boot", "#workspace"] {
+                required(links, format(a, f"/jihoox{path}{suffix}"))
+            }
         } else if name == "jwc" {
             expect_equal(category, "workspace")
             let suffix = if lang == "ko" { ".ko.md" } else { ".md" }

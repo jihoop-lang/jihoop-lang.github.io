@@ -7,7 +7,7 @@ const {chromium} = createRequire(import.meta.url)('playwright-core')
 const base = process.env.BASE || process.env.FOLIO_URL || 'http://127.0.0.1:4180/'
 const browser = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {channel: 'chrome'})
 const errors = []
-const projectCount = 15
+const projectCount = 16
 
 async function visit(options) {
   const p = await browser.newPage({reducedMotion: 'reduce', locale: 'en-US', ...options})
@@ -71,7 +71,7 @@ async function filterProjects(p, lang) {
   const menu = p.locator('.picker select')
   const visible = p.locator('.project:visible')
   const ids = () => visible.evaluateAll(items => items.map(item => item.id))
-  assert.deepEqual(await buttons.locator('span').allTextContents(), [String(projectCount), '2', '2', '6', '5'])
+  assert.deepEqual(await buttons.locator('span').allTextContents(), [String(projectCount), '2', '2', '7', '5'])
   const readme = lang === 'ko' ? 'README.ko.md' : 'README.md'
   for (const repo of ['jwc', 'canvas']) {
     assert.equal(await p.locator('#' + repo + ' h3 a').getAttribute('href'),
@@ -88,7 +88,15 @@ async function filterProjects(p, lang) {
   assert.equal(await visible.count(), projectCount)
   assert.equal(await buttons.first().getAttribute('aria-pressed'), 'true')
   await buttons.nth(3).click()
-  assert.deepEqual(await ids(), ['jem', 'jsh', 'jterm', 'jway', 'jwc', 'fonts'])
+  assert.deepEqual(await ids(), ['jihoox', 'jem', 'jsh', 'jterm', 'jway', 'jwc', 'fonts'])
+  for (const query of ['Jihoox', 'operating system', '운영체제', 'QEMU']) {
+    await search.fill(query)
+    assert.deepEqual(await ids(), ['jihoox'])
+  }
+  const home = '/jihoox/' + path
+  assert.equal(await p.locator('#jihoox h3 a').getAttribute('href'), home)
+  assert.deepEqual(await p.locator('#jihoox .links a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
+    [home + '#boot', home + '#workspace'])
   for (const query of ['fonts', 'Gori', '고리', '고리'.normalize('NFD')]) {
     await search.fill(query)
     assert.deepEqual(await ids(), ['fonts'])

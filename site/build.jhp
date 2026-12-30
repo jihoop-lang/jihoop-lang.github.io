@@ -7,12 +7,13 @@ import "templates.jhp" { fields, translations, lookup, add, render, hint, escape
 
 struct Project { category: str, repo: str, name: str, illustration: str, suffix: str }
 
-fn projects() -> [15]Project {
+fn projects() -> [16]Project {
     [
         Project { category: "core", repo: "jihoop", name: "Jihoop", illustration: "computer", suffix: ".jhp" },
         Project { category: "core", repo: "libmath", name: "libmath", illustration: "board", suffix: "@libmath" },
         Project { category: "tools", repo: "folio", name: "Folio", illustration: "book", suffix: "" },
         Project { category: "tools", repo: "jihoop-boot", name: "jihoop-boot", illustration: "chip", suffix: "" },
+        Project { category: "workspace", repo: "jihoox", name: "Jihoox", illustration: "jihoox", suffix: "" },
         Project { category: "workspace", repo: "jem", name: "Jem", illustration: "pencil", suffix: "" },
         Project { category: "workspace", repo: "jsh", name: "jsh", illustration: "shell", suffix: "" },
         Project { category: "workspace", repo: "jterm", name: "jterm", illustration: "terminal", suffix: "" },
@@ -61,6 +62,12 @@ fn card(t: *Map(str, str), other: *Map(str, str), p: Project, template: str) -> 
         task = "docs"
         add(data, "more", if shell { format(mem, f"{docs}install/") } else { format(mem, f"{home}#playground") })
         label = if shell { "install" } else { "tryIt" }
+    } else if p.repo == "jihoox" {
+        let home = format(mem, f"{base}{loc}")
+        add(data, "home", home)
+        add(data, "guide", format(mem, f"{home}#boot"))
+        add(data, "more", format(mem, f"{home}#workspace"))
+        label = "more_jihoox"
     } else if p.repo == "fonts" {
         add(data, "home", base)
         add(data, "guide", format(mem, f"{base}#test"))

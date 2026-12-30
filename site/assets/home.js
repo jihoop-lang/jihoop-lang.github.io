@@ -15,7 +15,10 @@ menu.addEventListener('click', () => {
 document.addEventListener('focusin', event => {
   if (nav.classList.contains('open') && !nav.contains(event.target) && !menu.contains(event.target)) toggle(false)
 })
-matchMedia('(max-width: 880px)').addEventListener('change', () => toggle(false))
+matchMedia('(max-width: 880px)').addEventListener('change', event => {
+  // On entry to the mobile layout the user may already have opened the menu.
+  if (!event.matches) toggle(false)
+})
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) toggle(false)
 })
