@@ -33,6 +33,8 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="visit" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM15 5V3H3v13h2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
@@ -49,14 +51,14 @@
       </button>
     </div>
   </header>
-  <main id="main">
+  <main id="main" data-copied="$copied" data-copy-hint="$copyHint">
     <section class="hero" aria-labelledby="name">
       <div class="wrap">
         <h1 id="name"><img src="/assets/wordmark.svg" width="96" height="14" alt="jihoop-lang"></h1>
         <p>$intro</p>
         <div class="actions">
-          <a class="btn primary" href="/jihoop/#learn"><svg aria-hidden="true"><use href="#book"/></svg>$start</a>
-          <a class="btn" href="/jihoop/#challenges">$challenges<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn primary" href="/jihoop/?lang=$lang#learn"><svg aria-hidden="true"><use href="#book"/></svg>$start</a>
+          <a class="btn" href="/jihoop/?lang=$lang#challenges">$challenges<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -115,13 +117,19 @@ $examples
     <section class="wrap section pipeline" id="pipeline" aria-labelledby="pipeline-title">
       <div>
         <h2 id="pipeline-title">$pipelineTitle</h2>
-        <p>$pipelineIntro <a href="https://jihoop-lang.github.io/jihoop/#install">$downloadJihoop</a></p>
+        <p>$pipelineIntro <a href="https://jihoop-lang.github.io/jihoop/?lang=$lang#install">$downloadJihoop</a></p>
         <a href="/jsh/docs/${loc}pipelines/">$planner <svg aria-hidden="true"><use href="#visit"/></svg></a>
       </div>
-      <pre tabindex="0"><code>jihoop install jsh
+      <div class="terminal">
+        <div class="filename">
+          <i></i>$terminal
+          <button type="button" class="copy" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span>$copyCommands</span></button>
+        </div>
+        <pre tabindex="0"><code>jihoop install jsh
 export PATH="$$HOME/.local/bin:$$PATH"
 jsh --plan 'echo red blue red | wc -w'
 jsh -c 'echo red blue red | wc -w'</code></pre>
+      </div>
     </section>
   </main>
   <footer>

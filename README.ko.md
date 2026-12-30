@@ -8,6 +8,15 @@
 `decide`를 `?`로 바꾸면 증명할 목표와 힌트가 나옵니다.
 [libmath로 같은 성질을 증명](https://jihoop-lang.github.io/libmath/?lang=ko&example=switches#playground)해 보세요.
 
+[학습 안내](https://jihoop-lang.github.io/ko/#guides)에서 방향키로 예제를
+선택하세요. 주소를 복사하면 [스위치 증명](https://jihoop-lang.github.io/ko/#panel-kernel)처럼
+선택한 예제를 바로 공유할 수 있습니다. 언어를 바꿔도 같은 예제가 열립니다.
+
+**코드 복사**를 누르면 예제 코드만 복사합니다.
+[셸 안내](https://jihoop-lang.github.io/ko/#pipeline)에서 **명령어 복사**를
+누르면 네 줄을 한꺼번에 복사합니다. 브라우저가 클립보드 접근을 차단하면
+복사할 내용이 선택됩니다. Ctrl+C나 Cmd+C를 누르거나 선택 메뉴에서 복사를 누르세요.
+
 | 프로젝트 | 문서 | 소스 |
 | --- | --- | --- |
 | jihoop | [언어 문법](https://jihoop-lang.github.io/jihoop/docs/ko/language/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
@@ -23,20 +32,23 @@
 | Canvas | [프레임 그리기](https://github.com/jihoop-lang/canvas/blob/main/README.ko.md#그리기와-출력) | [canvas](https://github.com/jihoop-lang/canvas) |
 
 [전체 프로젝트](https://jihoop-lang.github.io/ko/#projects)에서 분류를 고르거나
-`압축 해제`, `PNG` 같은 작업이나 프로젝트 이름을 검색하세요. 카드 제목을 누르면
+`압축 해제`, [PNG](https://jihoop-lang.github.io/ko/?category=libraries&q=PNG#projects)
+같은 작업이나 프로젝트 이름을 검색하세요. 어느 언어에서든 한국어와 영어로
+설명과 안내 링크를 검색할 수 있습니다. 주소를 복사해 검색 결과를 공유하거나
+언어를 바꿔 같은 결과를 읽어 보세요. 카드 제목을 누르면
 프로젝트 홈페이지나 선택한 언어의 README가 열립니다. GitHub 아이콘을 누르면
 저장소가 열립니다. 카드 아래에서 문서와 실습, 문제 해결 안내로 바로 이동할 수 있습니다.
 
 ## jsh 사용하기
 
 [파이프라인 예제](https://jihoop-lang.github.io/ko/#pipeline)를 실행하려면
-Git과 [Jihoop 0.26.0 이상](https://jihoop-lang.github.io/jihoop/#install)을 준비하세요.
+Git과 [Jihoop 0.26.0 이상](https://jihoop-lang.github.io/jihoop/?lang=ko#install)을 준비하세요.
 `jihoop install jsh`를 쓰거나 `jihoop install https://github.com/jihoop-lang/jsh.git`으로
 저장소를 직접 지정하세요.
 
 ## 로컬 미리보기
 
-[Jihoop 0.26.0 이상](https://jihoop-lang.github.io/jihoop/#install)을 설치하세요.
+[Jihoop 0.26.0 이상](https://jihoop-lang.github.io/jihoop/?lang=ko#install)을 설치하세요.
 사이트를 빌드할 때 인터넷 연결은 필요 없습니다.
 [로컬 미리보기](http://127.0.0.1:4180/)를 열려면 `PATH`에 Folio를 추가하거나
 `../folio`에 빌드해 두세요.

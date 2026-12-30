@@ -38,7 +38,7 @@ fn guides() -> [4]Guide {
     ]
 }
 
-fn card(t: *Map(str, str), p: Project, template: str) -> str {
+fn card(t: *Map(str, str), other: *Map(str, str), p: Project, template: str) -> str {
     let mem = t.mem
     let data = fields(mem)
     add(data, "category", p.category)
@@ -51,26 +51,27 @@ fn card(t: *Map(str, str), p: Project, template: str) -> str {
     let loc = lookup(t, "loc")
     let lang = lookup(t, "lang")
     let docs = format(mem, f"{base}docs/{loc}")
+    var task = format(mem, f"task_{p.repo}")
+    var label: str = "fix"
     if p.category == "core" || p.repo == "jsh" {
         let shell = p.repo == "jsh"
-        add(data, "home", if shell { format(mem, f"{base}?lang={lang}") } else { base })
+        let home = format(mem, f"{base}?lang={lang}")
+        add(data, "home", home)
         add(data, "guide", docs)
-        add(data, "task", lookup(t, "docs"))
-        add(data, "more", if shell { format(mem, f"{docs}install/") } else { format(mem, f"{base}#playground") })
-        add(data, "label", lookup(t, if shell { "install" } else { "tryIt" }))
+        task = "docs"
+        add(data, "more", if shell { format(mem, f"{docs}install/") } else { format(mem, f"{home}#playground") })
+        label = if shell { "install" } else { "tryIt" }
     } else if p.repo == "fonts" {
         add(data, "home", base)
         add(data, "guide", format(mem, f"{base}#test"))
-        add(data, "task", lookup(t, "task_fonts"))
         add(data, "more", format(mem, f"{base}#faces"))
-        add(data, "label", lookup(t, "more_fonts"))
+        label = "more_fonts"
     } else if p.repo == "jwc" || p.repo == "canvas" {
         let source = format(mem, f"https://github.com/jihoop-lang/{p.repo}/blob/main")
         let extension = if lang == "ko" { ".ko.md" } else { ".md" }
         let home = format(mem, f"{source}/README{extension}")
         add(data, "home", home)
-        add(data, "task", lookup(t, format(mem, f"task_{p.repo}")))
-        add(data, "label", lookup(t, format(mem, f"more_{p.repo}")))
+        label = format(mem, f"more_{p.repo}")
         if p.repo == "jwc" {
             add(data, "guide", format(mem, f"{source}/docs/guide{extension}"))
             add(data, "more", format(mem, f"{source}/docs/artwork{extension}"))
@@ -82,18 +83,19 @@ fn card(t: *Map(str, str), p: Project, template: str) -> str {
     } else {
         add(data, "home", format(mem, f"{base}{loc}"))
         add(data, "guide", format(mem, f"{base}{loc}start/"))
-        add(data, "task", lookup(t, format(mem, f"task_{p.repo}")))
         add(data, "more", format(mem, f"{base}{loc}troubleshooting/"))
-        add(data, "label", lookup(t, "fix"))
     }
+    add(data, "task", lookup(t, task))
+    add(data, "label", lookup(t, label))
+    // Index both translations without adding hidden links or making a second request.
+    add(data, "alternate", format(mem, f"{lookup(other, p.repo)} {lookup(other, task)} {lookup(other, label)}"))
     render(template, data)
 }
 
-fn page(ctx: *Context, lang: str) {
+fn page(ctx: *Context, lang: str, t: *Map(str, str), other: *Map(str, str)) {
     let mem = ctx.mem
     let ko = lang == "ko"
     let loc: str = if ko { "ko/" } else { "" }
-    let t = translations(ctx, lang)
     add(t, "lang", lang)
     add(t, "guideFile", if ko { "CONTRIBUTING.ko.md" } else { "CONTRIBUTING.md" })
     add(t, "loc", loc)
@@ -104,7 +106,7 @@ fn page(ctx: *Context, lang: str) {
     let featured = buffer(mem)
     let cards = buffer(mem)
     for p in projects() {
-        append(if p.category == "core" { featured } else { cards }, card(t, p, template))
+        append(if p.category == "core" { featured } else { cards }, card(t, other, p, template))
     }
     let tab = read(ctx, "site/tab.html")
     let example = read(ctx, "site/example.html")
@@ -120,8 +122,9 @@ fn page(ctx: *Context, lang: str) {
         add(data, "title", lookup(t, format(mem, f"{g.key}Guide")))
         add(data, "file", g.file)
         add(data, "code", highlight(mem, source))
+        add(data, "copyCode", lookup(t, "copyCode"))
         add(data, "read", lookup(t, "read"))
-        add(data, "target", format(mem, f"/{g.project}/?example={g.example}#playground"))
+        add(data, "target", escape(mem, format(mem, f"/{g.project}/?lang={lang}&example={g.example}#playground")))
         add(data, "label", lookup(t, "edit"))
         add(data, "output", lookup(t, "output"))
         add(data, "result", escape(mem, g.output))
@@ -140,8 +143,10 @@ fn page(ctx: *Context, lang: str) {
 pub fn build(ctx: *Context) {
     mkdir(ctx, "out/site/ko")
     mkdir(ctx, "out/site/assets")
-    page(ctx, "en")
-    page(ctx, "ko")
+    let en = translations(ctx, "en")
+    let ko = translations(ctx, "ko")
+    page(ctx, "en", en, ko)
+    page(ctx, "ko", ko, en)
     for path in files(ctx, "site/assets") {
         publish_file(ctx, format(ctx.mem, f"out/{path}"), read(ctx, path))
     }

@@ -5,11 +5,21 @@
 The [jihoop-lang organization](https://github.com/jihoop-lang) homepage brings
 together the language, cubical kernel, development tools and mathematics library.
 
-Start with one line of Jihoop in [six browser lessons](https://jihoop-lang.github.io/jihoop/#learn),
-then try [six festival challenges](https://jihoop-lang.github.io/jihoop/#challenges).
-To explore proofs, [flip a switch twice](https://jihoop-lang.github.io/jihoop/?example=learn/switch#playground).
+Start with one line of Jihoop in [six browser lessons](https://jihoop-lang.github.io/jihoop/?lang=en#learn),
+then try [six festival challenges](https://jihoop-lang.github.io/jihoop/?lang=en#challenges).
+To explore proofs, [flip a switch twice](https://jihoop-lang.github.io/jihoop/?lang=en&example=learn/switch#playground).
 Replace `decide` with `?` to see the goal and a hint. Then
-[try the same idea with libmath](https://jihoop-lang.github.io/libmath/?example=switches#playground).
+[try the same idea with libmath](https://jihoop-lang.github.io/libmath/?lang=en&example=switches#playground).
+
+In [Learning guides](https://jihoop-lang.github.io/#guides), use the arrow keys
+to move between examples. Copy the address to share the selected example, such
+as [the switch proof](https://jihoop-lang.github.io/#panel-kernel). Switching
+languages opens the same example.
+
+Use **Copy code** to copy just the example. **Copy commands** in the
+[shell tutorial](https://jihoop-lang.github.io/#pipeline) copies all four
+lines. If the browser blocks clipboard access, the page selects the text
+for you. Press Ctrl+C or Cmd+C, or use Copy in the selection menu.
 
 | Project | Guides | Source |
 | --- | --- | --- |
@@ -26,7 +36,10 @@ Replace `decide` with `?` to see the goal and a hint. Then
 | Canvas | [Draw a frame](https://github.com/jihoop-lang/canvas/blob/main/README.md#drawing-and-presentation) | [canvas](https://github.com/jihoop-lang/canvas) |
 
 Browse [all projects](https://jihoop-lang.github.io/#projects) by category or
-search for a name or task such as `PNG`. Select a title to open the project
+search for a name or task such as [PNG](https://jihoop-lang.github.io/?category=libraries&q=PNG#projects).
+Search both English and Korean descriptions and guide labels in either
+language. Copy the address to share your filters or switch languages to
+read the same results. Select a title to open the project
 site or the README in your chosen language. The GitHub icon opens the repository.
 Links at the bottom of each card lead to guides, examples or troubleshooting.
 The old `#manuals` and `#tools` links still point into the directory.
@@ -34,13 +47,13 @@ The old `#manuals` and `#tools` links still point into the directory.
 ## Try jsh
 
 The [pipeline example](https://jihoop-lang.github.io/#pipeline) uses Git and
-[Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/#install).
+[Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/?lang=en#install).
 Use `jihoop install jsh` or supply the repository URL with
 `jihoop install https://github.com/jihoop-lang/jsh.git`.
 
 ## Preview
 
-Install [Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/#install).
+Install [Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/?lang=en#install).
 The site builds offline. To open [a local preview](http://127.0.0.1:4180/), put
 [Folio](https://github.com/jihoop-lang/folio) on your `PATH` or build it in
 a sibling checkout at `../folio`.
