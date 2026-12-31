@@ -48,13 +48,13 @@ The old `#manuals` and `#tools` links still point into the directory.
 ## Try jsh
 
 The [pipeline example](https://jihoop-lang.github.io/#pipeline) uses Git and
-[Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/?lang=en#install).
+[Jihoop 0.30.0 or later](https://jihoop-lang.github.io/jihoop/?lang=en#install).
 Use `jihoop install jsh` or supply the repository URL with
 `jihoop install https://github.com/jihoop-lang/jsh.git`.
 
 ## Preview
 
-Install [Jihoop 0.26.0 or later](https://jihoop-lang.github.io/jihoop/?lang=en#install).
+Install [Jihoop 0.30.0 or later](https://jihoop-lang.github.io/jihoop/?lang=en#install).
 The site builds offline. To open [a local preview](http://127.0.0.1:4180/), put
 [Folio](https://github.com/jihoop-lang/folio) on your `PATH` or build it in
 a sibling checkout at `../folio`.
@@ -75,7 +75,7 @@ repository name. The [workflow](.github/workflows/pages.yml) publishes
 
 Run `jihoop ci --offline` to check both translations, assets and the standalone
 examples. With a checkout of [libmath](https://github.com/jihoop-lang/libmath)
-at `../libmath`, run `jihoop test --offline examples` to verify all four outputs
+at `../libmath`, run `jihoop test --offline examples` to verify all five outputs
 and the missing proof hint. To check only the switch proof, run
 `jihoop test --offline examples/switch`.
 
@@ -93,7 +93,7 @@ NODE_PATH="$PWD/out/browser/node_modules" jihoop test --offline --timeout-ms 180
 
 Edit [home.html](site/home.html), the [English](site/en.json) and
 [Korean](site/ko.json) copy, or the [examples](site/examples/). The build
-renders every [project card](site/card.html) and all four examples in both
+renders every [project card](site/card.html) and all five examples in both
 languages. Without JavaScript, all projects and examples remain visible
 and the guide links open the corresponding manuals.
 
@@ -109,7 +109,8 @@ JWC and Canvas cards do.
 
 The examples use [hello.jhp](https://github.com/jihoop-lang/jihoop/blob/main/site/hello.jhp),
 [switch.jhp](https://github.com/jihoop-lang/jihoop/blob/main/examples/learn/switch.jhp),
-[pipeline.jhp](https://github.com/jihoop-lang/jihoop/blob/main/examples/learn/pipeline.jhp)
+[pipeline.jhp](https://github.com/jihoop-lang/jihoop/blob/main/examples/learn/pipeline.jhp),
+[counter.jihoop](https://github.com/jihoop-lang/jihoop/blob/main/examples/checked/counter.jihoop)
 and [the first libmath proof](https://github.com/jihoop-lang/libmath/blob/main/docs/math.md#first-proof).
 The [full libmath example](https://github.com/jihoop-lang/libmath/blob/main/examples/switches.jhp)
 also proves that adding any bit twice cancels.

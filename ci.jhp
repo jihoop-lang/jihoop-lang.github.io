@@ -3,5 +3,5 @@ import std.ci { Context, check, jihoop }
 // Check publishing, navigation and the examples with no external dependencies.
 pub fn ci(ctx: *Context) {
     check(ctx)
-    jihoop(ctx, ["test", "--offline", "site", "examples/hello", "examples/switch", "examples/hint", "examples/pipeline"])
+    jihoop(ctx, ["test", "--offline", "site", "examples/hello", "examples/switch", "examples/hint", "examples/pipeline", "examples/counter"])
 }

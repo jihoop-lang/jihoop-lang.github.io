@@ -9,7 +9,7 @@ struct Project { category: str, repo: str, name: str, illustration: str, suffix:
 
 fn projects() -> [16]Project {
     [
-        Project { category: "core", repo: "jihoop", name: "Jihoop", illustration: "computer", suffix: ".jhp" },
+        Project { category: "core", repo: "jihoop", name: "Jihoop", illustration: "computer", suffix: ".jhp .jihoop" },
         Project { category: "core", repo: "libmath", name: "libmath", illustration: "board", suffix: "@libmath" },
         Project { category: "tools", repo: "folio", name: "Folio", illustration: "book", suffix: "" },
         Project { category: "tools", repo: "jihoop-boot", name: "jihoop-boot", illustration: "chip", suffix: "" },
@@ -30,12 +30,13 @@ fn projects() -> [16]Project {
 
 struct Guide { key: str, file: str, project: str, chapter: str, example: str, output: str }
 
-fn guides() -> [4]Guide {
+fn guides() -> [5]Guide {
     [
         Guide { key: "language", file: "hello.jhp", project: "jihoop", chapter: "language", example: "hello", output: "Hello, jihoop!" },
         Guide { key: "kernel", file: "switch.jhp", project: "jihoop", chapter: "kernel", example: "learn/switch", output: "true false true" },
         Guide { key: "pipeline", file: "pipeline.jhp", project: "jihoop", chapter: "language", example: "learn/pipeline", output: "20" },
         Guide { key: "math", file: "switches.jhp", project: "libmath", chapter: "math", example: "switches", output: "false true false" },
+        Guide { key: "counter", file: "counter.jihoop", project: "jihoop", chapter: "checked", example: "checked/counter.jihoop", output: "42" },
     ]
 }
 

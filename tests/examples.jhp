@@ -35,3 +35,10 @@ pub fn test_libmath(ctx: *Context) {
     write(ctx, source, read(ctx, "site/examples/switches.jhp"))
     expect_command(ctx, [ctx.compiler, "run", "--offline", source], 0, exact("false true false\n"), exact(""))
 }
+
+// Each increment borrows the counter only until the call returns.
+pub fn test_counter(ctx: *Context) {
+    let path: str = "site/examples/counter.jihoop"
+    expect_command(ctx, [ctx.compiler, "run", "--offline", path], 0, exact("42\n"), exact(""))
+    expect_command(ctx, [ctx.compiler, "run", "--offline", path, "--", "hello"], 0, exact("42\nhello\n"), exact(""))
+}

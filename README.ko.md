@@ -43,13 +43,13 @@
 ## jsh 사용하기
 
 [파이프라인 예제](https://jihoop-lang.github.io/ko/#pipeline)를 실행하려면
-Git과 [Jihoop 0.26.0 이상](https://jihoop-lang.github.io/jihoop/?lang=ko#install)을 준비하세요.
+Git과 [Jihoop 0.30.0 이상](https://jihoop-lang.github.io/jihoop/?lang=ko#install)을 준비하세요.
 `jihoop install jsh`를 쓰거나 `jihoop install https://github.com/jihoop-lang/jsh.git`으로
 저장소를 직접 지정하세요.
 
 ## 로컬 미리보기
 
-[Jihoop 0.26.0 이상](https://jihoop-lang.github.io/jihoop/?lang=ko#install)을 설치하세요.
+[Jihoop 0.30.0 이상](https://jihoop-lang.github.io/jihoop/?lang=ko#install)을 설치하세요.
 사이트를 빌드할 때 인터넷 연결은 필요 없습니다.
 [로컬 미리보기](http://127.0.0.1:4180/)를 열려면 `PATH`에 Folio를 추가하거나
 `../folio`에 빌드해 두세요.
@@ -64,7 +64,9 @@ jihoop build preview --offline
 
 `jihoop ci --offline`은 두 언어의 페이지, 정적 파일, 단독 실행 예제를 검사합니다.
 `../libmath`에 libmath 저장소가 있으면 `jihoop test --offline examples`로
-예제 네 개의 출력과 증명이 빠졌을 때 나오는 힌트를 확인할 수 있습니다.
+예제 다섯 개의 출력과 증명이 빠졌을 때 나오는 힌트를 확인할 수 있습니다.
+[카운터 예제](site/examples/counter.jihoop)에서는 한 번에 하나의 함수에만
+카운터를 빌려주고 값을 바꿉니다.
 
 아래 명령은 임시 미리보기에서 프로젝트 필터, 언어 전환, 키보드와 모바일
 메뉴를 검사합니다. `CHROME`으로 Chromium 실행 파일을 지정할 수 있습니다.

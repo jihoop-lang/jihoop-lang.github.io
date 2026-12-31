@@ -162,14 +162,14 @@ pub fn check(ctx: *Context, lang: str, path: str, other: str, proof: str) {
     required(links, other)
     for anchor in ["projects", "manuals", "tools", "guides"] { required(ids, str(anchor)) }
     required(links, "https://github.com/jihoop-lang/jihoop-lang.github.io")
-    for chapter in ["start", "language", "kernel", "tasks", "testing", "packages", "tools"] {
+    for chapter in ["start", "language", "kernel", "checked", "tasks", "testing", "packages", "tools"] {
         required(links, format(a, f"/jihoop/docs{path}{chapter}/"))
     }
     for section in ["learn", "challenges"] {
         required(links, format(a, f"/jihoop/?lang={lang}#{section}"))
     }
     required(links, format(a, f"https://jihoop-lang.github.io/jihoop/?lang={lang}#install"))
-    for example in ["hello", "learn/switch", "learn/pipeline"] {
+    for example in ["hello", "learn/switch", "learn/pipeline", "checked/counter.jihoop"] {
         required(links, format(a, f"/jihoop/?lang={lang}&amp;example={example}#playground"))
     }
     required(links, format(a, f"/libmath/?lang={lang}&amp;example=switches#playground"))

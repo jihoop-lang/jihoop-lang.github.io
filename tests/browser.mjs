@@ -38,7 +38,7 @@ async function sizes(p) {
       const url = new URL(link.href)
       return [url.searchParams.get('lang'), url.searchParams.get('example'), url.hash]
     }))
-  assert.deepEqual(examples, ['hello', 'learn/switch', 'learn/pipeline', 'switches'].map(name =>
+  assert.deepEqual(examples, ['hello', 'learn/switch', 'learn/pipeline', 'switches', 'checked/counter.jihoop'].map(name =>
     [lang, name, '#playground']))
   for (const width of [320, 360, 390, 680, 681, 768, 880, 881, 1024, 1280, 1300, 1440, 1920]) {
     await p.setViewportSize({width, height: 850})
@@ -219,7 +219,7 @@ async function copyExamples() {
     }))
     for (const [key, file] of [
       ['language', 'hello.jhp'], ['kernel', 'switch.jhp'],
-      ['pipeline', 'pipeline.jhp'], ['math', 'switches.jhp']
+      ['pipeline', 'pipeline.jhp'], ['math', 'switches.jhp'], ['counter', 'counter.jihoop']
     ]) {
       await page.locator('#tab-' + key).click()
       const button = page.getByRole('tabpanel').locator('.copy')
