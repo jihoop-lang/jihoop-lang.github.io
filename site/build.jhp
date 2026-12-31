@@ -1,7 +1,7 @@
 import std.build { Context, context, read, files, publish_file, mkdir, getenv, set_env }
 import std.arena { buffer, release }
 import std.string { append, view }
-import std.text { trim }
+import std.text { replace, trim }
 import std.hashmap { Map }
 import "templates.jhp" { fields, translations, lookup, add, render, hint, escape, highlight }
 
@@ -48,7 +48,7 @@ fn card(t: *Map(str, str), other: *Map(str, str), p: Project, template: str) -> 
     add(data, "name", p.name)
     add(data, "illustration", p.illustration)
     add(data, "suffix", if p.suffix == "" { "" } else { format(mem, f"<code>{p.suffix}</code>") })
-    add(data, "description", lookup(t, p.repo))
+    var native: str = ""
     let base = format(mem, f"/{p.repo}/")
     let loc = lookup(t, "loc")
     let lang = lookup(t, "lang")
@@ -63,6 +63,7 @@ fn card(t: *Map(str, str), other: *Map(str, str), p: Project, template: str) -> 
         task = "docs"
         add(data, "more", if shell { format(mem, f"{docs}install/") } else { format(mem, f"{home}#playground") })
         label = if shell { "install" } else { "tryIt" }
+        if shell { native = format(mem, f"{docs}jihoox/") }
     } else if p.repo == "jihoox" {
         let home = format(mem, f"{base}{loc}")
         add(data, "home", home)
@@ -81,18 +82,32 @@ fn card(t: *Map(str, str), other: *Map(str, str), p: Project, template: str) -> 
         add(data, "home", home)
         label = format(mem, f"more_{p.repo}")
         if p.repo == "jwc" {
+            native = format(mem, f"{source}/docs/jihoox{extension}")
             add(data, "guide", format(mem, f"{source}/docs/guide{extension}"))
             add(data, "more", format(mem, f"{source}/docs/artwork{extension}"))
         } else {
+            let compass = if lang == "ko" { "jihoox에서-나침반-실행하기" } else { "run-compass-on-jihoox" }
+            native = format(mem, f"{home}#{compass}")
             let section = if lang == "ko" { "그리기와-출력" } else { "drawing-and-presentation" }
             add(data, "guide", format(mem, f"{home}#{section}"))
             add(data, "more", format(mem, f"{source}/examples/regions.jhp"))
         }
     } else {
+        if p.repo == "jem" || p.repo == "jterm" || p.repo == "jway" || p.repo == "gui" || p.repo == "tui" {
+            native = format(mem, f"{base}{loc}jihoox/")
+        }
         add(data, "home", format(mem, f"{base}{loc}"))
         add(data, "guide", format(mem, f"{base}{loc}start/"))
         add(data, "more", format(mem, f"{base}{loc}troubleshooting/"))
     }
+    // Add the guide only to the visible, escaped text. The search index stays plain.
+    let description = lookup(t, p.repo)
+    add(data, "description", if native == "" { description } else {
+        let title = if lang == "ko" { format(mem, f"Jihoox에서 {p.name} 사용하기") }
+            else { format(mem, f"Jihoox guide for {p.name}") }
+        let link = format(mem, f"<a href=\"{native}\" aria-label=\"{title}\">Jihoox</a>")
+        replace(mem, description, "Jihoox", link)
+    })
     add(data, "task", lookup(t, task))
     add(data, "label", lookup(t, label))
     // Index both translations without adding hidden links or making a second request.

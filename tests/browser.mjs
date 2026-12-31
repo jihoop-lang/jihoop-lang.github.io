@@ -8,6 +8,7 @@ const base = process.env.BASE || process.env.FOLIO_URL || 'http://127.0.0.1:4180
 const browser = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {channel: 'chrome'})
 const errors = []
 const projectCount = 16
+const nativeProjects = ['jem', 'jsh', 'jterm', 'jway', 'jwc', 'canvas', 'gui', 'tui']
 
 async function visit(options) {
   const p = await browser.newPage({reducedMotion: 'reduce', locale: 'en-US', ...options})
@@ -33,6 +34,16 @@ async function sizes(p) {
   assert.equal(await tools.count(), toolCount)
   assert.deepEqual(await actions.evaluateAll(links => links.map(link => link.getAttribute('href'))),
     ['/jihoop/?lang=' + lang + '#learn', '/jihoop/?lang=' + lang + '#challenges'])
+  const native = p.locator('.project p a')
+  assert.deepEqual(await native.evaluateAll(links => links.map(a => a.closest('article').id)), nativeProjects)
+  for (const a of await native.all()) {
+    assert.equal(await a.textContent(), 'Jihoox')
+    assert.match(await a.getAttribute('aria-label'), lang === 'ko' ? /^Jihoox에서 / : /^Jihoox guide for /)
+    // A full-card title link covers the text underneath. Check which target actually gets a click.
+    await a.click({trial: true, timeout: 3000})
+  }
+  // A hovered title lifts its card by two pixels. Measure each row at rest.
+  await p.mouse.move(0, 0)
   const examples = await p.locator('.example .links a:last-child').evaluateAll(links =>
     links.map(link => {
       const url = new URL(link.href)
@@ -87,9 +98,14 @@ async function filterProjects(p, lang) {
   assert.equal(await search.inputValue(), '')
   assert.equal(await visible.count(), projectCount)
   assert.equal(await buttons.first().getAttribute('aria-pressed'), 'true')
+  await search.fill('Jihoox')
+  assert.deepEqual(await ids(), ['jihoox', ...nativeProjects])
+  assert.deepEqual(await buttons.locator('span').allTextContents(), ['9', '0', '0', '6', '3'])
   await buttons.nth(3).click()
+  assert.deepEqual(await ids(), ['jihoox', 'jem', 'jsh', 'jterm', 'jway', 'jwc'])
+  await search.fill('')
   assert.deepEqual(await ids(), ['jihoox', 'jem', 'jsh', 'jterm', 'jway', 'jwc', 'fonts'])
-  for (const query of ['Jihoox', 'operating system', '운영체제', 'QEMU']) {
+  for (const query of ['operating system', '운영체제', 'QEMU']) {
     await search.fill(query)
     assert.deepEqual(await ids(), ['jihoox'])
   }
@@ -112,6 +128,8 @@ async function filterProjects(p, lang) {
   assert.equal(await menu.inputValue(), 'workspace')
   await menu.selectOption('libraries')
   assert.deepEqual(await ids(), ['canvas', 'gui', 'tui', 'image', 'compress'])
+  await search.fill('jihoox')
+  assert.deepEqual(await ids(), ['canvas', 'gui', 'tui'])
   await search.fill(lang === 'ko' ? '텍스처' : 'textures')
   assert.deepEqual(await ids(), ['canvas'])
   await search.fill(lang === 'ko' ? '그래픽 인터페이스' : 'graphical interface')

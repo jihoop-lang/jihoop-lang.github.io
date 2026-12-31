@@ -2,7 +2,7 @@
 import std.string { to_c }
 import std.task { Context, read, write }
 import std.testing { expect, expect_equal, fail }
-import std.text { starts_with, ends_with, contains, count, split }
+import std.text { starts_with, ends_with, contains, count, replace, split }
 import std.vec
 import libjihoop.platform { os_file_info, OS_REGULAR }
 import "../site/build.jhp" as pages
@@ -81,7 +81,12 @@ pub fn cards(ctx: *Context, lang: str, path: str) {
         expect_equal(name, attribute(ctx, translated[i], ` id="`))
         let description = matches(ctx, translated[i], "<p>", "</p>")
         if description.len != 1 { fail(name) }
-        expect(contains(attribute(ctx, card, ` data-alternate="`), description[0]))
+        let guides = matches(ctx, description[0], "<a ", "</a>")
+        let plain = if guides.len == 0 { description[0] } else {
+            expect(guides.len == 1 && ends_with(guides[0], ">Jihoox"))
+            replace(a, description[0], format(a, f"<a {guides[0]}</a>"), "Jihoox")
+        }
+        expect(contains(attribute(ctx, card, ` data-alternate="`), plain))
         let category = attribute(ctx, card, ` data-category="`)
         vec.push(names, name)
         required(categories, category)
@@ -96,6 +101,7 @@ pub fn cards(ctx: *Context, lang: str, path: str) {
             required(links, format(a, f"/jsh/?lang={lang}"))
             required(links, format(a, f"/jsh/docs{path}"))
             required(links, format(a, f"/jsh/docs{path}install/"))
+            required(links, format(a, f"/jsh/docs{path}jihoox/"))
         } else if name == "jihoox" {
             expect_equal(category, "workspace")
             for suffix in ["", "#boot", "#workspace"] {
@@ -104,7 +110,7 @@ pub fn cards(ctx: *Context, lang: str, path: str) {
         } else if name == "jwc" {
             expect_equal(category, "workspace")
             let suffix = if lang == "ko" { ".ko.md" } else { ".md" }
-            for file in ["README", "docs/guide", "docs/artwork"] {
+            for file in ["README", "docs/guide", "docs/artwork", "docs/jihoox"] {
                 required(links, format(a, f"https://github.com/jihoop-lang/jwc/blob/main/{file}{suffix}"))
             }
         } else if name == "fonts" {
@@ -118,12 +124,17 @@ pub fn cards(ctx: *Context, lang: str, path: str) {
             if lang == "ko" {
                 required(links, format(a, f"{repo}/README.ko.md"))
                 required(links, format(a, f"{repo}/README.ko.md#그리기와-출력"))
+                required(links, format(a, f"{repo}/README.ko.md#jihoox에서-나침반-실행하기"))
             } else {
                 required(links, format(a, f"{repo}/README.md"))
                 required(links, format(a, f"{repo}/README.md#drawing-and-presentation"))
+                required(links, format(a, f"{repo}/README.md#run-compass-on-jihoox"))
             }
             required(links, format(a, f"{repo}/examples/regions.jhp"))
         } else {
+            if category == "workspace" || name == "gui" || name == "tui" {
+                required(links, format(a, f"/{name}{path}jihoox/"))
+            }
             for suffix in ["", "start/", "troubleshooting/"] {
                 required(links, format(a, f"/{name}{path}{suffix}"))
             }

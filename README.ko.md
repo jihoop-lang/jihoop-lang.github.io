@@ -26,7 +26,7 @@
 | Jihoop | [의존성](https://jihoop-lang.github.io/jihoop/docs/ko/packages/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
 | Jihoop | [도구 설치](https://jihoop-lang.github.io/jihoop/docs/ko/tools/) | [jihoop](https://github.com/jihoop-lang/jihoop) |
 | libmath | [수학 라이브러리](https://jihoop-lang.github.io/libmath/docs/ko/math/) | [libmath](https://github.com/jihoop-lang/libmath) |
-| [Jihoox](https://jihoop-lang.github.io/jihoox/ko/) | [QEMU로 부팅](https://jihoop-lang.github.io/jihoox/ko/#boot) · [작업 공간](https://jihoop-lang.github.io/jihoox/ko/#workspace) | [jihoox](https://github.com/jihoop-lang/jihoox) |
+| [Jihoox](https://jihoop-lang.github.io/jihoox/ko/) | [QEMU로 부팅](https://jihoop-lang.github.io/jihoox/ko/#boot) · [데스크톱](https://jihoop-lang.github.io/jihoox/ko/#workspace) | [jihoox](https://github.com/jihoop-lang/jihoox) |
 | jsh | [파이프라인](https://jihoop-lang.github.io/jsh/docs/ko/pipelines/) | [jsh](https://github.com/jihoop-lang/jsh) |
 | JWC | [데스크톱 설정](https://github.com/jihoop-lang/jwc/blob/main/docs/guide.ko.md) | [jwc](https://github.com/jihoop-lang/jwc) |
 | [Jihoop Gori · 고리](https://jihoop-lang.github.io/fonts/) | [직접 입력하기](https://jihoop-lang.github.io/fonts/#test) · [글꼴 받기](https://jihoop-lang.github.io/fonts/#faces) | [fonts](https://github.com/jihoop-lang/fonts) |
@@ -39,6 +39,12 @@
 언어를 바꿔 같은 결과를 읽어 보세요. 카드 제목을 누르면
 프로젝트 홈페이지나 선택한 언어의 README가 열립니다. GitHub 아이콘을 누르면
 저장소가 열립니다. 카드 아래에서 문서와 실습, 문제 해결 안내로 바로 이동할 수 있습니다.
+
+[Jihoox](https://jihoop-lang.github.io/ko/?q=Jihoox#projects)를 검색하면
+운영체제와 이를 지원하는 프로젝트 여덟 개를 함께 볼 수 있습니다.
+프로젝트 설명에서 **Jihoox**를 누르면 해당 프로젝트의 한국어 사용법이 열립니다.
+데스크톱 이미지로 부팅한 뒤 `jihoox.gui_ko()`를 입력하면 Jem과 시스템 정보가
+열립니다. **Ctrl+G**를 눌렀다 뗀 뒤 **Enter**를 누르면 Jterm이 열립니다.
 
 ## jsh 사용하기
 
