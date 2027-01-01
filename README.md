@@ -2,7 +2,7 @@
 
 [Website](https://jihoop-lang.github.io/) · [Korean](https://jihoop-lang.github.io/ko/) · [Organization](https://github.com/jihoop-lang)
 
-The organization homepage links Jihoop 0.33.0, libmath, the recovered project ecosystem and the independent Lambda research repository.
+The homepage is a plain HTML directory of Jihoop projects. Edit both `landing/index.html` and `landing/ko/index.html`, then copy the English page to `landing/en/index.html`. Project names link to GitHub and [docs] links open project sites.
 
 The published static files are in `landing/`. The Pages workflow checks the bilingual pages and copies the original Search Console verification file from `site/`. Existing Jihoop-generated site sources, examples and assets remain in the repository for historical reference; the landing does not depend on that compiler build.
 

@@ -27,21 +27,15 @@ jobs:
           cp -a landing/. out/site/
           cp site/google074a114349c84af0.html out/site/
           cmp site/google074a114349c84af0.html out/site/google074a114349c84af0.html
-          for file in index.html ko/index.html en/index.html style.css home.js wave.svg favicon.svg robots.txt sitemap.xml; do
+          for file in index.html ko/index.html en/index.html robots.txt sitemap.xml; do
             test -s "out/site/$file"
           done
           python3 - <<'PY'
-          from hashlib import sha256
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urlsplit
           import xml.etree.ElementTree as ET
           root = Path('out/site')
-          # Keep old browser caches from pairing a new layout with stale CSS or JS.
-          assets = {
-              name: sha256((root / name).read_bytes()).hexdigest()[:16]
-              for name in ('style.css', 'home.js')
-          }
           class Checker(HTMLParser):
               def __init__(self, page):
                   super().__init__()
@@ -53,14 +47,16 @@ jobs:
                   if 'id' in attrs:
                       assert attrs['id'] not in self.ids, (self.page, attrs['id'])
                       self.ids.add(attrs['id'])
+                  assert tag not in ('style', 'script', 'img'), (self.page, tag)
+                  assert not any(k == 'style' or k.startswith('on') for k in attrs), self.page
+                  if tag == 'link':
+                      assert attrs.get('rel') in ('canonical', 'alternate'), self.page
                   if tag in ('a', 'link'):
                       self.local.append(attrs.get('href', ''))
-                  elif tag in ("img", "script") and "src" in attrs:
-                      self.local.append(attrs.get('src', ''))
               def check(self):
                   for url in self.local:
                       raw = urlsplit(url)
-                      if raw.scheme or raw.netloc or raw.path in ('/jihoop/', '/libmath/'):
+                      if raw.scheme or raw.netloc:
                           continue
                       if not raw.path:
                           if raw.fragment:
@@ -73,13 +69,9 @@ jobs:
           for page in (root/'index.html', root/'ko/index.html', root/'en/index.html'):
               parser = Checker(page)
               html = page.read_text(encoding='utf-8')
-              for name, version in assets.items():
-                  ref = f'"/{name}"'
-                  assert html.count(ref) == 1, (page, ref)
-                  html = html.replace(ref, f'"/{name}?v={version}"')
-              page.write_text(html, encoding='utf-8')
               parser.feed(html)
               parser.check()
+          assert (root/'index.html').read_bytes() == (root/'en/index.html').read_bytes()
           ET.parse(root/'sitemap.xml')
           print('Checked all three localized pages, local links, and sitemap')
           PY

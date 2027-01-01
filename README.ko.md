@@ -2,7 +2,7 @@
 
 [홈페이지](https://jihoop-lang.github.io/) · [한국어](https://jihoop-lang.github.io/ko/) · [GitHub 조직](https://github.com/jihoop-lang)
 
-조직 홈페이지에서는 Jihoop 0.33.0, libmath, 복구된 프로젝트 생태계와 별도 저장소의 Lambda 연구를 안내합니다.
+홈페이지는 HTML로만 작성한 프로젝트 목록입니다. `landing/index.html`과 `landing/ko/index.html`을 수정한 뒤 영문 페이지를 `landing/en/index.html`에도 복사하세요. 프로젝트 이름을 누르면 GitHub 저장소가, [문서]를 누르면 프로젝트 사이트가 열립니다.
 
 공개하는 정적 페이지는 `landing/`에 있습니다. Pages 워크플로는 영문·한국어 페이지와 내부 링크를 확인하고, 기존 Search Console 확인 파일을 `site/`에서 복사합니다. 이전 Jihoop 기반 사이트 생성기, 예제와 에셋은 연구 기록으로 그대로 남겨 두었습니다. 새 랜딩 페이지는 해당 컴파일러 빌드에 의존하지 않습니다.
 
