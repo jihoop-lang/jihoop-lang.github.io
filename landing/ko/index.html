@@ -29,24 +29,26 @@
 </div></header>
 <main class="wrap" id="main">
 <section class="hero" aria-labelledby="hero-title">
-<div><p class="eyebrow">Open source · Language &amp; Mathematics</p><h1 id="hero-title">코드로 만들고.<br><span>증명으로 살펴보다.</span></h1><p class="lede">Jihoop-lang은 프로그래밍 언어, 컴파일러, 수학 라이브러리를 개발하는 오픈소스 프로젝트입니다. 도구와 문서를 살펴보고 소스에서 연구 과정을 확인해 보세요.</p>
-<div class="hero-actions"><a class="button primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↓</span></a><a class="button" href="https://github.com/jihoop-lang">GitHub 둘러보기 <span aria-hidden="true">↗</span></a></div>
+<div><p class="eyebrow">Open source · Language &amp; Mathematics</p><h1 id="hero-title">코드로 만들고.<br><span>증명으로 살펴보다.</span></h1><p class="lede">Jihoop-lang은 네이티브 프로그래밍 언어와 기계 검증 수학을 개발하는 오픈소스 프로젝트입니다. Jihoop 0.33.0에서 기존 시스템 프로그래밍과 증명 도구를 되살리고, Lambda 연구는 별도 프로젝트에서 이어갑니다.</p>
+<div class="hero-actions"><a class="button primary" href="/jihoop/#install">Jihoop 설치 <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/jihoop-lang">GitHub 둘러보기 <span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="diagram surface" role="img" aria-label="소스 프로그램과 컴파일, 수학 증명 검사를 나타내는 개념 그림."><div class="diagram-code" aria-hidden="true"><div class="node">source</div><div class="flow">↓</div><div class="node active">jihoop</div><div class="flow">↓</div><div class="row"><span class="node">program</span><span class="node">proof</span></div></div></div>
 </section>
 <section class="section" id="projects" aria-labelledby="projects-title">
 <div class="section-head"><h2 id="projects-title">주요 프로젝트</h2><p>소스 코드 · 매뉴얼 · 릴리스</p></div>
 <div class="split">
-<article class="surface card"><div class="card-top"><span class="icon" aria-hidden="true">&lt;/&gt;</span><span class="card-label">프로그래밍 언어</span></div><h3>Jihoop</h3><p>자기 호스팅 언어와 네이티브 컴파일러, 내장 수학 증명 도구를 개발합니다. 매뉴얼과 예제를 읽거나 공개된 릴리스를 받아 볼 수 있습니다.</p><div class="card-actions"><a href="/jihoop/">프로젝트 사이트 <span aria-hidden="true">↗</span></a><a href="https://github.com/jihoop-lang/jihoop">소스 코드</a><a href="https://github.com/jihoop-lang/jihoop/releases">릴리스</a></div></article>
+<article class="surface card"><div class="card-top"><span class="icon" aria-hidden="true">&lt;/&gt;</span><span class="card-label">프로그래밍 언어</span></div><h3>Jihoop</h3><p>기존 <code>.jhp</code> 언어, 자체 네이티브 컴파일러, 명시적 메모리 관리, 내장 큐비컬 증명 도구를 갖춘 시스템 프로그래밍 언어입니다. 0.33.0은 0.29.0 계열을 복구한 공식 릴리스입니다.</p><div class="card-actions"><a href="/jihoop/">매뉴얼 · 설치 <span aria-hidden="true">↗</span></a><a href="https://github.com/jihoop-lang/jihoop">소스 코드</a><a href="https://github.com/jihoop-lang/jihoop/releases">릴리스</a></div></article>
 <article class="surface card"><div class="card-top"><span class="icon" aria-hidden="true">∑</span><span class="card-label">수학 라이브러리</span></div><h3>libmath</h3><p>Jihoop으로 작성한 기계 검증 수학 라이브러리입니다. 큐비컬 기초, 대수학, 위상수학부터 구성적·유도 기하학까지 예제와 형식증명을 포함합니다.</p><div class="card-actions"><a href="/libmath/">라이브러리 사이트 <span aria-hidden="true">↗</span></a><a href="https://github.com/jihoop-lang/libmath">소스 코드</a><a href="https://github.com/jihoop-lang/libmath/releases">릴리스</a></div></article>
 </div>
 </section>
 <section class="section" aria-labelledby="versions-title">
 <div class="section-head"><h2 id="versions-title">개발 브랜치와 릴리스</h2><p>작업에 맞는 도구 모음을 선택하세요.</p></div>
 <div class="surface branch-panel" style="margin-top:1rem">
-<article class="branch-item"><div class="branch-title"><code>Recovery · 0.29.0</code><span class="tag experimental">개발 브랜치</span></div><p>0.29.0을 기반으로 기존 .jhp 문법, 명시적 메모리 관리, 증명 워크플로를 살린 독립적인 복구 개발 브랜치입니다. 공식 새 릴리스가 아닙니다.</p><a href="https://github.com/jihoop-lang/jihoop/blob/dot/recovery-compiler/RECOVERY.ko.md">복구 개발 안내 <span aria-hidden="true">↗</span></a></article>
-<article class="branch-item"><div class="branch-title"><code>Lambda · 0.32.0</code><span class="tag">공개된 버전</span></div><p>0.32.0 Lambda는 별도의 언어 설계와 공개 도구 모음으로 남아 있습니다. .jhl 문법은 모든 이전 .jhp 프로그램과 그대로 호환되지는 않습니다.</p><a href="https://github.com/jihoop-lang/jihoop/releases/tag/v0.32.0">Lambda 릴리스 노트 <span aria-hidden="true">↗</span></a></article>
-</div><p class="note">컴파일러와 라이브러리는 서로 맞는 버전을 사용하세요. 개발 브랜치와 공식 릴리스는 구분됩니다.</p>
+<article class="branch-item"><div class="branch-title"><code>Jihoop · 0.33.0</code><span class="tag">현재 공식 릴리스</span></div><p>0.29.0 기반의 시스템 프로그래밍과 내장 형식증명을 복구하고 호환성 및 검증 예제를 보강한 버전입니다. <code>.jhp</code>와 같은 릴리스의 표준 라이브러리를 사용하세요.</p><div class="card-actions"><a href="https://github.com/jihoop-lang/jihoop/releases/tag/v0.33.0">0.33.0 다운로드 <span aria-hidden="true">↗</span></a><a href="/jihoop/#install">설치 안내</a></div></article>
+<article class="branch-item"><div class="branch-title"><code>Jihoop Lambda</code><span class="tag experimental">독립 연구 프로젝트</span></div><p>Lambda의 순수 함수형 언어 설계와 <code>.jhl</code> 소스는 별도의 저장소에서 연구합니다. 기존 0.32.0 릴리스와 연구 기록은 보존되어 있으며 현재 Jihoop의 <code>.jhp</code> 도구 모음과 구분됩니다.</p><div class="card-actions"><a href="https://github.com/jihoop-lang/jihoop-lambda">Lambda 소스 <span aria-hidden="true">↗</span></a><a href="https://github.com/jihoop-lang/jihoop/releases/tag/v0.32.0">기존 0.32.0 릴리스</a></div></article>
+</div>
+<p class="note"><strong>Jihoox와 생태계:</strong> Jihoox를 포함한 14개 프로젝트 저장소를 다시 활성화했습니다. 검증한 소스는 복구 브랜치에 고정되어 있으며 모든 최신 기본 브랜치가 되돌아간 것은 아닙니다. <a href="https://github.com/jihoop-lang/jihoox/tree/dot/recovery-0.29">Jihoox 복구 소스</a> · <a href="https://github.com/jihoop-lang/jihoop/blob/dot/recovery-compiler/RECOVERY-ECOSYSTEM.ko.md">생태계 복구 지도</a></p>
+<p class="note">Jihoop과 Lambda는 컴파일러 및 라이브러리를 서로 섞지 마세요. 과거 릴리스와 연구 기록을 그대로 보존합니다.</p>
 </section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span>Jihoop-lang · 오픈소스 프로젝트</span><a href="https://github.com/jihoop-lang">github.com/jihoop-lang</a></div></footer>
