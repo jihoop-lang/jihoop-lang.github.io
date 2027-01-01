@@ -27,7 +27,7 @@ jobs:
           cp -a landing/. out/site/
           cp site/google074a114349c84af0.html out/site/
           cmp site/google074a114349c84af0.html out/site/google074a114349c84af0.html
-          for file in index.html ko/index.html en/index.html style.css favicon.svg robots.txt sitemap.xml; do
+          for file in index.html ko/index.html en/index.html style.css home.js wave.svg favicon.svg robots.txt sitemap.xml; do
             test -s "out/site/$file"
           done
           python3 - <<'PY'
@@ -49,7 +49,7 @@ jobs:
                       self.ids.add(attrs['id'])
                   if tag in ('a', 'link'):
                       self.local.append(attrs.get('href', ''))
-                  elif tag == 'img':
+                  elif tag in ("img", "script") and "src" in attrs:
                       self.local.append(attrs.get('src', ''))
               def check(self):
                   for url in self.local:

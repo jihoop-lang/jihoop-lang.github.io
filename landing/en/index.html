@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jihoop-lang | Programming and machine-checked mathematics</title>
 <meta name="description" content="Explore Jihoop, a native programming language with integrated proof tools, and libmath, its machine-checked mathematics library.">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11141a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090b15" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://jihoop-lang.github.io/">
 <link rel="alternate" hreflang="ko" href="https://jihoop-lang.github.io/ko/">
 <link rel="alternate" hreflang="en" href="https://jihoop-lang.github.io/">
@@ -17,40 +17,81 @@
 <meta property="og:url" content="https://jihoop-lang.github.io/">
 <meta property="og:site_name" content="Jihoop-lang">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../style.css">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script defer src="/home.js"></script>
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
-<header><div class="wrap header-inner">
-<a href="/en/" class="brand"><span class="mark" aria-hidden="true">j</span><span>jihoop-lang</span></a>
-<nav class="nav" aria-label="Primary navigation"><a href="#projects">Projects</a><a href="https://github.com/jihoop-lang">GitHub</a><span class="nav-divider" aria-hidden="true"></span><a href="/ko/" lang="ko" hreflang="ko">한국어</a><a href="/en/" lang="en" hreflang="en" aria-current="page">English</a></nav>
-</div></header>
-<main class="wrap" id="main">
-<section class="hero" aria-labelledby="hero-title">
-<div><p class="eyebrow">Open source · Language &amp; Mathematics</p><h1 id="hero-title">Build with code.<br><span>Reason with proofs.</span></h1><p class="lede">Jihoop-lang develops a native programming language and machine-checked mathematics. Jihoop 0.33.0 returns to the established systems language and proof workflow, while Lambda continues as a separate research project.</p>
-<div class="hero-actions"><a class="button primary" href="/jihoop/#install">Install Jihoop <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/jihoop-lang">Browse GitHub <span aria-hidden="true">↗</span></a></div>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#main"><img width="33" height="33" src="/favicon.svg" alt="">Jihoop</a>
+<nav>
+<a href="#projects">Projects</a>
+<a href="#tools">Ecosystem</a>
+<a href="/jihoop/?lang=en#docs">Docs</a>
+<a href="/jihoop/?lang=en#playground">Playground ↗</a>
+</nav>
+<div class="actions">
+<a id="locale" hreflang="ko" href="/ko/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> 한국어</a>
+<button hidden id="theme" aria-label="Toggle light and dark mode"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<a href="https://github.com/jihoop-lang" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3 19.5v-3c-3 .8-3-1.4-4-2m4 4v-3q0-1 .6-1.5C5 15.5 4 11 6.5 8.5Q6 7 6.6 5.8 8 6 9.4 7a10 10 0 0 1 5.2 0Q16 6 17.4 5.8q.6 1.2.1 2.7C20 11 19 15.5 14.4 16q.6.5.6 1.5v4A10 10 0 0 0 12 2"/></svg><span>GitHub</span></a>
+</div></div></header>
+<main id="main">
+<section class="hero"><div class="wrap intro">
+<div class="pitch">
+<a class="version" href="https://github.com/jihoop-lang/jihoop/releases/tag/v0.33.0"><em></em> Jihoop v0.33.0 <span>→</span></a>
+<h1 id="hero-title">Write code.<br><span>Prove it.</span></h1>
+<p>Jihoop is a native systems language that lets you write programs and prove their properties in the same file.</p>
+<div class="buttons"><a class="primary" href="/jihoop/?lang=en#playground"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg>Try Jihoop</a>
+<a href="#install"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download</a></div>
 </div>
-<div class="diagram surface" role="img" aria-label="A conceptual illustration of source programs, compilation, and mathematical proof checking."><div class="diagram-code" aria-hidden="true"><div class="node">source</div><div class="flow">↓</div><div class="node active">jihoop</div><div class="flow">↓</div><div class="row"><span class="node">program</span><span class="node">proof</span></div></div></div>
+<article class="editor" aria-label="Boolean proof demo">
+<div class="title"><i></i><i></i><i></i><span>switch.jhp</span><button hidden data-copy="snippet" aria-label="Copy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg></button></div>
+<pre id="snippet"><b>def</b> <u>flip</u>(on) = !on
+
+<b>theorem</b> <u>twice</u>(on) <b>-&gt;</b>
+  <span id="expr">flip(flip(on))</span> == on <b>by</b> <strong>decide</strong></pre>
+<div class="test" hidden><span>Flip the switch</span>
+<button data-count="1">Once</button><button data-count="2" aria-pressed="true">Twice</button></div>
+<div class="result" aria-live="polite"><strong id="status"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>Proof verified</strong>
+<small id="output">false → true → false<br>true → false → true</small></div>
+</article>
+</div></section>
+<section id="projects" class="wrap block">
+<div class="heading"><h2 id="projects-title">Core projects</h2><a href="#tools">Explore ecosystem →</a></div>
+<div class="cards">
+<article><img src="/art0.svg" width="112" height="88" alt="">
+<small>Language</small><h3><a href="/jihoop/?lang=en">Jihoop ↗</a></h3><p>Compile native programs with explicit memory management and built-in proofs.</p>
+<a href="https://github.com/jihoop-lang/jihoop">Source</a> · <a href="https://github.com/jihoop-lang/jihoop/releases">Releases</a></article>
+<article><img src="/art1.svg" width="112" height="88" alt="">
+<small>Mathematics</small><h3><a href="/libmath/?lang=en">libmath ↗</a></h3><p>Explore machine-checked proofs in algebra, topology and geometry.</p>
+<a href="https://github.com/jihoop-lang/libmath">Source</a> · <a href="https://github.com/jihoop-lang/libmath/releases">Releases</a></article>
+<article><img src="/art2.svg" width="112" height="88" alt="">
+<small>Operating system</small><h3><a href="https://github.com/jihoop-lang/jihoox">Jihoox ↗</a></h3><p>Explore an operating system built with Jihoop, starting with its source code.</p>
+<a href="https://github.com/jihoop-lang/jihoox">Source</a> · <a href="https://github.com/jihoop-lang/jihoox/releases">Releases</a></article>
+</div></section>
+<section id="install" class="wrap block">
+<h2>Get started</h2>
+<p>Install on Linux (x86-64 or AArch64), then create your first project.</p>
+<div class="cmd"><code id="linux">curl -fsSL https://jihoop-lang.github.io/jihoop/install.sh | sh</code><button hidden data-copy="linux" aria-label="Copy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg></button></div>
+<div class="cmd"><code id="start">jihoop init hello
+jihoop -C hello ci --offline</code><button hidden data-copy="start" aria-label="Copy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg></button></div>
+<div class="links"><a href="/jihoop/?lang=en#install">Linux · macOS · Windows · WASI ↗</a><a href="https://github.com/jihoop-lang/jihoop/releases/tag/v0.33.0">Download v0.33.0 ↗</a></div>
 </section>
-<section class="section" id="projects" aria-labelledby="projects-title">
-<div class="section-head"><h2 id="projects-title">The projects</h2><p>Source, manuals and releases</p></div>
-<div class="split">
-<article class="surface card"><div class="card-top"><span class="icon" aria-hidden="true">&lt;/&gt;</span><span class="card-label">Programming language</span></div><h3>Jihoop</h3><p>A self-hosted systems language and native compiler with <code>.jhp</code> source, explicit memory management and integrated cubical proof tools. Version 0.33.0 is the official release of the recovered 0.29.0 line.</p><div class="card-actions"><a href="/jihoop/">Manual · install <span aria-hidden="true">↗</span></a><a href="https://github.com/jihoop-lang/jihoop">Source</a><a href="https://github.com/jihoop-lang/jihoop/releases">Releases</a></div></article>
-<article class="surface card"><div class="card-top"><span class="icon" aria-hidden="true">∑</span><span class="card-label">Mathematics library</span></div><h3>libmath</h3><p>Machine-checked mathematics in Jihoop, from cubical foundations, algebra and topology to constructive and derived geometry. Includes examples and formal proofs.</p><div class="card-actions"><a href="/libmath/">Library website <span aria-hidden="true">↗</span></a><a href="https://github.com/jihoop-lang/libmath">Source</a><a href="https://github.com/jihoop-lang/libmath/releases">Releases</a></div></article>
-</div>
+<section id="manuals" class="wrap block">
+<h2>Learn by doing</h2>
+<div class="links"><a href="/jihoop/?lang=en#learn">First program →</a><a href="/jihoop/?lang=en#challenges">Six challenges →</a><a href="/libmath/?lang=en#playground">Math playground →</a><a href="https://jihoop-lang.github.io/libmath/docs/api/">Math API →</a></div>
 </section>
-<section class="section" aria-labelledby="versions-title">
-<div class="section-head"><h2 id="versions-title">Development and releases</h2><p>Choose the toolchain appropriate for your work.</p></div>
-<div class="surface branch-panel" style="margin-top:1rem">
-<article class="branch-item"><div class="branch-title"><code>Jihoop · 0.33.0</code><span class="tag">Current official release</span></div><p>The recovered 0.29.0 line restores systems programming and integrated mathematical proofs, with compatibility and verification examples. Use <code>.jhp</code> and the matching standard library from the same release.</p><div class="card-actions"><a href="https://github.com/jihoop-lang/jihoop/releases/tag/v0.33.0">Download 0.33.0 <span aria-hidden="true">↗</span></a><a href="/jihoop/#install">Installation guide</a></div></article>
-<article class="branch-item"><div class="branch-title"><code>Jihoop Lambda</code><span class="tag experimental">Separate research project</span></div><p>Lambda's pure functional language design and <code>.jhl</code> source now live in a separate research repository. The original 0.32.0 release and research history are preserved, distinct from the current Jihoop <code>.jhp</code> toolchain.</p><div class="card-actions"><a href="https://github.com/jihoop-lang/jihoop-lambda">Lambda source <span aria-hidden="true">↗</span></a><a href="https://github.com/jihoop-lang/jihoop/releases/tag/v0.32.0">Original 0.32.0 release</a></div></article>
-</div>
-<p class="note"><strong>Jihoox and the ecosystem:</strong> Fourteen project repositories including Jihoox have been reactivated, and their compatibility recovery sources are now on each repository’s <code>main</code>. Earlier commits and releases remain preserved; the recovery map describes the scope of verification. <a href="https://github.com/jihoop-lang/jihoox/tree/main">Jihoox recovery source</a> · <a href="https://github.com/jihoop-lang/jihoop/blob/main/RECOVERY-ECOSYSTEM.ko.md">Ecosystem recovery map (Korean)</a></p>
-<p class="note">Keep each compiler and its matching libraries together. Earlier releases and research history remain preserved.</p>
-</section>
+<section id="tools" class="wrap block">
+<h2>Ecosystem</h2>
+<div class="group"><strong>Libraries</strong><a href="https://github.com/jihoop-lang/compress">compress ↗</a><a href="https://github.com/jihoop-lang/image">image ↗</a><a href="https://github.com/jihoop-lang/tui">tui ↗</a><a href="https://github.com/jihoop-lang/canvas">canvas ↗</a><a href="https://github.com/jihoop-lang/fonts">fonts ↗</a><a href="https://github.com/jihoop-lang/gui">gui ↗</a></div>
+<div class="group"><strong>Tools</strong><a href="https://github.com/jihoop-lang/jterm">jterm ↗</a><a href="https://github.com/jihoop-lang/jsh">jsh ↗</a><a href="https://github.com/jihoop-lang/jem">jem ↗</a><a href="https://github.com/jihoop-lang/jway">jway ↗</a><a href="https://github.com/jihoop-lang/jwc">jwc ↗</a><a href="https://github.com/jihoop-lang/folio">folio ↗</a></div>
+<div class="group"><strong>System</strong><a href="https://github.com/jihoop-lang/jihoop-boot">jihoop-boot ↗</a><a href="https://github.com/jihoop-lang/jihoox">jihoox ↗</a></div>
+<h3 id="versions-title">Jihoop Lambda</h3>
+<p>Lambda is an independent functional language research project. Keep its .jhl tools separate from Jihoop’s .jhp compiler and matching standard library.</p>
+<div class="links"><a href="https://github.com/jihoop-lang/jihoop-lambda">Lambda source ↗</a>
+<a href="https://github.com/jihoop-lang/jihoop/releases/tag/v0.32.0">v0.32.0 ↗</a>
+<a href="https://github.com/jihoop-lang/jihoop/blob/main/RECOVERY-ECOSYSTEM.ko.md">Recovery history (Korean) ↗</a></div></section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><span>Jihoop-lang · Open source projects</span><a href="https://github.com/jihoop-lang">github.com/jihoop-lang</a></div></footer>
-</body>
-</html>
+<footer class="wrap heading"><span>Jihoop-lang</span><a href="https://github.com/jihoop-lang">github.com/jihoop-lang ↗</a></footer>
+</body></html>
