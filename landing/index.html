@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jihoop-lang | Programming and machine-checked mathematics</title>
+<meta name="description" content="Explore Jihoop, a native programming language with integrated proof tools, and libmath, its machine-checked mathematics library.">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11141a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://jihoop-lang.github.io/">
+<link rel="alternate" hreflang="ko" href="https://jihoop-lang.github.io/ko/">
+<link rel="alternate" hreflang="en" href="https://jihoop-lang.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://jihoop-lang.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jihoop-lang | Programming and machine-checked mathematics">
+<meta property="og:description" content="Explore Jihoop, a native programming language with integrated proof tools, and libmath, its machine-checked mathematics library.">
+<meta property="og:url" content="https://jihoop-lang.github.io/">
+<meta property="og:site_name" content="Jihoop-lang">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>if (/^ko(?:-|$)/i.test(navigator.language || '')) window.location.replace('/ko/' + window.location.search + window.location.hash);</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap header-inner">
+<a href="/en/" class="brand"><span class="mark" aria-hidden="true">j</span><span>jihoop-lang</span></a>
+<nav class="nav" aria-label="Primary navigation"><a href="#projects">Projects</a><a href="https://github.com/jihoop-lang">GitHub</a><span class="nav-divider" aria-hidden="true"></span><a href="/ko/" lang="ko" hreflang="ko">한국어</a><a href="/en/" lang="en" hreflang="en" aria-current="page">English</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div><p class="eyebrow">Open source · Language &amp; Mathematics</p><h1 id="hero-title">Build with code.<br><span>Reason with proofs.</span></h1><p class="lede">Jihoop-lang brings together a programming language, compiler, and mathematical library. Explore the tools, read the documentation, and follow the research in source.</p>
+<div class="hero-actions"><a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a><a class="button" href="https://github.com/jihoop-lang">Browse GitHub <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="diagram surface" role="img" aria-label="A conceptual illustration of source programs, compilation, and mathematical proof checking."><div class="diagram-code" aria-hidden="true"><div class="node">source</div><div class="flow">↓</div><div class="node active">jihoop</div><div class="flow">↓</div><div class="row"><span class="node">program</span><span class="node">proof</span></div></div></div>
+</section>
+<section class="section" id="projects" aria-labelledby="projects-title">
+<div class="section-head"><h2 id="projects-title">The projects</h2><p>Source, manuals and releases</p></div>
+<div class="split">
+<article class="surface card"><div class="card-top"><span class="icon" aria-hidden="true">&lt;/&gt;</span><span class="card-label">Programming language</span></div><h3>Jihoop</h3><p>A self-hosted language and native compiler with integrated mathematical proof tools. Read the current manual, explore examples, or download a published release.</p><div class="card-actions"><a href="/jihoop/">Project website <span aria-hidden="true">↗</span></a><a href="https://github.com/jihoop-lang/jihoop">Source</a><a href="https://github.com/jihoop-lang/jihoop/releases">Releases</a></div></article>
+<article class="surface card"><div class="card-top"><span class="icon" aria-hidden="true">∑</span><span class="card-label">Mathematics library</span></div><h3>libmath</h3><p>Machine-checked mathematics in Jihoop, from cubical foundations, algebra and topology to constructive and derived geometry. Includes examples and formal proofs.</p><div class="card-actions"><a href="/libmath/">Library website <span aria-hidden="true">↗</span></a><a href="https://github.com/jihoop-lang/libmath">Source</a><a href="https://github.com/jihoop-lang/libmath/releases">Releases</a></div></article>
+</div>
+</section>
+<section class="section" aria-labelledby="versions-title">
+<div class="section-head"><h2 id="versions-title">Development and releases</h2><p>Choose the toolchain appropriate for your work.</p></div>
+<div class="surface branch-panel" style="margin-top:1rem">
+<article class="branch-item"><div class="branch-title"><code>Recovery · 0.29.0</code><span class="tag experimental">Development branch</span></div><p>An independent recovery branch based on 0.29.0, preserving .jhp, explicit memory management and the existing proof workflow. It is not a new official release.</p><a href="https://github.com/jihoop-lang/jihoop/blob/dot/recovery-compiler/RECOVERY.md">Recovery notes <span aria-hidden="true">↗</span></a></article>
+<article class="branch-item"><div class="branch-title"><code>Lambda · 0.32.0</code><span class="tag">Released edition</span></div><p>The 0.32.0 Lambda edition remains available as a separate language design and released toolchain. Its .jhl source format is not a drop-in replacement for every earlier .jhp program.</p><a href="https://github.com/jihoop-lang/jihoop/releases/tag/v0.32.0">Lambda release notes <span aria-hidden="true">↗</span></a></article>
+</div><p class="note">Use a matching compiler and library. Do not mix toolchains or treat a development branch as a published release.</p>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>Jihoop-lang · Open source projects</span><a href="https://github.com/jihoop-lang">github.com/jihoop-lang</a></div></footer>
+</body>
+</html>
