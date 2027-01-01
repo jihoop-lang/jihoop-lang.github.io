@@ -20,9 +20,57 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jihoop-lang/jihoop@ba2766ae1adf53070763cc4ebb652bb5c2ea662c # Jihoop 0.30.0
-      - name: Build and check navigation, translations and examples
-        run: jihoop ci --offline
+      - name: Assemble and check the static bilingual landing
+        run: |
+          set -eu
+          mkdir -p out/site
+          cp -a landing/. out/site/
+          cp site/google074a114349c84af0.html out/site/
+          cmp site/google074a114349c84af0.html out/site/google074a114349c84af0.html
+          for file in index.html ko/index.html en/index.html style.css favicon.svg robots.txt sitemap.xml; do
+            test -s "out/site/$file"
+          done
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          import xml.etree.ElementTree as ET
+          root = Path('out/site')
+          class Checker(HTMLParser):
+              def __init__(self, page):
+                  super().__init__()
+                  self.page = page
+                  self.ids = set()
+                  self.local = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if 'id' in attrs:
+                      assert attrs['id'] not in self.ids, (self.page, attrs['id'])
+                      self.ids.add(attrs['id'])
+                  if tag in ('a', 'link'):
+                      self.local.append(attrs.get('href', ''))
+                  elif tag == 'img':
+                      self.local.append(attrs.get('src', ''))
+              def check(self):
+                  for url in self.local:
+                      raw = urlsplit(url)
+                      if raw.scheme or raw.netloc or raw.path in ('/jihoop/', '/libmath/'):
+                          continue
+                      if not raw.path:
+                          if raw.fragment:
+                              assert raw.fragment in self.ids, (self.page, url)
+                          continue
+                      target = root / raw.path.lstrip('/') if raw.path.startswith('/') else self.page.parent / raw.path
+                      if target.is_dir():
+                          target = target / 'index.html'
+                      assert target.is_file(), (self.page, url)
+          for page in (root/'index.html', root/'ko/index.html', root/'en/index.html'):
+              parser = Checker(page)
+              parser.feed(page.read_text(encoding='utf-8'))
+              parser.check()
+          ET.parse(root/'sitemap.xml')
+          print('Checked all three localized pages, local links, and sitemap')
+          PY
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.ref == 'refs/heads/main'
         with:
